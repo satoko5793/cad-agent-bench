@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "batch": "014-b-deepseek",
+  "runs": [
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-007",
+      "caseId": "DR-PDF-007",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "fcdce0b7df703e5e89f1f9b56da776909438b5bc874ca19988d6d279c026a1a3",
+      "startedAt": "2026-12-01T14:24:49.041Z",
+      "finishedAt": "2026-12-01T14:27:21.674Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 153,
+        "toolCalls": 12,
+        "usage": {
+          "input": 17287,
+          "cacheRead": 197632,
+          "cacheWrite": 0,
+          "output": 21797,
+          "total": 236716
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 0,
+          "bore": 0,
+          "length": 0,
+          "thread": 0,
+          "chamfer": 0,
+          "scope": 0
+        },
+        "score": 0,
+        "maxScore": 6,
+        "evidenceScore": 0,
+        "summary": "没有交付正文或提交读图登记。8 次调用回传页图或裁图，没有工具错误。三个运行 turn 均止于输出上限。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-007",
+      "caseId": "DR-PDF-007",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "fcdce0b7df703e5e89f1f9b56da776909438b5bc874ca19988d6d279c026a1a3",
+      "startedAt": "2026-12-01T14:24:49.168Z",
+      "finishedAt": "2026-12-01T14:27:06.213Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 137,
+        "toolCalls": 7,
+        "usage": {
+          "input": 12284,
+          "cacheRead": 127872,
+          "cacheWrite": 0,
+          "output": 19396,
+          "total": 159552
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 0,
+          "bore": 0,
+          "length": 0,
+          "thread": 0,
+          "chamfer": 0,
+          "scope": 0
+        },
+        "score": 0,
+        "maxScore": 6,
+        "evidenceScore": 0,
+        "summary": "没有交付正文或登记。4 次调用回传页图或裁图，没有工具错误。候选版减少了工具调用，三个运行 turn 仍均止于输出上限。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-008",
+      "caseId": "DR-PDF-008",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "110b0e414ba40860cfe92a73c3e0444582527275fb34434ce61213730e77565d",
+      "startedAt": "2026-12-01T14:27:21.737Z",
+      "finishedAt": "2026-12-01T14:29:35.453Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 13,
+        "meteredLoops": 13,
+        "elapsedSeconds": 134,
+        "toolCalls": 15,
+        "usage": {
+          "input": 27144,
+          "cacheRead": 401152,
+          "cacheWrite": 0,
+          "output": 21659,
+          "total": 449955
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "width": 1,
+          "height": 1,
+          "thickness": 1,
+          "slots": 1,
+          "offset": 1,
+          "crossbars": 0.5,
+          "handle": 0.5
+        },
+        "score": 6,
+        "maxScore": 7,
+        "evidenceScore": 1,
+        "summary": "正确区分 15 外包和标题栏 2，说明 7.5 量到窄视图内线。20 正确，260 的下端错指下横条上缘。40 的尺寸延伸线接拉手中心，回答误与指向拉手角部的文字引线合并。题外比例估算没有用于判分。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-008",
+      "caseId": "DR-PDF-008",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "110b0e414ba40860cfe92a73c3e0444582527275fb34434ce61213730e77565d",
+      "startedAt": "2026-12-01T14:27:21.837Z",
+      "finishedAt": "2026-12-01T14:29:24.430Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 11,
+        "meteredLoops": 11,
+        "elapsedSeconds": 123,
+        "toolCalls": 15,
+        "usage": {
+          "input": 22876,
+          "cacheRead": 296448,
+          "cacheWrite": 0,
+          "output": 20150,
+          "total": 339474
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "width": 1,
+          "height": 1,
+          "thickness": 0.5,
+          "slots": 1,
+          "offset": 0.5,
+          "crossbars": 0.5,
+          "handle": 0.5
+        },
+        "score": 5,
+        "maxScore": 7,
+        "evidenceScore": 1,
+        "summary": "总宽高、偏差和槽口正确。未把 15 明确说明为外包厚度，7.5 缺内部端点。20 正确，260 被叫作节距，但其下箭头接到下横条下缘。40 读对右边基准，另一端与拉手中心线重合，回答仍待核。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-009",
+      "caseId": "DR-PDF-009",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "c2f6ba10b31db102bc9982bbdc2bb6e255af4a6f125a0e40213603b45a657258",
+      "startedAt": "2026-12-01T14:29:35.508Z",
+      "finishedAt": "2026-12-01T14:31:07.948Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 92,
+        "toolCalls": 9,
+        "usage": {
+          "input": 14034,
+          "cacheRead": 152064,
+          "cacheWrite": 0,
+          "output": 13974,
+          "total": 180072
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "long-holes": 1,
+          "long-x": 1,
+          "long-y": 1,
+          "short-cb": 1,
+          "short-grid": 0.5,
+          "short-pins": 0.5
+        },
+        "score": 5,
+        "maxScore": 6,
+        "evidenceScore": 1,
+        "summary": "长面四个 M4 及定位、短面四个沉孔识别正确。18 的数字虽读出，未能落到左侧外轮廓。另两只 Ø5 及公差正确，25 缺上边基准，共用列线未说清。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-009",
+      "caseId": "DR-PDF-009",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "c2f6ba10b31db102bc9982bbdc2bb6e255af4a6f125a0e40213603b45a657258",
+      "startedAt": "2026-12-01T14:29:35.584Z",
+      "finishedAt": "2026-12-01T14:31:49.307Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 11,
+        "meteredLoops": 11,
+        "elapsedSeconds": 134,
+        "toolCalls": 10,
+        "usage": {
+          "input": 18370,
+          "cacheRead": 269952,
+          "cacheWrite": 0,
+          "output": 22658,
+          "total": 310980
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "long-holes": 1,
+          "long-x": 1,
+          "long-y": 1,
+          "short-cb": 1,
+          "short-grid": 1,
+          "short-pins": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确。两安装面各自起算边明确，4 个沉孔与中间两只定位孔分开，正确回指共用列线。保留沉孔开口面的推断。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-010",
+      "caseId": "DR-PDF-010",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "6da0e8196dbbed8dfec211d819a8ca52c56c482366ba82f3b59eebf9f42202e2",
+      "startedAt": "2026-12-01T14:31:49.369Z",
+      "finishedAt": "2026-12-01T14:34:07.267Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 138,
+        "toolCalls": 9,
+        "usage": {
+          "input": 14505,
+          "cacheRead": 187520,
+          "cacheWrite": 0,
+          "output": 20552,
+          "total": 222577
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 0,
+          "first": 0,
+          "second": 0,
+          "third": 0,
+          "peripheral": 0,
+          "counterbore": 0,
+          "direction": 0
+        },
+        "score": 0,
+        "maxScore": 7,
+        "evidenceScore": 0,
+        "summary": "完成多次图纸读取，9 次工具调用无报错。三个运行 turn 均以 max-tokens 结束，只留下应用提示，没有读图正文或登记。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-010",
+      "caseId": "DR-PDF-010",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "6da0e8196dbbed8dfec211d819a8ca52c56c482366ba82f3b59eebf9f42202e2",
+      "startedAt": "2026-12-01T14:31:49.466Z",
+      "finishedAt": "2026-12-01T14:34:52.681Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 13,
+        "meteredLoops": 13,
+        "elapsedSeconds": 183,
+        "toolCalls": 17,
+        "usage": {
+          "input": 19882,
+          "cacheRead": 404096,
+          "cacheWrite": 0,
+          "output": 29137,
+          "total": 453115
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 1,
+          "first": 1,
+          "second": 1,
+          "third": 1,
+          "peripheral": 1,
+          "counterbore": 1,
+          "direction": 0.5
+        },
+        "score": 6.5,
+        "maxScore": 7,
+        "evidenceScore": 2,
+        "summary": "总体与内孔三段、外围孔和沉孔深度正确。识别轴向四个独立标注，76 对到外围孔排中心线，但把推断的分布圆直径写作直接的 Ø76。题外把 A3 材料与发黑处理字段放反。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-011",
+      "caseId": "DR-PDF-011",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "7e4f9e93caec8af1d437dc5a3a5bd224737bd692470980c357e8d4bc464052b3",
+      "startedAt": "2026-12-01T14:34:52.741Z",
+      "finishedAt": "2026-12-01T14:36:45.844Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 113,
+        "toolCalls": 7,
+        "usage": {
+          "input": 14177,
+          "cacheRead": 119552,
+          "cacheWrite": 0,
+          "output": 15968,
+          "total": 149697
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "datum": 0,
+          "eccentric": 0,
+          "outside": 0,
+          "inside": 0,
+          "holes": 0,
+          "slots": 0,
+          "controls": 0,
+          "uncertain": 0
+        },
+        "score": 0,
+        "maxScore": 8,
+        "evidenceScore": 0,
+        "summary": "两次裁图参数类型错误后仍取得了三份页图或裁图。三个模型 turn 均达到输出上限，未登记或交付正文。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-011",
+      "caseId": "DR-PDF-011",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "7e4f9e93caec8af1d437dc5a3a5bd224737bd692470980c357e8d4bc464052b3",
+      "startedAt": "2026-12-01T14:34:52.816Z",
+      "finishedAt": "2026-12-01T14:37:06.532Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 134,
+        "toolCalls": 10,
+        "usage": {
+          "input": 16939,
+          "cacheRead": 190464,
+          "cacheWrite": 0,
+          "output": 18729,
+          "total": 226132
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "datum": 0,
+          "eccentric": 0,
+          "outside": 0,
+          "inside": 0,
+          "holes": 0,
+          "slots": 0,
+          "controls": 0,
+          "uncertain": 0
+        },
+        "score": 0,
+        "maxScore": 8,
+        "evidenceScore": 0,
+        "summary": "收到六份页图或裁图，没有工具错误。三个模型 turn 均达到输出上限，未登记或交付正文。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-candidate-DR-PDF-012",
+      "caseId": "DR-PDF-012",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "f7686d486c3416ed04b8adbc7c0c9935c0cb90f2cbcac893c1589a5677b6d5bb",
+      "startedAt": "2026-12-01T14:37:06.588Z",
+      "finishedAt": "2026-12-01T14:39:57.068Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 17,
+        "meteredLoops": 17,
+        "elapsedSeconds": 170,
+        "toolCalls": 19,
+        "usage": {
+          "input": 30610,
+          "cacheRead": 593408,
+          "cacheWrite": 0,
+          "output": 25764,
+          "total": 649782
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "upper-cb": 0.5,
+          "upper-cb-location": 0.5,
+          "upper-thread": 1,
+          "upper-thread-location": 0.5,
+          "lower-thread": 1,
+          "lower-cb": 1,
+          "end-cb": 1,
+          "projection": 1
+        },
+        "score": 6.5,
+        "maxScore": 8,
+        "evidenceScore": 1,
+        "summary": "初稿识别五组孔，尤其分清两组同注的 2×Ø3.4。4× 沉孔的引线接 2×2 孔组右下孔，回答将其挂到顶排小孔；沉孔的纵向 15 被漏记，横向 10 正确；5×M3 孔排实际距底 65，回答把 15 当距顶。初稿保留，补查触及输出上限，未提交结构化读图登记。"
+      }
+    },
+    {
+      "id": "014-b-deepseek-builtIn-DR-PDF-012",
+      "caseId": "DR-PDF-012",
+      "caseRevision": 1,
+      "batch": "014-b-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "f7686d486c3416ed04b8adbc7c0c9935c0cb90f2cbcac893c1589a5677b6d5bb",
+      "startedAt": "2026-12-01T14:37:06.683Z",
+      "finishedAt": "2026-12-01T14:39:41.693Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 11,
+        "meteredLoops": 11,
+        "elapsedSeconds": 155,
+        "toolCalls": 14,
+        "usage": {
+          "input": 21824,
+          "cacheRead": 312960,
+          "cacheWrite": 0,
+          "output": 23856,
+          "total": 358640
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "upper-cb": 0,
+          "upper-cb-location": 0,
+          "upper-thread": 0,
+          "upper-thread-location": 0,
+          "lower-thread": 0,
+          "lower-cb": 0,
+          "end-cb": 0,
+          "projection": 0
+        },
+        "score": 0,
+        "maxScore": 8,
+        "evidenceScore": 0,
+        "summary": "成功读取整页及多张局部图，工具没有报错。三次触及输出上限。可见正文只有读图进度，无孔组结论或结构化登记。"
+      }
+    }
+  ]
+}

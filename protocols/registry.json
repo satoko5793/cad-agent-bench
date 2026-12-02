@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "protocols": [
+    {"id":"historical-pdf-014","task":"drawing-reading","agent":"真实 Windows 源码构形","reasoningEffort":"high","maxOutputTokensPerResponse":4500,"deadlinePolicy":"historical-cutoff","tools":"PDF 原页与选区读取；按原批次内置或候选 Skill","status":"historical"},
+    {"id":"windows-drawing-015","task":"drawing-suite","agent":"真实 Windows 源码构形","reasoningEffort":"high","maxOutputTokensByTask":{"drawing-reading":9000,"drawing-model-check":9000,"native-drawing-delivery":20000},"deadlinePolicy":"historical-cutoff","tools":"按运行记录的默认、逐区或旧终端工具配置","status":"historical"},
+    {"id":"windows-drawing-016","task":"drawing-suite","agent":"真实 Windows 源码构形","reasoningEffort":"high","maxOutputTokensByTask":{"drawing-reading":9000,"drawing-model-check":9000,"native-drawing-delivery":20000},"deadlinePolicy":"natural-settlement","maxModelReconnects":5,"tools":"默认、逐区或旧终端；项目范围内普通文件写入直接执行","status":"historical"},
+    {"id":"native-drawing-013-gpt","task":"native-drawing-delivery","agent":"真实 Windows 源码构形","cad":"SOLIDWORKS 2026 SP5.2","reasoningEffort":null,"maxOutputTokensPerResponse":null,"deadlinePolicy":"recorded-workflow","tools":"独立 SOLIDWORKS 终端；保留人工接续在计量中","status":"historical"},
+    {"id":"proposed-drawing-017","task":"drawing-suite","agent":"真实 Windows 源码构形","reasoningEffort":"high","maxOutputTokensPerResponse":9000,"deadlinePolicy":"natural-settlement","maxModelReconnects":5,"tools":"两模型使用同一内置 Skill、同一工具清单与权限","status":"pending-review"}
+  ]
+}

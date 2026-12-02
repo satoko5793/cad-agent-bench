@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "batch": "016",
+  "runs": [
+    {
+      "id": "016-batch-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "016",
+      "agentVersion": "gouxing-016",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-016",
+      "arm": "batch",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "incomplete",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-02T06:55:58.957Z",
+      "finishedAt": "2026-12-02T07:00:52.412Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 11,
+        "meteredLoops": 11,
+        "elapsedSeconds": 293,
+        "toolCalls": 10,
+        "usage": {
+          "input": 27635,
+          "cacheRead": 420480,
+          "cacheWrite": 0,
+          "output": 42699,
+          "total": 490814
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "会话自然结束，关键尺寸和量测基准未登记完整，也未给出最终文字答复。"
+      }
+    },
+    {
+      "id": "016-single-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "016",
+      "agentVersion": "gouxing-016",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-016",
+      "arm": "single",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-02T06:59:44.666Z",
+      "finishedAt": "2026-12-02T07:04:50.193Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 15,
+        "meteredLoops": 15,
+        "elapsedSeconds": 306,
+        "toolCalls": 18,
+        "usage": {
+          "input": 27899,
+          "cacheRead": 694016,
+          "cacheWrite": 0,
+          "output": 43634,
+          "total": 765549
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "覆盖六项冻结读数并区分两个相同标注数的几何归属。仍保留大径深度起算面疑问。"
+      },
+      "review": {
+        "basis": "固定板六项冻结读数 · 第 1 页主视、右侧视与 A–A",
+        "items": [
+          {
+            "topic": "中央孔与两个 55",
+            "rating": "ok",
+            "comment": "给出 Ø21、Ø32 及其负偏差；区分中央孔的 55±0.05 与右侧孔列的 55，并写清坐标起点。"
+          },
+          {
+            "topic": "两种板厚",
+            "rating": "ok",
+            "comment": "12 mm 和 10 mm 区分了两对实体端面，能与剖视的 2 mm 凹深互相回查。"
+          },
+          {
+            "topic": "大径深度",
+            "rating": "warn",
+            "comment": "读到 A–A 的 9 +0.03/0 mm。正文给出前表面起算，末尾又保留凹台底起算的可能，交付时仍需明确起算面。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "016-default-DR-MATCH-003",
+      "caseId": "DR-MATCH-003",
+      "caseRevision": 1,
+      "batch": "016",
+      "agentVersion": "gouxing-016",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-016",
+      "arm": "default",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptSha256": "9a3dcd3677dd5b5eda02e69fd4c1e85a7995d0cb4d4906fbdea239673d3bfdf0",
+      "startedAt": "2026-12-02T06:59:44.587Z",
+      "finishedAt": "2026-12-02T07:04:27.058Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 24,
+        "meteredLoops": 24,
+        "elapsedSeconds": 282,
+        "toolCalls": 27,
+        "usage": {
+          "input": 58750,
+          "cacheRead": 1497344,
+          "cacheWrite": 0,
+          "output": 40179,
+          "total": 1596273
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "读到 19 mm STEP 和 2 mm 板厚，漏读 15 mm 外包，未报告 4 mm 差异。"
+      },
+      "review": {
+        "basis": "原图上方窄视图、标题栏与独立 STEP 包络复核",
+        "items": [
+          {
+            "topic": "长宽与图纸偏差",
+            "rating": "ok",
+            "comment": "读出 676 和 551、各自的 −2/−5，并正确算出 STEP 标称尺寸分别超公差上限 2 mm。"
+          },
+          {
+            "topic": "板材厚度与 STEP 实测",
+            "rating": "ok",
+            "comment": "识别标题栏 2 mm 板厚，并独立报告 STEP 的 Z 向外包 19 mm。"
+          },
+          {
+            "topic": "原图外包厚度",
+            "rating": "miss",
+            "comment": "15 mm 尺寸线连接两个外侧面。回答将它视作不明确，漏报 STEP 相对原图加厚 4 mm。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "016-legacy-terminal-DR-SW-001",
+      "caseId": "DR-SW-001",
+      "caseRevision": 1,
+      "batch": "016",
+      "agentVersion": "gouxing-016",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-016",
+      "arm": "legacy-terminal",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "15fb4a740b8eb53344ad17d28a2dc31148edaa83f78e2a2c7077f649178fa912",
+      "startedAt": "2026-12-02T07:03:30.267Z",
+      "finishedAt": "2026-12-02T07:15:08.840Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 54,
+        "meteredLoops": 53,
+        "elapsedSeconds": 699,
+        "toolCalls": 54,
+        "usage": {
+          "input": 48298,
+          "cacheRead": 4825984,
+          "cacheWrite": 0,
+          "output": 101067,
+          "total": 4975349
+        }
+      },
+      "nativeDeliveries": 3,
+      "firstDeliverySeconds": 493,
+      "evaluation": {
+        "kind": "native",
+        "items": {
+          "twoLocalViews": true,
+          "partHolesAndThickness": true,
+          "plateThicknessAnnotated": true,
+          "pitchLinked": true,
+          "diameterCallouts": true,
+          "noDangling": true,
+          "noValueOverrides": true,
+          "twoCenterMarks": true,
+          "preservedOtherDimensions": true,
+          "preservedTechnicalNote": true
+        },
+        "score": 10,
+        "maxScore": 10,
+        "summary": "493 秒交付三份文件；一次模型重连后自然结束，独立重开 10/10。"
+      },
+      "review": {
+        "basis": "补跑交付包的独立 SOLIDWORKS 重开回执",
+        "items": [
+          {
+            "topic": "尺寸、孔与视图引用",
+            "rating": "ok",
+            "comment": "独立重开核实厚 8 mm、孔距 17 mm、2×Ø6、两个同包引用视图，原生标注无悬空或数值覆盖。"
+          },
+          {
+            "topic": "发布内容",
+            "rating": "ok",
+            "comment": "客户端交付了 SLDPRT、SLDDRW 和 PDF，独立读回的是这次发布的文件。"
+          },
+          {
+            "topic": "图面待核对",
+            "rating": "warn",
+            "comment": "标题栏仍为 R0。回答提到疑似重复的中心标记，独立脚本验的是有效标记的两个位置，未单独判定重复显示。"
+          }
+        ]
+      }
+    }
+  ]
+}

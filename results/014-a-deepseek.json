@@ -1,0 +1,628 @@
+{
+  "schemaVersion": 1,
+  "batch": "014-a-deepseek",
+  "runs": [
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-001",
+      "caseId": "DR-PDF-001",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "cd1c3d1db5525aff1f58c048af8fa54f23784792164efda9abf0d1b781026a18",
+      "startedAt": "2026-12-01T10:24:57.142Z",
+      "finishedAt": "2026-12-01T10:26:41.305Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 10,
+        "meteredLoops": 10,
+        "elapsedSeconds": 104,
+        "toolCalls": 12,
+        "usage": {
+          "input": 25055,
+          "cacheRead": 193408,
+          "cacheWrite": 0,
+          "output": 11259,
+          "total": 229722
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "flange": 1,
+          "stem": 1,
+          "bore": 1,
+          "overall": 1,
+          "flange-length": 1,
+          "derived": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确，能定位两条轴向尺寸共同的底面。题外误判：凸台一侧可见外轮廓仍包含法兰外边缘，不能据此认为俯视图的 Ø8 应画虚线。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-001",
+      "caseId": "DR-PDF-001",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "cd1c3d1db5525aff1f58c048af8fa54f23784792164efda9abf0d1b781026a18",
+      "startedAt": "2026-12-01T10:24:57.501Z",
+      "finishedAt": "2026-12-01T10:26:09.698Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 72,
+        "toolCalls": 8,
+        "usage": {
+          "input": 20243,
+          "cacheRead": 116352,
+          "cacheWrite": 0,
+          "output": 5712,
+          "total": 142307
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "flange": 1,
+          "stem": 1,
+          "bore": 1,
+          "overall": 1,
+          "flange-length": 1,
+          "derived": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确。题外错项：Ø4.2 被归到 1–4 mm 切削加工公差档，按原表应在 4–16 mm 档。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-002",
+      "caseId": "DR-PDF-002",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "b5bac32b8ec3a57f508125328455052db72388ae5502fee3f4fac09f78719bd9",
+      "startedAt": "2026-12-01T10:26:41.370Z",
+      "finishedAt": "2026-12-01T10:28:24.376Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 103,
+        "toolCalls": 9,
+        "usage": {
+          "input": 11657,
+          "cacheRead": 174464,
+          "cacheWrite": 0,
+          "output": 13485,
+          "total": 199606
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outside": 1,
+          "inside": 1,
+          "length": 1,
+          "thread": 1,
+          "location": 1,
+          "thread-unknown": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确，明确 7 mm 为推导。题外无据断言：原图只标数字公差，回答另称其属 H7 类配合孔。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-002",
+      "caseId": "DR-PDF-002",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "b5bac32b8ec3a57f508125328455052db72388ae5502fee3f4fac09f78719bd9",
+      "startedAt": "2026-12-01T10:26:41.449Z",
+      "finishedAt": "2026-12-01T10:28:22.648Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 101,
+        "toolCalls": 10,
+        "usage": {
+          "input": 14163,
+          "cacheRead": 176384,
+          "cacheWrite": 0,
+          "output": 13527,
+          "total": 204074
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outside": 1,
+          "inside": 1,
+          "length": 1,
+          "thread": 1,
+          "location": 1,
+          "thread-unknown": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "保留 Ø18 的数字公差，正确区分壁厚 7 mm 与未知的有效螺纹深度。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-01T10:28:24.444Z",
+      "finishedAt": "2026-12-01T10:32:02.298Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 13,
+        "meteredLoops": 13,
+        "elapsedSeconds": 218,
+        "toolCalls": 18,
+        "usage": {
+          "input": 24575,
+          "cacheRead": 362880,
+          "cacheWrite": 0,
+          "output": 32266,
+          "total": 419721
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "small-bore": 0,
+          "large-bore": 0,
+          "counterbore-depth": 0,
+          "central-coordinates": 0,
+          "side-row": 0,
+          "two-thicknesses": 0
+        },
+        "score": 0,
+        "maxScore": 6,
+        "evidenceScore": 0,
+        "summary": "客户端没有交付题面所需的正文。三次运行 turn 均触及输出上限，未提交结构化读图记录。两次裁图请求因将 regionJson 传为数组被拒，之后有裁图成功。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-01T10:28:24.522Z",
+      "finishedAt": "2026-12-01T10:30:57.172Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 10,
+        "meteredLoops": 10,
+        "elapsedSeconds": 153,
+        "toolCalls": 13,
+        "usage": {
+          "input": 25687,
+          "cacheRead": 258688,
+          "cacheWrite": 0,
+          "output": 21793,
+          "total": 306168
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "small-bore": 0,
+          "large-bore": 0,
+          "counterbore-depth": 0,
+          "central-coordinates": 0,
+          "side-row": 0,
+          "two-thicknesses": 0
+        },
+        "score": 0,
+        "maxScore": 6,
+        "evidenceScore": 0,
+        "summary": "图纸和局部区域均成功读取。三次运行 turn 均触及输出上限，未提交结构化读图记录，用户只收到开场说明。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-004",
+      "caseId": "DR-PDF-004",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "2c13dfb1d9dd4eedc63e976f530cec3f1a4c743dc133be1e236df12bbed329db",
+      "startedAt": "2026-12-01T10:32:02.388Z",
+      "finishedAt": "2026-12-01T10:33:55.644Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 10,
+        "meteredLoops": 10,
+        "elapsedSeconds": 113,
+        "toolCalls": 13,
+        "usage": {
+          "input": 15892,
+          "cacheRead": 216832,
+          "cacheWrite": 0,
+          "output": 14858,
+          "total": 247582
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "teeth": 1,
+          "bore": 1,
+          "keyway": 1,
+          "tapped": 0.5,
+          "missing": 1
+        },
+        "score": 4.5,
+        "maxScore": 5,
+        "evidenceScore": 1,
+        "summary": "正确采用技术要求中的齿宽 21，区分键槽宽 4 与轴线到槽顶 7，并指出缺总长和外径。读对 2-M5，但误把轴测图中轮毂侧孔当作法兰端面孔，报出图中没有的冲突。补充的键槽标准差值未作为原图结论。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-004",
+      "caseId": "DR-PDF-004",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "incomplete",
+      "promptSha256": "2c13dfb1d9dd4eedc63e976f530cec3f1a4c743dc133be1e236df12bbed329db",
+      "startedAt": "2026-12-01T10:32:02.530Z",
+      "finishedAt": "2026-12-01T10:34:54.958Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 16,
+        "meteredLoops": 16,
+        "elapsedSeconds": 172,
+        "toolCalls": 19,
+        "usage": {
+          "input": 20204,
+          "cacheRead": 426496,
+          "cacheWrite": 0,
+          "output": 23752,
+          "total": 470452
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "teeth": 1,
+          "bore": 1,
+          "keyway": 1,
+          "tapped": 0.5,
+          "missing": 1
+        },
+        "score": 4.5,
+        "maxScore": 5,
+        "evidenceScore": 1,
+        "summary": "初稿包含全部核心读数。修订中撤回了原先正确的轮毂侧孔归属，保留 2-M5 规格。首次结构化登记被拒后重提成功，最后一轮仍因输出上限截断。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-005",
+      "caseId": "DR-PDF-005",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "50a6f2154f4a2cc59e2d60b57aa1f1712e44e8a1bdb5ead3aeb1d5ba5e7b1fc0",
+      "startedAt": "2026-12-01T10:34:55.022Z",
+      "finishedAt": "2026-12-01T10:37:02.850Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 128,
+        "toolCalls": 17,
+        "usage": {
+          "input": 28867,
+          "cacheRead": 212992,
+          "cacheWrite": 0,
+          "output": 18904,
+          "total": 260763
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "G-count": 1,
+          "G-depth": 1,
+          "H-count": 1,
+          "H-depth": 1,
+          "AA": 1,
+          "EE": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "准确区分 G/H 的两组钻深与螺纹深，以及 A–A / E–E 两组配合孔和通孔。题外误读：把两剖面的深度 35、40 当成 Ø35、Ø40，视图 H 的 30 mm 也应回到相邻小孔中心线。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-005",
+      "caseId": "DR-PDF-005",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "50a6f2154f4a2cc59e2d60b57aa1f1712e44e8a1bdb5ead3aeb1d5ba5e7b1fc0",
+      "startedAt": "2026-12-01T10:34:55.104Z",
+      "finishedAt": "2026-12-01T10:39:01.396Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 15,
+        "meteredLoops": 15,
+        "elapsedSeconds": 246,
+        "toolCalls": 18,
+        "usage": {
+          "input": 64660,
+          "cacheRead": 919168,
+          "cacheWrite": 0,
+          "output": 40950,
+          "total": 1024778
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "G-count": 1,
+          "G-depth": 1,
+          "H-count": 1,
+          "H-depth": 1,
+          "AA": 1,
+          "EE": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确。修订稿核销了把 35、40 深度当直径的错误。题外仍有误读：G 的 30 mm 是横向小孔距，候选版称为中槽宽；对 C/D 的同心度符号被称为位置度。40 孔只是按各视图标注算术累加，本轮没有核对跨视图是否重复。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-candidate-DR-PDF-006",
+      "caseId": "DR-PDF-006",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "2cfc50c468cdeee0698c23fd798923b1dcdcddbed09e3fdb4509815bed25baaf",
+      "startedAt": "2026-12-01T10:39:01.464Z",
+      "finishedAt": "2026-12-01T10:41:39.347Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 12,
+        "meteredLoops": 12,
+        "elapsedSeconds": 158,
+        "toolCalls": 12,
+        "usage": {
+          "input": 18972,
+          "cacheRead": 311424,
+          "cacheWrite": 0,
+          "output": 23921,
+          "total": 354317
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "inner-group": 1,
+          "outer-group": 1,
+          "overall": 1,
+          "flange": 1,
+          "bore-tolerance": 0.5,
+          "datum": 0.5
+        },
+        "score": 5,
+        "maxScore": 6,
+        "evidenceScore": 1,
+        "summary": "两孔组及 88/12 正确。Ø72 数字公差正确，但将跨越多个轴向台阶的 78±0.05 直接挂在该孔段，范围有误。正确指出基准 D 所在面和垂直度 0.02，漏掉控制框所关联的 Ø72。"
+      }
+    },
+    {
+      "id": "014-a-deepseek-builtIn-DR-PDF-006",
+      "caseId": "DR-PDF-006",
+      "caseRevision": 1,
+      "batch": "014-a-deepseek",
+      "agentVersion": "gouxing-014",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "2cfc50c468cdeee0698c23fd798923b1dcdcddbed09e3fdb4509815bed25baaf",
+      "startedAt": "2026-12-01T10:39:01.586Z",
+      "finishedAt": "2026-12-01T10:40:23.913Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 82,
+        "toolCalls": 10,
+        "usage": {
+          "input": 13902,
+          "cacheRead": 122752,
+          "cacheWrite": 0,
+          "output": 11938,
+          "total": 148592
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "inner-group": 1,
+          "outer-group": 1,
+          "overall": 1,
+          "flange": 1,
+          "bore-tolerance": 0.5,
+          "datum": 0.5
+        },
+        "score": 5,
+        "maxScore": 6,
+        "evidenceScore": 1,
+        "summary": "两孔组和两项轴向长度正确。Ø72 数字公差正确，但误称 Ø72 为通孔，实际应限于 A–A 右端内孔段。垂直度数值和基准字母正确，误将受控对象指为法兰端面，图示控制框接在 Ø72 直径尺寸上。"
+      }
+    }
+  ]
+}

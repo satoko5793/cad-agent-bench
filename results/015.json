@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "batch": "015",
+  "runs": [
+    {
+      "id": "015-default-DR-PDF-001",
+      "caseId": "DR-PDF-001",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "default",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptSha256": "cd1c3d1db5525aff1f58c048af8fa54f23784792164efda9abf0d1b781026a18",
+      "startedAt": "2026-12-02T05:46:17.820Z",
+      "finishedAt": "2026-12-02T05:47:54.879Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 10,
+        "meteredLoops": 10,
+        "elapsedSeconds": 97,
+        "toolCalls": 8,
+        "usage": {
+          "input": 25564,
+          "cacheRead": 235904,
+          "cacheWrite": 0,
+          "output": 13272,
+          "total": 274740
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "识读五个明标尺寸并说明派生长度，能定位轴向量测端面。"
+      },
+      "review": {
+        "basis": "首轮冻结的六项图纸读数",
+        "items": [
+          {
+            "topic": "外径和内孔",
+            "rating": "ok",
+            "comment": "法兰 Ø8、上段 Ø5.8、内孔 Ø4.2 均正确。用主视图轮廓或虚线定位，端面三圈可回查。"
+          },
+          {
+            "topic": "轴向长度",
+            "rating": "ok",
+            "comment": "总长 6 mm，法兰厚 2.5 mm，分别说明量取的端面。"
+          },
+          {
+            "topic": "推导与直接读数",
+            "rating": "ok",
+            "comment": "3.5 mm 明确写成 6−2.5 的推导；通孔性质也说明是由贯通虚线推读。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "015-default-DR-PDF-004",
+      "caseId": "DR-PDF-004",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "default",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptSha256": "2c13dfb1d9dd4eedc63e976f530cec3f1a4c743dc133be1e236df12bbed329db",
+      "startedAt": "2026-12-02T05:46:18.410Z",
+      "finishedAt": "2026-12-02T05:48:23.723Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 125,
+        "toolCalls": 9,
+        "usage": {
+          "input": 15999,
+          "cacheRead": 250880,
+          "cacheWrite": 0,
+          "output": 17397,
+          "total": 284276
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "主要读数齐；识别 2-M5 后又将是否为光孔列为待确认。"
+      },
+      "review": {
+        "basis": "同步轮五项冻结读数 · 原 PDF 技术要求与轮毂标注",
+        "items": [
+          {
+            "topic": "齿形、轴孔与键槽",
+            "rating": "ok",
+            "comment": "齿型、齿数、齿宽和 Ø10 轴孔正确；4 mm 为槽宽，7 mm 从孔轴线量到槽顶。"
+          },
+          {
+            "topic": "建模缺项",
+            "rating": "ok",
+            "comment": "指出总长和挡边外径没有明标，比例估量与正式图注分别表述。"
+          },
+          {
+            "topic": "2-M5 的解读",
+            "rating": "warn",
+            "comment": "抄出了 2-M5，又把是否为光孔列作疑问。M5 已指明螺纹；待确认的是深度、位置等缺项。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "015-batch-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "batch",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-02T05:46:18.113Z",
+      "finishedAt": "2026-12-02T05:51:38.391Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 320,
+        "toolCalls": 9,
+        "usage": {
+          "input": 24192,
+          "cacheRead": 264448,
+          "cacheWrite": 0,
+          "output": 10516,
+          "total": 299156
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "取回批量选区后等待项目内分析脚本的写入确认，截止时无可判分答案。"
+      }
+    },
+    {
+      "id": "015-default-DR-MATCH-003",
+      "caseId": "DR-MATCH-003",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "default",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "promptSha256": "9a3dcd3677dd5b5eda02e69fd4c1e85a7995d0cb4d4906fbdea239673d3bfdf0",
+      "startedAt": "2026-12-02T05:53:35.693Z",
+      "finishedAt": "2026-12-02T05:58:56.340Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 19,
+        "meteredLoops": 18,
+        "elapsedSeconds": 321,
+        "toolCalls": 20,
+        "usage": {
+          "input": 54524,
+          "cacheRead": 1029504,
+          "cacheWrite": 0,
+          "output": 43357,
+          "total": 1127385
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "截止前只有初稿。测得 STEP 包络厚度但未认出 PDF 的外包标注。"
+      }
+    },
+    {
+      "id": "015-native-publish-DR-SW-001",
+      "caseId": "DR-SW-001",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "native-publish",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "15fb4a740b8eb53344ad17d28a2dc31148edaa83f78e2a2c7077f649178fa912",
+      "startedAt": "2026-12-02T05:46:24.030Z",
+      "finishedAt": "2026-12-02T05:51:22.451Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 25,
+        "meteredLoops": 25,
+        "elapsedSeconds": 298,
+        "toolCalls": 32,
+        "usage": {
+          "input": 42532,
+          "cacheRead": 1384448,
+          "cacheWrite": 0,
+          "output": 36860,
+          "total": 1463840
+        }
+      },
+      "nativeDeliveries": 3,
+      "firstDeliverySeconds": 228,
+      "evaluation": {
+        "kind": "native",
+        "items": {
+          "twoLocalViews": true,
+          "partHolesAndThickness": true,
+          "plateThicknessAnnotated": true,
+          "pitchLinked": true,
+          "diameterCallouts": true,
+          "noDangling": true,
+          "noValueOverrides": true,
+          "twoCenterMarks": true,
+          "preservedOtherDimensions": true,
+          "preservedTechnicalNote": true
+        },
+        "score": 10,
+        "maxScore": 10,
+        "summary": "核对暂存件并交付三份成品，独立重开通过十项条件。"
+      }
+    },
+    {
+      "id": "015-native-publish-DR-SW-002",
+      "caseId": "DR-SW-002",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "native-publish",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [
+        {
+          "id": "drawing-authoring",
+          "revision": "ed27a0537230472000139712a331609460283de9d3e779685c82ab6b35ded853",
+          "version": "1.0.0"
+        },
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "064bbc169f49e6f3116b940029dc66ec9cc7e4bd77961b26950bb6becd7d9b9d",
+      "startedAt": "2026-12-02T06:00:40.982Z",
+      "finishedAt": "2026-12-02T06:12:51.947Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 73,
+        "meteredLoops": 72,
+        "elapsedSeconds": 731,
+        "toolCalls": 74,
+        "usage": {
+          "input": 43773,
+          "cacheRead": 5705984,
+          "cacheWrite": 0,
+          "output": 77464,
+          "total": 5827221
+        }
+      },
+      "nativeDeliveries": 3,
+      "firstDeliverySeconds": 711,
+      "evaluation": {
+        "kind": "native",
+        "items": {
+          "twoLocalViews": true,
+          "partHolesAndThickness": true,
+          "plateThicknessAnnotated": true,
+          "pitchLinked": true,
+          "diameterCallouts": true,
+          "noDangling": true,
+          "noValueOverrides": true,
+          "twoCenterMarks": true,
+          "preservedOtherDimensions": true,
+          "preservedTechnicalNote": true
+        },
+        "score": 10,
+        "maxScore": 10,
+        "summary": "修正孔距、孔径和中心标记挂接。独立重开通过十项条件。版号仍沿用 R0。"
+      },
+      "review": {
+        "basis": "修图交付包的独立 SOLIDWORKS 重开回执",
+        "items": [
+          {
+            "topic": "替孔后的尺寸与标注",
+            "rating": "ok",
+            "comment": "真实孔距 21 mm，孔径 Ø6 和 Ø5，孔径与中心标记都挂到对应实体。"
+          },
+          {
+            "topic": "交付与回读",
+            "rating": "ok",
+            "comment": "三件均发布。独立重开验证视图引用、挂接、原有关键尺寸和技术说明。"
+          },
+          {
+            "topic": "图面待改",
+            "rating": "warn",
+            "comment": "版号仍写 R0，孔径文字靠上轮廓线较近。两点都属于本轮图面遗留项。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "015-single-DR-PDF-003",
+      "caseId": "DR-PDF-003",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "single",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "promptSha256": "d3d7cdfbafb4e73e0fc43ac11cdbad2e304127a84e6f81442d79299c7dee58a0",
+      "startedAt": "2026-12-02T05:50:48.625Z",
+      "finishedAt": "2026-12-02T05:56:09.115Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 6,
+        "elapsedSeconds": 320,
+        "toolCalls": 8,
+        "usage": {
+          "input": 23420,
+          "cacheRead": 115584,
+          "cacheWrite": 0,
+          "output": 5272,
+          "total": 144276
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "逐区取证后等待项目内脚本写入确认，截止时无可判分答案。"
+      }
+    },
+    {
+      "id": "015-legacy-terminal-DR-SW-001",
+      "caseId": "DR-SW-001",
+      "caseRevision": 1,
+      "batch": "015",
+      "agentVersion": "gouxing-015",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-015",
+      "arm": "legacy-terminal",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "status": "deadline",
+      "promptSha256": "15fb4a740b8eb53344ad17d28a2dc31148edaa83f78e2a2c7077f649178fa912",
+      "startedAt": "2026-12-02T05:52:59.805Z",
+      "finishedAt": "2026-12-02T06:00:29.908Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 44,
+        "meteredLoops": 43,
+        "elapsedSeconds": 450,
+        "toolCalls": 44,
+        "usage": {
+          "input": 33451,
+          "cacheRead": 2839552,
+          "cacheWrite": 0,
+          "output": 59541,
+          "total": 2932544
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "qualitative",
+        "summary": "三份暂存件齐全，截止前未由客户端发布。"
+      }
+    }
+  ]
+}

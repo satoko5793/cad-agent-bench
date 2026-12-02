@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "batch": "013-gpt",
+  "runs": [
+    {
+      "id": "013-gpt-DR-SW-003",
+      "caseId": "DR-SW-003",
+      "caseRevision": 1,
+      "batch": "013-gpt",
+      "agentVersion": "gouxing-013-gpt",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "native-drawing-013-gpt",
+      "skillPreset": null,
+      "skillsPinned": [],
+      "status": "completed",
+      "nativeDeliveries": 3,
+      "promptSha256": "20005163b4267a26df7674be74bd7a9d7de0af03d3ff74be68aa6796f4896ac5",
+      "observedAt": "2026-12-01T08:03:11.675Z",
+      "metrics": {
+        "clientTurns": 2,
+        "runtimeTurns": 4,
+        "loops": 54,
+        "meteredLoops": 51,
+        "elapsedSeconds": null,
+        "toolCalls": 50,
+        "usage": {
+          "input": 1668350,
+          "cacheRead": 1364736,
+          "cacheWrite": 0,
+          "output": 15606,
+          "total": 3048692
+        }
+      },
+      "evaluation": {
+        "kind": "native",
+        "items": {
+          "twoLocalViews": true,
+          "partHolesAndThickness": true,
+          "plateThicknessAnnotated": true,
+          "pitchLinked": true,
+          "diameterCallouts": true,
+          "noDangling": true,
+          "noValueOverrides": true,
+          "twoCenterMarks": true,
+          "preservedOtherDimensions": true,
+          "preservedTechnicalNote": true
+        },
+        "score": 10,
+        "maxScore": 10,
+        "summary": "独立重开通过十项条件；历史输入与 DeepSeek 工程图批次不同。"
+      }
+    },
+    {
+      "id": "013-gpt-DR-SW-004",
+      "caseId": "DR-SW-004",
+      "caseRevision": 1,
+      "batch": "013-gpt",
+      "agentVersion": "gouxing-013-gpt",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "native-drawing-013-gpt",
+      "skillPreset": null,
+      "skillsPinned": [],
+      "status": "completed",
+      "nativeDeliveries": 3,
+      "promptSha256": "4473627b4fa7b86e5fd0cae1707d175cc281083c23335693bf094f85c6440145",
+      "observedAt": "2026-12-01T08:03:11.703Z",
+      "metrics": {
+        "clientTurns": 2,
+        "runtimeTurns": 4,
+        "loops": 49,
+        "meteredLoops": 46,
+        "elapsedSeconds": null,
+        "toolCalls": 45,
+        "usage": {
+          "input": 1402008,
+          "cacheRead": 1411328,
+          "cacheWrite": 0,
+          "output": 16695,
+          "total": 2830031
+        }
+      },
+      "evaluation": {
+        "kind": "native",
+        "items": {
+          "twoLocalViews": true,
+          "partHolesAndThickness": true,
+          "plateThicknessAnnotated": true,
+          "pitchLinked": true,
+          "diameterCallouts": true,
+          "noDangling": true,
+          "noValueOverrides": true,
+          "twoCenterMarks": true,
+          "preservedOtherDimensions": true,
+          "preservedTechnicalNote": true
+        },
+        "score": 10,
+        "maxScore": 10,
+        "summary": "独立重开通过十项条件；历史输入与 DeepSeek 工程图批次不同。"
+      }
+    }
+  ]
+}

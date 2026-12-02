@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "state": "pending-review",
+  "protocol": "proposed-drawing-017",
+  "items": [
+    {
+      "caseId": "DR-PDF-013",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-PDF-014",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-PDF-015",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-PDF-016",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-MATCH-001",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-MATCH-002",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-MATCH-003",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "gpt-6.2-sol"
+      ],
+      "reuseRunIds": [
+        "016-default-DR-MATCH-003"
+      ]
+    }
+  ]
+}

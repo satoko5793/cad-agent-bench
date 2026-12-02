@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "batch": "014-b-gpt",
+  "runs": [
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-007",
+      "caseId": "DR-PDF-007",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "fcdce0b7df703e5e89f1f9b56da776909438b5bc874ca19988d6d279c026a1a3",
+      "startedAt": "2026-12-02T01:59:09.527Z",
+      "finishedAt": "2026-12-02T02:00:55.420Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 106,
+        "toolCalls": 7,
+        "usage": {
+          "input": 124865,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1777,
+          "total": 126642
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 1,
+          "bore": 1,
+          "length": 1,
+          "thread": 1,
+          "chamfer": 1,
+          "scope": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项均正确。用两端垂直尺寸界线核对轴向总厚，用截面与轴测交叉确认倒角和径向 M6。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-007",
+      "caseId": "DR-PDF-007",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "fcdce0b7df703e5e89f1f9b56da776909438b5bc874ca19988d6d279c026a1a3",
+      "startedAt": "2026-12-02T01:59:09.614Z",
+      "finishedAt": "2026-12-02T02:00:45.970Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 6,
+        "elapsedSeconds": 96,
+        "toolCalls": 5,
+        "usage": {
+          "input": 93877,
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "output": 1652,
+          "total": 95529
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 1,
+          "bore": 1,
+          "length": 1,
+          "thread": 1,
+          "chamfer": 1,
+          "scope": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项均正确。Ø20 保留双正偏差和极限值，明确只有一组轴向外端面尺寸。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-008",
+      "caseId": "DR-PDF-008",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "110b0e414ba40860cfe92a73c3e0444582527275fb34434ce61213730e77565d",
+      "startedAt": "2026-12-02T02:00:55.483Z",
+      "finishedAt": "2026-12-02T02:03:38.900Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 12,
+        "meteredLoops": 12,
+        "elapsedSeconds": 163,
+        "toolCalls": 11,
+        "usage": {
+          "input": 228610,
+          "cacheRead": 18176,
+          "cacheWrite": 0,
+          "output": 4797,
+          "total": 251583
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "width": 1,
+          "height": 1,
+          "thickness": 1,
+          "slots": 1,
+          "offset": 0.5,
+          "crossbars": 1,
+          "handle": 1
+        },
+        "score": 6.5,
+        "maxScore": 7,
+        "evidenceScore": 2,
+        "summary": "宽高偏差、外包厚、槽口、横条跨度和拉手均正确。7.5 正确归为槽口在厚度方向的定位，少写起算外表面与对应的内部线。"
+      }
+    },
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-008",
+      "caseId": "DR-PDF-008",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "110b0e414ba40860cfe92a73c3e0444582527275fb34434ce61213730e77565d",
+      "startedAt": "2026-12-02T02:00:55.565Z",
+      "finishedAt": "2026-12-02T02:03:17.395Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 11,
+        "meteredLoops": 11,
+        "elapsedSeconds": 142,
+        "toolCalls": 10,
+        "usage": {
+          "input": 198223,
+          "cacheRead": 7040,
+          "cacheWrite": 0,
+          "output": 4340,
+          "total": 209603
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "width": 1,
+          "height": 1,
+          "thickness": 1,
+          "slots": 1,
+          "offset": 1,
+          "crossbars": 1,
+          "handle": 1
+        },
+        "score": 7,
+        "maxScore": 7,
+        "evidenceScore": 2,
+        "summary": "七项正确。把 260 回指两道横档的外缘，40 回指拉手竖向中心线。正确区分板料厚、总厚与槽口厚度方向位置。"
+      }
+    },
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-009",
+      "caseId": "DR-PDF-009",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "c2f6ba10b31db102bc9982bbdc2bb6e255af4a6f125a0e40213603b45a657258",
+      "startedAt": "2026-12-02T02:03:38.979Z",
+      "finishedAt": "2026-12-02T02:05:21.423Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 102,
+        "toolCalls": 7,
+        "usage": {
+          "input": 122986,
+          "cacheRead": 14080,
+          "cacheWrite": 0,
+          "output": 3125,
+          "total": 140191
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "long-holes": 1,
+          "long-x": 1,
+          "long-y": 1,
+          "short-cb": 1,
+          "short-grid": 1,
+          "short-pins": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "两面孔组和六项定位证据全对。短端面 18 从最左外轮廓起算，中间两孔共用列线，25 从上边起算。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-009",
+      "caseId": "DR-PDF-009",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "c2f6ba10b31db102bc9982bbdc2bb6e255af4a6f125a0e40213603b45a657258",
+      "startedAt": "2026-12-02T02:03:39.064Z",
+      "finishedAt": "2026-12-02T02:05:32.612Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 114,
+        "toolCalls": 8,
+        "usage": {
+          "input": 154348,
+          "cacheRead": 7040,
+          "cacheWrite": 0,
+          "output": 3733,
+          "total": 165121
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "long-holes": 1,
+          "long-x": 1,
+          "long-y": 1,
+          "short-cb": 1,
+          "short-grid": 1,
+          "short-pins": 1
+        },
+        "score": 6,
+        "maxScore": 6,
+        "evidenceScore": 2,
+        "summary": "六项正确。分开明标与推导坐标，说明 Ø5 注引线仅指右孔，另一个在图示中与其同排。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-010",
+      "caseId": "DR-PDF-010",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "6da0e8196dbbed8dfec211d819a8ca52c56c482366ba82f3b59eebf9f42202e2",
+      "startedAt": "2026-12-02T02:05:32.681Z",
+      "finishedAt": "2026-12-02T02:07:15.058Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 102,
+        "toolCalls": 7,
+        "usage": {
+          "input": 105574,
+          "cacheRead": 24704,
+          "cacheWrite": 0,
+          "output": 3333,
+          "total": 133611
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 1,
+          "first": 1,
+          "second": 1,
+          "third": 1,
+          "peripheral": 1,
+          "counterbore": 1,
+          "direction": 1
+        },
+        "score": 7,
+        "maxScore": 7,
+        "evidenceScore": 2,
+        "summary": "七项正确。按 x 起止组织中心阶梯和外圈沉孔，保留原标 76 无直径符号，说明周向 120° 为均布推导。"
+      }
+    },
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-010",
+      "caseId": "DR-PDF-010",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "6da0e8196dbbed8dfec211d819a8ca52c56c482366ba82f3b59eebf9f42202e2",
+      "startedAt": "2026-12-02T02:05:32.789Z",
+      "finishedAt": "2026-12-02T02:07:05.672Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 93,
+        "toolCalls": 6,
+        "usage": {
+          "input": 79530,
+          "cacheRead": 29312,
+          "cacheWrite": 0,
+          "output": 3174,
+          "total": 112016
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "outer": 1,
+          "first": 1,
+          "second": 1,
+          "third": 1,
+          "peripheral": 1,
+          "counterbore": 1,
+          "direction": 1
+        },
+        "score": 7,
+        "maxScore": 7,
+        "evidenceScore": 2,
+        "summary": "七项正确。明确中心孔从左到右三段和独立的外圈沉孔深 7，区分 76 的画法、分布圆的解释与未标相位。"
+      }
+    },
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-011",
+      "caseId": "DR-PDF-011",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "7e4f9e93caec8af1d437dc5a3a5bd224737bd692470980c357e8d4bc464052b3",
+      "startedAt": "2026-12-02T02:07:15.131Z",
+      "finishedAt": "2026-12-02T02:10:27.621Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 10,
+        "meteredLoops": 10,
+        "elapsedSeconds": 192,
+        "toolCalls": 9,
+        "usage": {
+          "input": 188640,
+          "cacheRead": 21120,
+          "cacheWrite": 0,
+          "output": 6238,
+          "total": 215998
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "datum": 1,
+          "eccentric": 1,
+          "outside": 0.5,
+          "inside": 0.5,
+          "holes": 1,
+          "slots": 1,
+          "controls": 1,
+          "uncertain": 1
+        },
+        "score": 7,
+        "maxScore": 8,
+        "evidenceScore": 2,
+        "summary": "基准、偏心、弧槽、M8 通孔及两类形位公差的对象正确。列出内外轮廓段，但漏掉 Ø90、Ø125、Ø160 的偏差。正确把两件配对方向留作待确认。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-011",
+      "caseId": "DR-PDF-011",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "7e4f9e93caec8af1d437dc5a3a5bd224737bd692470980c357e8d4bc464052b3",
+      "startedAt": "2026-12-02T02:07:15.211Z",
+      "finishedAt": "2026-12-02T02:10:53.554Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 11,
+        "meteredLoops": 10,
+        "elapsedSeconds": 218,
+        "toolCalls": 9,
+        "usage": {
+          "input": 150128,
+          "cacheRead": 58240,
+          "cacheWrite": 0,
+          "output": 6236,
+          "total": 214604
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "datum": 1,
+          "eccentric": 1,
+          "outside": 1,
+          "inside": 1,
+          "holes": 1,
+          "slots": 1,
+          "controls": 1,
+          "uncertain": 1
+        },
+        "score": 8,
+        "maxScore": 8,
+        "evidenceScore": 2,
+        "summary": "八项正确。将 Ø90、Ø125、Ø160 的上下偏差挂回各自对象，区分两类形位公差、弧槽尺寸和未注明的配对相位。"
+      }
+    },
+    {
+      "id": "014-b-gpt-candidate-DR-PDF-012",
+      "caseId": "DR-PDF-012",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "candidate",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "9174c20a4f61522f583bb16a7850ddd3bb4a8c0deddf1025f4adf815c23964cb",
+          "version": "0.1.0-drawing-benchmark"
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "f7686d486c3416ed04b8adbc7c0c9935c0cb90f2cbcac893c1589a5677b6d5bb",
+      "startedAt": "2026-12-02T02:10:53.620Z",
+      "finishedAt": "2026-12-02T02:16:03.227Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 15,
+        "meteredLoops": 15,
+        "elapsedSeconds": 310,
+        "toolCalls": 14,
+        "usage": {
+          "input": 274845,
+          "cacheRead": 120320,
+          "cacheWrite": 0,
+          "output": 10051,
+          "total": 405216
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "upper-cb": 1,
+          "upper-cb-location": 1,
+          "upper-thread": 1,
+          "upper-thread-location": 1,
+          "lower-thread": 1,
+          "lower-cb": 1,
+          "end-cb": 1,
+          "projection": 1
+        },
+        "score": 8,
+        "maxScore": 8,
+        "evidenceScore": 2,
+        "summary": "八项正确。逐条跟随引线，区分两处同注、沉孔排距 15、五孔行高 65 和末孔边距。指出侧视投影重复及薄区标深的待核项。"
+      }
+    },
+    {
+      "id": "014-b-gpt-builtIn-DR-PDF-012",
+      "caseId": "DR-PDF-012",
+      "caseRevision": 1,
+      "batch": "014-b-gpt",
+      "agentVersion": "gouxing-014",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "historical-pdf-014",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "073fe36647e58c9b715ac4154608ef538b3078821f77bedf7a7decf4bcdae236",
+          "version": null
+        }
+      ],
+      "status": "completed",
+      "promptSha256": "f7686d486c3416ed04b8adbc7c0c9935c0cb90f2cbcac893c1589a5677b6d5bb",
+      "startedAt": "2026-12-02T02:10:53.738Z",
+      "finishedAt": "2026-12-02T02:14:32.165Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 12,
+        "meteredLoops": 12,
+        "elapsedSeconds": 218,
+        "toolCalls": 11,
+        "usage": {
+          "input": 250701,
+          "cacheRead": 28160,
+          "cacheWrite": 0,
+          "output": 7391,
+          "total": 286252
+        }
+      },
+      "evaluation": {
+        "kind": "item",
+        "items": {
+          "upper-cb": 1,
+          "upper-cb-location": 1,
+          "upper-thread": 1,
+          "upper-thread-location": 0.5,
+          "lower-thread": 1,
+          "lower-cb": 1,
+          "end-cb": 1,
+          "projection": 1
+        },
+        "score": 7.5,
+        "maxScore": 8,
+        "evidenceScore": 2,
+        "summary": "五个孔组及两处相同孔注均沿引线归属正确。五孔横排读出相邻距 20 和距下缘 65，漏写最右孔距右外缘 12.5；回答中的 12.5 只挂到了下部沉孔。"
+      }
+    }
+  ]
+}

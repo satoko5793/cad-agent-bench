@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "currentReference": "gouxing-20261202-reference",
+  "versions": [
+    {
+      "id": "gouxing-013-gpt",
+      "product": "构形 / Gouxing CAD",
+      "appVersion": null,
+      "gitBase": null,
+      "sourceState": "unrecorded",
+      "runtimeVersion": null,
+      "note": "013 GPT 实验留有客户端、模型及原生 CAD 回执。应用版本与源码快照未冻结。"
+    },
+    {
+      "id": "gouxing-014",
+      "product": "构形 / Gouxing CAD",
+      "appVersion": "1.3.0-dev.4",
+      "versionBasis": "基准提交的 package.json",
+      "gitBase": "023edbf821f6c7e84749c98f8938518c4cf72e9b",
+      "sourceState": "unrecorded",
+      "runtimeVersion": null,
+      "note": "历史批次记录了 Git 提交和 Skill 修订，未冻结工作树。"
+    },
+    {
+      "id": "gouxing-015",
+      "product": "构形 / Gouxing CAD",
+      "appVersion": "1.3.0-dev.4",
+      "versionBasis": "基准提交的 package.json",
+      "gitBase": "023edbf821f6c7e84749c98f8938518c4cf72e9b",
+      "sourceState": "dirty-unfingerprinted",
+      "runtimeVersion": null,
+      "note": "原记录为 023edbf+working-tree。"
+    },
+    {
+      "id": "gouxing-016",
+      "product": "构形 / Gouxing CAD",
+      "appVersion": "1.3.0-dev.4",
+      "versionBasis": "基准提交的 package.json",
+      "gitBase": "023edbf821f6c7e84749c98f8938518c4cf72e9b",
+      "sourceState": "dirty-unfingerprinted",
+      "runtimeVersion": null,
+      "note": "补跑在源码工作树运行，包含无实验总时限和项目脚本确认调整。未采集当时工作树哈希。"
+    },
+    {
+      "id": "gouxing-20261202-reference",
+      "product": "构形 / Gouxing CAD",
+      "appVersion": "1.3.0-dev.4",
+      "versionBasis": "当前源码 package.json",
+      "gitBase": "023edbf821f6c7e84749c98f8938518c4cf72e9b",
+      "sourceState": "dirty-fingerprinted",
+      "runtimeVersion": "0.2.2-rc.1",
+      "sourceFingerprint": {
+        "algorithm": "sha256-path-nul-content-digest-v1",
+        "sha256": "5a4a2146f9dc1eff74819a67035253855c7ebfda102bdd42debe38eaf6cfa7ea",
+        "fileCount": 277,
+        "roots": [
+          "desktop/agent",
+          "desktop/application",
+          "desktop/infrastructure",
+          "desktop/cad",
+          "desktop/skills",
+          "desktop/ui",
+          "desktop/main.mjs",
+          "desktop/preload.mjs",
+          "shared",
+          "scripts",
+          "package.json",
+          "package-lock.json"
+        ]
+      },
+      "recordedOn": "2026-12-02",
+      "note": "建库时的源码参考版本，未绑定到历史运行。下次试验应在启动实际客户端前另行记录版本与配置。"
+    }
+  ]
+}
