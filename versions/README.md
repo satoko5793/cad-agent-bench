@@ -44,3 +44,21 @@
 - DSH 运行时 `0.2.2-rc.1`。
 - 建库时的源码参考版本，未绑定到历史运行。下次试验应在启动实际客户端前另行记录版本与配置。
 - 当前指纹 `5a4a2146f9dc1eff74819a67035253855c7ebfda102bdd42debe38eaf6cfa7ea`，覆盖 277 个文件。
+
+## gouxing-017-frozen
+
+- 应用版本 `1.3.0-dev.5`。
+- Git 基准 `023edbf821f6c7e84749c98f8938518c4cf72e9b`。
+- 源码状态 `dirty-fingerprinted-frozen`。
+- DSH 运行时 `0.2.2-rc.1`。
+- 两模型均从同一冻结工作树快照运行；源码和受限附件留在本地。Node v24.22.3。
+- 当前指纹 `ca28bd246854ad7f6648f4b0076255ca9a9ad3ce2ce8f545dba35715258bade8`，覆盖 1045 个文件。
+
+## gouxing-018-frozen
+
+- 应用版本 `1.3.0-dev.5`。
+- Git 基准 `023edbf821f6c7e84749c98f8938518c4cf72e9b`。
+- 源码状态 `dirty-fingerprinted-frozen`。
+- DSH 运行时 `0.2.2-rc.1`。
+- 018 已启动。冻结源码与受限附件留在本地。Node v24.22.3，Electron 45.3.1。
+- 当前指纹 `63e55541da5c4173596ee7ede7fa20c0879a4001e116fd9a763186588e177d61`，覆盖 1045 个文件。

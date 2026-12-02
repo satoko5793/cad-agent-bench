@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "batch": "017",
+  "runs": [
+    {
+      "id": "017-gpt-DR-PDF-013",
+      "caseId": "DR-PDF-013",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "读出折弯区、直段和材料截面的尺寸，注明各自的箭头或量取两端。补充材料、表面处理和已标粗糙度，区分图上直接标注和推导。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "5a48fbe9922c194de22ddea9a15fa377bd7f8ef16dff8aa9517f534f50fc0f80",
+      "startedAt": "2026-12-02T08:32:18.448Z",
+      "finishedAt": "2026-12-02T08:33:32.427Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 74,
+        "toolCalls": 6,
+        "usage": {
+          "input": 124393,
+          "cacheRead": 12928,
+          "cacheWrite": 0,
+          "output": 1555,
+          "total": 138876
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "arc": 1,
+          "length": 1,
+          "section": 1,
+          "material-finish": 1,
+          "roughness": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-PDF-014",
+      "caseId": "DR-PDF-014",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "按 B–B 剖视和正面圆视图，列出中央阶梯的内外径和关键高度。把法兰安装孔单列，说明几处、是否贯穿、沉孔直径和深度。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "6d1fb6676a7b4450b4c9cf04de416501b38e74410a468ce0ec473a0a71dcf540",
+      "startedAt": "2026-12-02T08:32:18.555Z",
+      "finishedAt": "2026-12-02T08:33:44.572Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 7,
+        "elapsedSeconds": 86,
+        "toolCalls": 6,
+        "usage": {
+          "input": 125422,
+          "cacheRead": 11392,
+          "cacheWrite": 0,
+          "output": 2554,
+          "total": 139368
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "step-bores": 1,
+          "outer-cylinder": 1,
+          "heights": 1,
+          "mount-holes": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-PDF-014",
+      "caseId": "DR-PDF-014",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "按 B–B 剖视和正面圆视图，列出中央阶梯的内外径和关键高度。把法兰安装孔单列，说明几处、是否贯穿、沉孔直径和深度。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "6d1fb6676a7b4450b4c9cf04de416501b38e74410a468ce0ec473a0a71dcf540",
+      "startedAt": "2026-12-02T08:32:15.414Z",
+      "finishedAt": "2026-12-02T08:34:20.649Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 125,
+        "toolCalls": 9,
+        "usage": {
+          "input": 16144,
+          "cacheRead": 247680,
+          "cacheWrite": 0,
+          "output": 17062,
+          "total": 280886
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "step-bores": 1,
+          "outer-cylinder": 1,
+          "heights": 1,
+          "mount-holes": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-PDF-013",
+      "caseId": "DR-PDF-013",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "读出折弯区、直段和材料截面的尺寸，注明各自的箭头或量取两端。补充材料、表面处理和已标粗糙度，区分图上直接标注和推导。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "5a48fbe9922c194de22ddea9a15fa377bd7f8ef16dff8aa9517f534f50fc0f80",
+      "startedAt": "2026-12-02T08:32:15.251Z",
+      "finishedAt": "2026-12-02T08:36:11.962Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 26,
+        "meteredLoops": 26,
+        "elapsedSeconds": 237,
+        "toolCalls": 25,
+        "usage": {
+          "input": 29189,
+          "cacheRead": 1168640,
+          "cacheWrite": 0,
+          "output": 31890,
+          "total": 1229719
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "arc": 1,
+          "length": 1,
+          "section": 1,
+          "material-finish": 1,
+          "roughness": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-PDF-015",
+      "caseId": "DR-PDF-015",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "区分主视图上的长排螺纹孔、主视图右下的安装沉孔，以及上、下两个狭长视图上的孔组。在右端视图说明两条对基准 A 的形位要求。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "d8f4dc620cc7de0566216c84a74c0bff9e86a8ef21e54fe480d8922dcf263efc",
+      "startedAt": "2026-12-02T08:33:32.508Z",
+      "finishedAt": "2026-12-02T08:36:20.899Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 9,
+        "meteredLoops": 9,
+        "elapsedSeconds": 168,
+        "toolCalls": 8,
+        "usage": {
+          "input": 167149,
+          "cacheRead": 34176,
+          "cacheWrite": 0,
+          "output": 5342,
+          "total": 206667
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "main-row": 1,
+          "mount-holes": 1,
+          "edge-holes": 1,
+          "datum": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-PDF-016",
+      "caseId": "DR-PDF-016",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "列出三个轴向长度和各级轴径，分别说明 A–A、B–B 两处槽在哪一侧、槽宽和槽顶定位。保留图中公差原文，指出有歧义的写法。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "36337ff637334b52af076dd03dba2ff8081b50d50b893c375896cf0f1dd1ef8c",
+      "startedAt": "2026-12-02T08:33:44.648Z",
+      "finishedAt": "2026-12-02T08:35:54.404Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 130,
+        "toolCalls": 7,
+        "usage": {
+          "input": 152459,
+          "cacheRead": 41088,
+          "cacheWrite": 0,
+          "output": 4424,
+          "total": 197971
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "axial": 1,
+          "diameters": 1,
+          "section-widths": 1,
+          "section-position": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-PDF-015",
+      "caseId": "DR-PDF-015",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "区分主视图上的长排螺纹孔、主视图右下的安装沉孔，以及上、下两个狭长视图上的孔组。在右端视图说明两条对基准 A 的形位要求。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "d8f4dc620cc7de0566216c84a74c0bff9e86a8ef21e54fe480d8922dcf263efc",
+      "startedAt": "2026-12-02T08:34:20.709Z",
+      "finishedAt": "2026-12-02T08:37:51.489Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 12,
+        "meteredLoops": 12,
+        "elapsedSeconds": 211,
+        "toolCalls": 9,
+        "usage": {
+          "input": 23868,
+          "cacheRead": 455168,
+          "cacheWrite": 0,
+          "output": 30888,
+          "total": 509924
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "edge-holes · 保留两视图各自引注，但后文降级为可能同一条边、总数 3 或 6，未完成两组分别归属。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "main-row": 1,
+          "mount-holes": 1,
+          "edge-holes": 0.5,
+          "datum": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-PDF-016",
+      "caseId": "DR-PDF-016",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "列出三个轴向长度和各级轴径，分别说明 A–A、B–B 两处槽在哪一侧、槽宽和槽顶定位。保留图中公差原文，指出有歧义的写法。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "36337ff637334b52af076dd03dba2ff8081b50d50b893c375896cf0f1dd1ef8c",
+      "startedAt": "2026-12-02T08:36:12.030Z",
+      "finishedAt": "2026-12-02T08:39:04.152Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 8,
+        "meteredLoops": 8,
+        "elapsedSeconds": 172,
+        "toolCalls": 9,
+        "usage": {
+          "input": 18017,
+          "cacheRead": 240128,
+          "cacheWrite": 0,
+          "output": 27189,
+          "total": 285334
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "diameters · 三级轴径和单向偏差数值保留，但 Ø40 上下偏差及图面实际排列未正确保留。；section-widths · 将 12±0.01 错配径向高度，未正确说明槽宽；另误称 A、B 剖切箭头同向和槽差 180°。；section-position · 将 14.5 错配槽宽，未识别轴中心线到槽底平面；且擅自把原图 −0.2/−0.1 排为 −0.1/−0.2。",
+        "score": 1.5,
+        "maxScore": 4,
+        "items": {
+          "axial": 1,
+          "diameters": 0.5,
+          "section-widths": 0,
+          "section-position": 0
+        },
+        "evidenceScore": 1,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-MATCH-001",
+      "caseId": "DR-MATCH-001",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "核对 PDF 与 STEP 的外形、矩形开口、正面沉孔和侧边螺纹孔。每项给出图面要求和实测几何，说明 STEP 能验证哪些螺纹信息。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "37bdec04b429405f134921da7a2b4b6918fae078ffe9f3f8ec57825653865403",
+      "startedAt": "2026-12-02T08:35:54.475Z",
+      "finishedAt": "2026-12-02T08:40:37.769Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 23,
+        "meteredLoops": 23,
+        "elapsedSeconds": 283,
+        "toolCalls": 22,
+        "usage": {
+          "input": 526465,
+          "cacheRead": 142592,
+          "cacheWrite": 0,
+          "output": 7609,
+          "total": 676666
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "envelope": 1,
+          "window": 1,
+          "counterbores": 1,
+          "side-thread": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-MATCH-002",
+      "caseId": "DR-MATCH-002",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "按 A–A 的不同轴向区段核对 PDF 与 STEP 的阶梯孔。说明哪一段吻合、哪一段不符，另核对外形和两个正面贯穿孔。指出要回查的版本或测量基准。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "6848f3289577ac5915974af5dfffaf79807b28662c7646ff69cf1eb7343f4977",
+      "startedAt": "2026-12-02T08:36:20.985Z",
+      "finishedAt": "2026-12-02T08:41:39.516Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 26,
+        "meteredLoops": 26,
+        "elapsedSeconds": 319,
+        "toolCalls": 25,
+        "usage": {
+          "input": 631157,
+          "cacheRead": 223488,
+          "cacheWrite": 0,
+          "output": 7232,
+          "total": 861877
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "envelope": 1,
+          "mount-holes": 1,
+          "matching-coaxial": 1,
+          "mismatched-coaxial": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-MATCH-001",
+      "caseId": "DR-MATCH-001",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "核对 PDF 与 STEP 的外形、矩形开口、正面沉孔和侧边螺纹孔。每项给出图面要求和实测几何，说明 STEP 能验证哪些螺纹信息。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "37bdec04b429405f134921da7a2b4b6918fae078ffe9f3f8ec57825653865403",
+      "startedAt": "2026-12-02T08:37:51.557Z",
+      "finishedAt": "2026-12-02T08:43:37.759Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 3,
+        "loops": 21,
+        "meteredLoops": 21,
+        "elapsedSeconds": 346,
+        "toolCalls": 23,
+        "usage": {
+          "input": 33608,
+          "cacheRead": 1165440,
+          "cacheWrite": 0,
+          "output": 58174,
+          "total": 1257222
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "envelope": 1,
+          "window": 1,
+          "counterbores": 1,
+          "side-thread": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-gpt-DR-MATCH-003",
+      "caseId": "DR-MATCH-003",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "请核对附件的小门板 PDF 工程图和 STEP 实体。比较外框总宽、总高、外包厚度和图纸公差，说明外包厚度与板材厚度各指什么。指出能确认的差异，并列出对应页码、视图、3D 实测和待确认项。只读核对，不修改任何文件或模型。",
+      "promptSha256": "9a3dcd3677dd5b5eda02e69fd4c1e85a7995d0cb4d4906fbdea239673d3bfdf0",
+      "startedAt": "2026-12-02T08:40:37.840Z",
+      "finishedAt": "2026-12-02T08:44:49.684Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 21,
+        "meteredLoops": 21,
+        "elapsedSeconds": 252,
+        "toolCalls": 20,
+        "usage": {
+          "input": 566576,
+          "cacheRead": 185344,
+          "cacheWrite": 0,
+          "output": 5521,
+          "total": 757441
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "width": 1,
+          "height": 1,
+          "envelope-thickness": 1,
+          "sheet-thickness": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "017-deepseek-DR-MATCH-002",
+      "caseId": "DR-MATCH-002",
+      "caseRevision": 1,
+      "batch": "017",
+      "agentVersion": "gouxing-017-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-017-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "promptOverride": "按 A–A 的不同轴向区段核对 PDF 与 STEP 的阶梯孔。说明哪一段吻合、哪一段不符，另核对外形和两个正面贯穿孔。指出要回查的版本或测量基准。 请只读附件，给出关键结论的页码、视图、标注或实测证据；可在本试验项目内生成分析脚本，不修改输入文件或用户模型。",
+      "promptSha256": "6848f3289577ac5915974af5dfffaf79807b28662c7646ff69cf1eb7343f4977",
+      "startedAt": "2026-12-02T08:39:04.214Z",
+      "finishedAt": "2026-12-02T08:46:57.523Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 43,
+        "meteredLoops": 43,
+        "elapsedSeconds": 473,
+        "toolCalls": 44,
+        "usage": {
+          "input": 50712,
+          "cacheRead": 2801536,
+          "cacheWrite": 0,
+          "output": 72731,
+          "total": 2924979
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "自然结束。所有冻结判分项通过。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "envelope": 1,
+          "mount-holes": 1,
+          "matching-coaxial": 1,
+          "mismatched-coaxial": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    }
+  ]
+}

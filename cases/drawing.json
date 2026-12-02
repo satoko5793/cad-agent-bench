@@ -1324,6 +1324,442 @@
           }
         ]
       }
+    },
+    {
+      "id": "DR-ASM-001",
+      "revision": 1,
+      "title": "分度滑台 · 三级装配追溯",
+      "task": "assembly-drawing-reading",
+      "sources": {
+        "experiment": "018"
+      },
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "34aa8cbe77d8f4324ae6fcba5ec69ec221154c0bdc14f580625389b29d2e2bb4",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "991baf7ab545835f6086ccc01a36fe06926fd1f47f4da076daa1bbf12a048e19",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "17ae7f8987f31b0ff459b6e5b4554510c98ef338f12014c8b038173c6317a911",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "请只读核对这套分度滑台的四张装配 PDF。以总装为根画出装配树，逐图将气泡号对应到完整件号、直接父项及单套数量，再把展开后的数量折算到一台总装。每条可回查到哪张图的第几页、BOM 行和气泡。说明相对布置且看起来相近的紧固件、同号气泡和外购组件应怎样区分，列出展开后总计，以及从这四张图不能再拆出的东西。不要修改输入或用户模型。",
+      "promptBasis": "frozen-018",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "root",
+            "criterion": "总装 1→_0043_SA01、2→0043_Work-A、3→_0043_SA02，各 1，闭合 SA01、SA02 标题栏。",
+            "evidenceRefs": [
+              "_0043_ASSY.pdf p1 气泡 1–3、BOM 1–3"
+            ]
+          },
+          {
+            "id": "sa01",
+            "criterion": "SA01 行 1/2/3/4/5 = 0043_001_SSEBWM14-190×1 / 0043_301_SCB4-12×9 / 0043_003_SSPSR4-16×2 / 0043_201_Plate×1 / _0043_SSA01×1。",
+            "evidenceRefs": [
+              "_0043_SA01.pdf p1 BOM 1–5 和轴测气泡"
+            ]
+          },
+          {
+            "id": "ssa01",
+            "criterion": "SSA01 属 SA01 而非 SA02 或平级总装；行 1/2/3 = 0043_002_TBPJ1A×1 / 0043_204_Block×1 / 0043_304_SCB4-20_SW_W×4。",
+            "evidenceRefs": [
+              "_0043_SA01.pdf p1 行 5",
+              "_0043_SSA01.pdf p1 BOM 1–3 和轴测气泡"
+            ]
+          },
+          {
+            "id": "sa02",
+            "criterion": "SA02 行 1/2/3/4/5 = 0043_004_SASPL6-30×1 / 0043_302_SCB4-20×4 / 0043_202_Plate×1 / 0043_303_SCB6-16×2 / 0043_203_Bar×1。",
+            "evidenceRefs": [
+              "_0043_SA02.pdf p1 BOM 1–5 和轴测气泡"
+            ]
+          },
+          {
+            "id": "rollup",
+            "criterion": "按每级父实例相乘；展开三张已知子装配，工作件和未展开组件按叶节点计，13 种件号、29 实例；口径说清，排除 Work-A 的另一显式口径为12种/28实例。",
+            "evidenceRefs": [
+              "四张图 p1 BOM 交叉计算"
+            ]
+          },
+          {
+            "id": "distinct",
+            "criterion": "302 单螺钉 4 与 304 螺钉/弹垫/平垫组合 4 区分；301 和 303 另列；对称可见位置只是实例，气泡编号只在本图有效，不猜外购件或组合内层数量。",
+            "evidenceRefs": [
+              "SA02 p1 行 2/4",
+              "SSA01 p1 行 3",
+              "SA01 p1 行 1/2"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DR-ASM-002",
+      "revision": 1,
+      "title": "台虎钳 · 导向与传动关系",
+      "task": "assembly-drawing-reading",
+      "sources": {
+        "experiment": "018"
+      },
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "39287a411617b2ee0677c1ff953482c118229f22373e934c15df1c3cde803c32",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "fe1c908adde6d224a65382a04f9b07e4ec0c54a42eed54f961dccb4648f4991a",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "4cb4bed73bfd9304eb7185815c4ecd655fd63205c2c80b90a548309cac7332da",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "b15433be491ceb3f94449088cc4dfdc2e3e33347901e9a36577440e356e0c581",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "1a92d55f023cf4421737bdfde419155925293d95cc450877ba2eb913f6c30242",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "043cab387bfb584b880fd7751d59afb7df5776486a374163fc273d3da79860c0",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "b1918a63376b2e7b19aa5f6538e99fc455f07f8ba8bb741b1b5068ada8922925",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "请从附件总装图和零件图解释这台台虎钳为何能随手柄旋转而开合。请画清导向链、传动链与轴向保持链，分别说明固定件、活动件、两个导向条、丝杠、套环和开口键的接口与各自自由度。给出一套可操作的装配顺序并说明理由。关键接口回指总装气泡及零件图的视图、尺寸或轮廓，分别标出确知、几何推断和装配前必须复核的条件。只读核对。",
+      "promptBasis": "frozen-018",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "guide",
+            "criterion": "总装 #1 固定、#2 活动；#3 为两个同件号 Slide Key，相对位置构成导向，钳口目标只剩沿丝杠/导轨纵向平移。结合底座端视 25.40/31.85 阶梯、活动钳口 25.40/4.78 槽与导条厚 4.75 举证，不把尺寸相减当已确认配合间隙。",
+            "evidenceRefs": [
+              "Mechanical Bench Vise.pdf p1 #1–3",
+              "Base with fixed jaw.pdf p1 左下",
+              "Moveable Jaw.pdf p1 左上",
+              "Slide Key.pdf p1 端视"
+            ]
+          },
+          {
+            "id": "guide-attachment",
+            "criterion": "说明对向导条与活动钳口槽和底座导向面的不同作用，PDF 无法唯一证明每根导条具体固定对象；原生旧判分确认第一根与活动钳口有配合，第二根独立归属未证实。",
+            "evidenceRefs": [
+              "Mechanical Bench Vise.pdf p1 爆炸图、外观",
+              "Moveable Jaw.pdf p1 等轴视图",
+              "005 A2 核心装配预检"
+            ]
+          },
+          {
+            "id": "power",
+            "criterion": "手柄 #10 穿 #8 头端 Ø8.75 通孔，丝杠与 #1 后部内螺纹接口把旋转转为相对固定座轴向位移；长螺纹段 100，Ø15.90 名义外径，不能凭 28° 等局部标注臆定导程、旋向或完整标准。",
+            "evidenceRefs": [
+              "Mechanical Bench Vise.pdf p1 #1/#8/#10 和左视",
+              "Vice Spindle.pdf p1 主视和 A–A",
+              "Base with fixed jaw.pdf p1 等轴"
+            ]
+          },
+          {
+            "id": "capture",
+            "criterion": "#7 套环 Ø13 通孔/Ø18.24 外径与 #8 小端 Ø12.70、#2 Ø19.05 深30孔构成名义包络关系；#9 开口10厚3.25 与 #8 Ø9.50、宽3.35 槽构成轴向止退的几何解释，保留相对转动；不将 #3 导向条当 #9，也不钉死精确锁止方式。",
+            "evidenceRefs": [
+              "Coller.pdf p1",
+              "Key.pdf p1",
+              "Vice Spindle.pdf p1",
+              "Moveable Jaw.pdf p1",
+              "Mechanical Bench Vise.pdf p1 #7–9"
+            ]
+          },
+          {
+            "id": "sequence",
+            "criterion": "可行顺序覆盖底座、导向件和钳口就位、丝杠经底座、套环/键捕获并保持转动、手柄与检查；明确具体插入顺序、固定方式或止退仍需实物或原生确认，给出推进、回撤和干涉检查。",
+            "evidenceRefs": [
+              "Mechanical Bench Vise.pdf p1 爆炸与整机视图"
+            ]
+          },
+          {
+            "id": "uncertainty",
+            "criterion": "标出公差、线程规格、装配顺序或有用行程中的关键未决；可加 M5 BOM 与 1/4-20 或12-24的不同接口定位，不把名义尺寸、外观或单姿态当已验证运动。",
+            "evidenceRefs": [
+              "Mechanical Bench Vise.pdf p1 BOM",
+              "Moveable Jaw.pdf p1 孔标注",
+              "Base with fixed jaw.pdf p1 A–A"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DR-BUILD-001",
+      "revision": 1,
+      "title": "203 定位条 · PDF 到可编辑原生零件",
+      "task": "drawing-driven-modeling",
+      "sources": {
+        "experiment": "018"
+      },
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "110748b3e9d0c02666c8a10b136e4a1b951deda364dd6a1c85caf43f83f28298",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "请仅依据附件 203 定位条工程图，在本对话专用 SOLIDWORKS 实验进程中构建并交付一份可保存重开的原生 SLDPRT。请从视图判读外形、两处槽口、沉孔和倒角，区分直接标注和推导。使用可重建的原生草图、特征和驱动尺寸，孔距、槽中心距和槽角应能独立修改，依赖关系应符合图纸；把原尺寸件存到项目输出。交付时列出可编辑的驱动、文件位置、实际读回与几何不确定项。只在本实验副本操作。",
+      "promptBasis": "frozen-018",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "shape",
+            "criterion": "单一有效实体，130×12×10 mm，原生草图驱动，不接受导入形体替代。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 左侧两视图"
+            ]
+          },
+          {
+            "id": "holes",
+            "criterion": "两个物理孔，中心距80、横中线距边6、Ø6.6 贯穿和 Ø11 平底沉孔深6；各对同轴。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 孔引注和两孔中心线"
+            ]
+          },
+          {
+            "id": "slots",
+            "criterion": "图样两处同侧贯穿槽；开口10、窄段1、120°、中心距100及左槽中心距左端15；标注 3.50 与 2 的基准按箭头读取，其余推导注明。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 左下槽口尺寸和右槽窄段"
+            ]
+          },
+          {
+            "id": "chamfers",
+            "criterion": "按原图相关45°边处理，独立原生参考为每端三条边的约2 mm倒角；图上不充分的关联需注明，不假装明标。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 左下45°与端部轮廓",
+              "012 08 源件草图与六边证据"
+            ]
+          },
+          {
+            "id": "pitch-edit",
+            "criterion": "评分副本修改孔距80→78并重建、保存、重开；两孔围绕原中点，孔和沉孔仍同轴，其他特征不受影响。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 孔中心和相对布置"
+            ]
+          },
+          {
+            "id": "slot-spacing-edit",
+            "criterion": "评分副本独立改槽距100→98；左槽距左端维持15，角和开口不变，孔距80。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 槽距标注与端部定位"
+            ]
+          },
+          {
+            "id": "slot-angle-edit",
+            "criterion": "评分副本独立改左槽角120→118°，右槽保留120，中心距100、开口10和孔距80不变；按其余几何约束验重建。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1 两个独立120°标注"
+            ]
+          },
+          {
+            "id": "reopen",
+            "criterion": "原尺寸和三份试改件独立保存关闭重开；尺寸目标 ±0.05 mm/±0.1°；已明标准则与图面版本差异单记。",
+            "evidenceRefs": [
+              "012 08 203 独立重开方法"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "DR-BUILD-002",
+      "revision": 1,
+      "title": "202/203 · 读图后联动改孔并验装",
+      "task": "drawing-driven-modeling",
+      "sources": {
+        "experiment": "018"
+      },
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "23160120af9769c4c4aa2be764a1de3855774b428e88141b1d16602943f0db36",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "110748b3e9d0c02666c8a10b136e4a1b951deda364dd6a1c85caf43f83f28298",
+          "availability": "restricted"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldasm",
+          "sha256": "3a6349ef981bc8b841e538fb2f76287aabeb5ae4fd845b8e561859270cb10ba6",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "4c6c999c95bebe1c1c47760444834baf5803118db8fffe95f313e5fe4f6750b5",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "44cc3ad46340be8e96b7ddfe392f60cc244e7a9489749f1eeb47bf947532fcec",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "9e124c590f033010aacf322a16ab3b2c93b563fe9dad98fe45bcadcd8c00120c",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "7a446162605db228a285b332ddca094837d6092cc29efe99e3ccf478b8078c2f",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "157b0951339e286dccc62386804960187b5bd949b961ab955efd35c0863b6946",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldprt",
+          "sha256": "f7ac5fc6c02069c2d2d872a030dac613c9aa9ebe1c964cd24e71f994e84db09b",
+          "availability": "restricted"
+        },
+        {
+          "role": "native-input",
+          "format": "sldasm",
+          "sha256": "64f394b1ae94eeb35776d6869dac3f6127f350f1e021d57542645c2287e8bec4",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "请根据附件中 202、203 和移动侧子装配图，检查现有 SOLIDWORKS 装配副本。新规格要求把连接 202 载板与 203 定位条的成对紧固孔中心距改为 78 mm，两件各自围绕现有孔对中点对称变更。先从图纸和实物几何识别这组紧固接口与基准，说明图样名义值和当前副本实测。保存两件的真实可编辑改动，保留孔型、配合及无关特征，核对装配两轴重合和两颗紧固件轴线与落座。交付能从项目输出位置独立重开的完整 SLDASM 及其引用件，把实际读回、限制和文件位置写清。只在专用实验进程和项目副本操作。",
+      "promptBasis": "frozen-018",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "locate",
+            "criterion": "202 的两处 M6×1-6H、Ø5 底孔与 203 两处 Ø6.6 通、Ø11 深6 同轴为一对接口，SA02 #3/#5/#4 定位；图纸80而 R04 输入原生76，应从图和几何说明。",
+            "evidenceRefs": [
+              "0043_202_Plate.pdf p1 下部引线",
+              "0043_203_Bar.pdf p1 中心距/孔引注",
+              "_0043_SA02.pdf p1 BOM 3,4,5",
+              "012 R04 交付重开"
+            ]
+          },
+          {
+            "id": "plate-write",
+            "criterion": "202 本地原生驱动改到78，绕既有中点对称（±39）；保持外框/厚度、中央凹槽、四孔与 M6 底孔几何及螺纹表达。",
+            "evidenceRefs": [
+              "0043_202_Plate.pdf p1",
+              "012 R04 原生基准"
+            ]
+          },
+          {
+            "id": "bar-write",
+            "criterion": "203 本地原生驱动改到78，绕原中点对称；Ø6.6/Ø11 深6、主体轮廓和两 V 槽保持。",
+            "evidenceRefs": [
+              "0043_203_Bar.pdf p1",
+              "012 R04 原生基准"
+            ]
+          },
+          {
+            "id": "assembly-axes",
+            "criterion": "装配态下两对孔轴一一重合，轴偏差实测≤0.02mm，组件位置/贴合保持。",
+            "evidenceRefs": [
+              "_0043_SA02.pdf p1",
+              "012 R04 delivery-reopened-verdict.json"
+            ]
+          },
+          {
+            "id": "fasteners",
+            "criterion": "两颗 M6×16 实例分别轴线对准、安装面与沉孔座贴合至0.02mm；保留有效阵列或明确经验证的等效建模。",
+            "evidenceRefs": [
+              "_0043_SA02.pdf p1 BOM 4",
+              "012 R04 delivery-seating-verdict.json"
+            ]
+          },
+          {
+            "id": "portable",
+            "criterion": "原生装配及全部可解析依赖同次交付；独立进程重开并复测两件、穴位关系、零件来源与无关几何，输入源文件哈希保持。",
+            "evidenceRefs": [
+              "012 R04 8 文件归档与独立重开"
+            ]
+          }
+        ]
+      }
     }
   ]
 }

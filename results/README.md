@@ -1,6 +1,6 @@
 # 测试结果
 
-已登记 62 次真实运行。目前有 13 次待确认运行。
+已登记 75 次真实运行。目前有 0 次待确认运行。
 
 ## 历史同题对照
 
@@ -12,6 +12,15 @@
 | 第二轮 6 题 | 16.5/42 · 完整 3/6 | 40.5/42 · 完整 6/6 |
 
 原生工程图的 GPT 和 DeepSeek 历史记录来自不同输入或阶段，在下面按实际任务阅读。
+
+## 017 六道同题对照
+
+| 模型 | 逐项得分 | 完整回合 | Agent 循环 |
+| --- | --- | --- | --- |
+| deepseek-flash | 22/25 | 6 | 119 |
+| gpt-6.2-sol | 25/25 | 6 | 80 |
+
+小门板只补 GPT，单列在 017 逐题结果。
 
 ## 013-gpt
 
@@ -123,3 +132,23 @@
 | [DR-PDF-003](../cases/README.md#dr-pdf-003-r1) | deepseek-flash | single | [gouxing-016](../versions/README.md#gouxing-016) | 已结束 | 定性 | 306 | 1 | 15 | 765549 | 覆盖六项冻结读数并区分两个相同标注数的几何归属。仍保留大径深度起算面疑问。 |
 | [DR-MATCH-003](../cases/README.md#dr-match-003-r1) | deepseek-flash | default | [gouxing-016](../versions/README.md#gouxing-016) | 已结束 | 定性 | 282 | 1 | 24 | 1596273 | 读到 19 mm STEP 和 2 mm 板厚，漏读 15 mm 外包，未报告 4 mm 差异。 |
 | [DR-SW-001](../cases/README.md#dr-sw-001-r1) | deepseek-flash | legacy-terminal | [gouxing-016](../versions/README.md#gouxing-016) | 已结束 | 10/10 | 699 | 1 | 54 | 4975349 | 493 秒交付三份文件；一次模型重连后自然结束，独立重开 10/10。 |
+
+## 017
+
+[完整结构化结果](017.json)
+
+| 题目 | 模型 | 分组 | Agent 版本 | 状态 | 评分 | 秒 | 用户消息 | 循环 | 已计 token | 结果与评价 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [DR-PDF-013](../cases/README.md#dr-pdf-013-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 5/5 | 74 | 1 | 7 | 138876 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-014](../cases/README.md#dr-pdf-014-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 86 | 1 | 7 | 139368 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-014](../cases/README.md#dr-pdf-014-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 125 | 1 | 9 | 280886 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-013](../cases/README.md#dr-pdf-013-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 5/5 | 237 | 1 | 26 | 1229719 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-015](../cases/README.md#dr-pdf-015-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 168 | 1 | 9 | 206667 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-016](../cases/README.md#dr-pdf-016-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 130 | 1 | 8 | 197971 | 自然结束。所有冻结判分项通过。 |
+| [DR-PDF-015](../cases/README.md#dr-pdf-015-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 3.5/4 | 211 | 1 | 12 | 509924 | edge-holes · 保留两视图各自引注，但后文降级为可能同一条边、总数 3 或 6，未完成两组分别归属。 |
+| [DR-PDF-016](../cases/README.md#dr-pdf-016-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 1.5/4 | 172 | 1 | 8 | 285334 | diameters · 三级轴径和单向偏差数值保留，但 Ø40 上下偏差及图面实际排列未正确保留。；section-widths · 将 12±0.01 错配径向高度，未正确说明槽宽；另误称 A、B 剖切箭头同向和槽差 180°。；section-position · 将 14.5 错配槽宽，未识别轴中心线到槽底平面；且擅自把原图 −0.2/−0.1 排为 −0.1/−0.2。 |
+| [DR-MATCH-001](../cases/README.md#dr-match-001-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 283 | 1 | 23 | 676666 | 自然结束。所有冻结判分项通过。 |
+| [DR-MATCH-002](../cases/README.md#dr-match-002-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 319 | 1 | 26 | 861877 | 自然结束。所有冻结判分项通过。 |
+| [DR-MATCH-001](../cases/README.md#dr-match-001-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 346 | 1 | 21 | 1257222 | 自然结束。所有冻结判分项通过。 |
+| [DR-MATCH-003](../cases/README.md#dr-match-003-r1) | gpt-6.2-sol | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 252 | 1 | 21 | 757441 | 自然结束。所有冻结判分项通过。 |
+| [DR-MATCH-002](../cases/README.md#dr-match-002-r1) | deepseek-flash | builtIn | [gouxing-017-frozen](../versions/README.md#gouxing-017-frozen) | 已结束 | 4/4 | 473 | 1 | 43 | 2924979 | 自然结束。所有冻结判分项通过。 |

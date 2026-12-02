@@ -7,8 +7,14 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SHA256 = re.compile(r'[0-9a-f]{64}')
-CASE_ID = re.compile(r'DR-(?:PDF|MATCH|SW)-\d{3,}')
-TASKS = {'drawing-reading': '工程图判读', 'drawing-model-check': '图模核对', 'native-drawing-delivery': 'SOLIDWORKS 原生工程图'}
+CASE_ID = re.compile(r'DR-(?:PDF|MATCH|SW|ASM|BUILD)-\d{3,}')
+TASKS = {
+    'drawing-reading': '单页图纸理解',
+    'drawing-model-check': '二维图纸与三维核对',
+    'native-drawing-delivery': 'SOLIDWORKS 工程图交付',
+    'assembly-drawing-reading': '跨图与装配理解',
+    'drawing-driven-modeling': '按图建模与联动改型',
+}
 STATUS = {'completed': '已结束', 'incomplete': '部分完成', 'deadline': '到达实验截止',
           'awaiting-confirmation': '等待确认', 'infrastructure-blocked': '服务或环境阻断'}
 
@@ -131,6 +137,9 @@ def load():
     for file in sorted((ROOT / 'plans').glob('*.json')):
         plan = read(file)
         require(plan['protocol'] in protocols, f'Unknown protocol in {file.name}')
+        require(plan['state'] in {'pending-review', 'in-progress', 'completed'}, f'Unknown plan state in {file.name}')
+        if plan.get('newAgentVersion'):
+            require(plan['newAgentVersion'] in versions, f'Unknown Agent version in {file.name}')
         for key, item in keyed(plan['items'], revision_key).items():
             require(key in cases, f'Unknown case in {file.name}')
             require(all(run_id in runs and revision_key(runs[run_id]) == key for run_id in item.get('reuseRunIds', [])), f'Unknown or unrelated reused run for {key}')
@@ -140,7 +149,6 @@ def load():
                 for model in models:
                     allow_version = plan.get('newAgentVersion')
                     if allow_version:
-                        require(allow_version in versions, f'Unknown Agent version in {file.name}')
                         require(not any(revision_key(run) == key and run['model'] == model and run['agentVersion'] == allow_version and run['status']!='infrastructure-blocked' for run in runs.values()), f'Already tested in planned Agent version for {key}')
                     else:
                         require((key, model) not in observed, f'Already recorded {model} for {key}')
@@ -198,6 +206,17 @@ def write_results(cases, batches, planned):
              '## 历史同题对照', '', '按同题、同一 014 历史协议、内置 Skill 汇总。两批各自使用当时的结束条件。', '',
              table(['批次', 'DeepSeek Flash', 'GPT-6.2 Sol'], historical_rows(batches)), '',
              '原生工程图的 GPT 和 DeepSeek 历史记录来自不同输入或阶段，在下面按实际任务阅读。', '']
+    if '017' in batches:
+        comparable = [run for run in batches['017'] if run['caseId'] != 'DR-MATCH-003']
+        summary = []
+        for model in ('deepseek-flash', 'gpt-6.2-sol'):
+            runs = [run for run in comparable if run['model'] == model]
+            score = sum(run['evaluation']['score'] for run in runs)
+            total = sum(run['evaluation']['maxScore'] for run in runs)
+            summary.append([model, f'{score:g}/{total}', sum(run['status'] == 'completed' for run in runs),
+                            sum(run['metrics']['loops'] for run in runs)])
+        lines.extend(['## 017 六道同题对照', '', table(['模型', '逐项得分', '完整回合', 'Agent 循环'], summary), '',
+                      '小门板只补 GPT，单列在 017 逐题结果。', ''])
     for batch, runs in batches.items():
         lines.extend([f'## {batch}', '', f'[完整结构化结果]({batch}.json)', ''])
         rows = []

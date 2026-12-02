@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "state": "in-progress",
+  "protocol": "windows-drawing-018-frozen",
+  "newAgentVersion": "gouxing-018-frozen",
+  "items": [
+    {
+      "caseId": "DR-ASM-001",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-ASM-002",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-BUILD-001",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "caseId": "DR-BUILD-002",
+      "caseRevision": 1,
+      "modelsToRun": [
+        "deepseek-flash",
+        "gpt-6.2-sol"
+      ]
+    }
+  ]
+}

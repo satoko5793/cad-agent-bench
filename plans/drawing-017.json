@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "state": "pending-review",
-  "protocol": "proposed-drawing-017",
+  "state": "completed",
+  "protocol": "windows-drawing-017-frozen",
   "items": [
     {
       "caseId": "DR-PDF-013",
@@ -61,5 +61,6 @@
         "016-default-DR-MATCH-003"
       ]
     }
-  ]
+  ],
+  "newAgentVersion": "gouxing-017-frozen"
 }
