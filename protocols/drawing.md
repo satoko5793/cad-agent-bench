@@ -43,6 +43,8 @@
 
 六道可比题的 GPT-6.2 Sol 会员实跑有 80 个用量回执，其中 32 个记录了缓存读取。按输入量加权，命中率为 21.24%（465,664 / 2,192,709）。排除每题首请求后为 20.96%，同六题 DeepSeek 为 97.26%。GPT 的报告分母已将未缓存输入与缓存读取分别归一，有完整用量的这批结果可以复算。[017 结构化用量](../results/017.json)
 
-017 冻结源码将通用系统指令通过 Responses 的顶层 `instructions` 发送。OpenAI 的 GPT-6.2 定价与缓存文档说明，这部分不会计入可复用前缀。多次有命中时复用约 11K Token，新读到的图纸与工具结果继续增加输入量。48 个零命中的具体服务端原因尚无逐请求诊断。要确认可改善的比例，可以固定同一题和工具顺序，把稳定指令放到首个 `developer` 消息做配对复跑。记录每请求缓存读取、总输入与质量，服务支持时同时记录缓存诊断原因。[OpenAI 缓存机制](https://developers.openai.com/api/docs/guides/prompt-caching) · [缓存诊断](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)
+019 在隔离客户端复用 017 冻结源码和两道题，检查了 4 个真实会话的 32 次请求。DSH 已把通用指令放进历史，适配器映射后以同一条 `developer` 消息开头，顶层 `instructions` 为空。尝试迁移指令的测试开关在这条线路上没有改变请求布局。四次运行按原冻结条目复核均满分，输入 Token 命中率为 46.45%–49.82%。
+
+其中 5 次未读到缓存，均可验证本次请求完整保留了上次请求的客户端输入前缀，工具定义也相同。此前根据可选 `instructions` 源码分支推断它导致 017 低命中，这个解释被实际请求推翻。后续诊断可用服务支持的缓存比较回执核对实际复用断点与零命中原因。[OpenAI 缓存机制](https://developers.openai.com/api/docs/guides/prompt-caching) · [缓存诊断](https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics)
 
 [运行协议字段](registry.json) · [版本登记](../versions/README.md) · [018 安排](../plans/drawing-018.json)
