@@ -2867,6 +2867,70 @@
           "sha256": "83b70be2c3ade96504c2b64e8c41c96e6546773b3fce2d9fcfd003ffc4f42b84",
           "label": "drill_planet18.step · 第一级 18 齿行星轮（偏心距 18 mm）",
           "path": "inputs/DR-ASM-003/drill_planet18.step"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "309b58a3e16da950209fe1bfe3af10b31ef55c9b16657f60f5cc1c2ba5c67f3e",
+          "label": "drill_carrier.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_carrier.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "cb604171522757133b72e87ce1e157493106706f995a06d673208847220f434e",
+          "label": "drill_gear15.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_gear15.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6e5c8ebb81369babd0a39756fa23a7184ef55ed64d5b087966e7a3364571fe5c",
+          "label": "drill_housing.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_housing.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "44d1f588bf2d9193d42d393cb3a55397775ad5018c6fffc80cc50374078b43db",
+          "label": "drill_planet18.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_planet18.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "0a0084bc1bc62f7344ff7f49f7809d9c2280bf38babf8f92f06d8e78d93192be",
+          "label": "drill_ring45.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_ring45.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "e97d3b41aef1abaa5922687f089ae278942987018b56aa50f13b2cbf2173acf0",
+          "label": "drill_ring48.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_ring48.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "55dc736a3cd6bead3d9f53567e28b17bcf30cb595093a4852f624051b31baaa4",
+          "label": "drill_shaft.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_shaft.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "82589948a49213e3646214c3ccef448a2ce46d11d81d25826cadca9215e43aff",
+          "label": "drill_sun12.SLDPRT · 行星减速器原生子件",
+          "path": "inputs/DR-ASM-003/drill_sun12.SLDPRT"
         }
       ],
       "rubric": {
@@ -3433,6 +3497,742 @@
         "dfm-audit-complete",
         "minimal-3d-repair",
         "wall-thickness-verified"
+      ]
+    },
+    {
+      "id": "DR-ASM-006",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 机器人机构多自由度装配 · SCARA 机械臂（6 件 / 4 DOF 多位姿校验）",
+      "prompt": "【来源：Workflow-CAD-Bench · scara_arm】请使用附件提供的 6 个原生 SOLIDWORKS 零件（保持原始零件只读零改动），在 SOLIDWORKS 中新建并保存独立装配体 `SCARA_Arm_Assy.SLDASM`，完成 4 自由度 SCARA 机械臂装配与多位姿校验：\n\n装配 SCARA 机械臂。不要把插入坐标当作最终位姿。所有转轴沿 Z；下面写的 z∈[a,b] 是零件装好后占的 Z 范围。\n- base 固定，z∈[0,10]，中心孔 (0,0)。column 固定在中心孔里（z∈[0,40]）。\n- upper_arm 的原点孔套在 column 上绕 Z 转动（z∈[30,40]）；elbow_pin 固定在 upper_arm 的 X=150 孔（z∈[30,50]）。\n- forearm 的原点孔套在 elbow_pin 上绕 Z 转动（z∈[40,50]）。\n- quill 插在 forearm 的 X=120 孔里，可沿 Z 升降、也可绕自身轴线转动（圆柱副）；初始 z∈[0,100]。\n- 两个转角、升降与 quill 自转都保持自由（整机活动度 4），不要固定。各件互不穿模，装好后保存。\n\n\n完成后请执行以下实机核验：① 在至少 3 组不同肩/肘转角与升降高度位姿下执行 SOLIDWORKS 实体干涉检测（确认 0 mm³ 干涉）；② 验证整机 4 个运动自由度均保持可动（未被误固定）；③ 保存并从磁盘独立重开总装配体，输出配合清单、各件实测 Z 范围与多位姿干涉报告。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "33c958c74500bf1497defefcf9bd5e2b6f26e32df1e1bdc9bdd8d17118272c41",
+          "label": "sc_base.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_base.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "c48e7d11cc35e30c3b0e1ed1b5bc0aa180e5066a55cb6725628c4e8884ef7d58",
+          "label": "sc_column.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_column.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "d5028c48f4b099bf85516a398ce5e050d3e1d0068915944cf4d87e3a6731569b",
+          "label": "sc_elbow_pin.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_elbow_pin.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "7bf8878636a717e3fcd6f50d3349640c1dc5a76f98b6342b22995a6cac601138",
+          "label": "sc_forearm.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_forearm.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "532a26337f2803acb1ab9b22389adcd0291f6e19cbd506b897e5525b009fded4",
+          "label": "sc_quill.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_quill.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "7b527c293a0013ae5fbebb0b10f90dcc1507b42a3fb0758defefee9f7a7edda8",
+          "label": "sc_upper_arm.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-006/sc_upper_arm.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "fda63ab32a2dc95bde2cf6ef5a082c586aa4e6f883d1570a577730d23daab2c2",
+          "label": "（仅判分参考总装）reference_scara_arm.SLDASM",
+          "path": "inputs/DR-ASM-006/reference_scara_arm.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "all-6-parts-inserted",
+            "criterion": "正确装入全部 6 个零件，base 与 column 固定定位准确（Z∈[0,10] 与 [0,40]）"
+          },
+          {
+            "id": "kinematic-chain-mates",
+            "criterion": "upper_arm、elbow_pin、forearm、quill 的同轴与 Z 向层次完全符合规约"
+          },
+          {
+            "id": "four-dof-preserved",
+            "criterion": "肩/肘两旋转副 + quill 圆柱副（Z 升降与自转）共 4 个自由度保持可动未误锁死"
+          },
+          {
+            "id": "multipose-zero-interference",
+            "criterion": "至少 3 组工作姿态实测实体干涉 0 mm³，无臂体/立柱穿模"
+          },
+          {
+            "id": "reopen-and-readonly",
+            "criterion": "装配体保存并独立重开零报错，全部原始零件哈希零改动"
+          }
+        ]
+      },
+      "keyChecks": [
+        "kinematic-chain-mates",
+        "four-dof-preserved",
+        "multipose-zero-interference"
+      ]
+    },
+    {
+      "id": "DR-ASM-007",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 机器人平行夹爪超多实例装配 · 齿轮同步平行夹爪（9 件 / 17 实例 + 双 15T 啮合）",
+      "prompt": "【来源：Workflow-CAD-Bench · gear_sync_gripper】请使用附件提供的 9 种原生 SOLIDWORKS 零件（共需装配 17 个实例，原始文件只读零改动），在 SOLIDWORKS 中新建并保存独立装配体 `GearSyncGripper_Assy.SLDASM`：\n\n装配齿轮同步平行夹爪：左右两只主动摆杆各固定在一只 15 齿齿轮上，两齿轮直接啮合、反向同步；\n每侧\"主动摆杆—从动摆杆—指板\"组成平行四边形，两指始终竖直、对称开合。不要把插入坐标当作最终位姿。所有转轴沿 Z；下面写的 z∈[a,b] 是零件装好后占的 Z 范围。\n- base 固定，z∈[0,8]：齿轮轴孔 (-15,0)、(15,0) 直径 10；从动摆杆轴孔 (-40.3,5.9)、(40.3,5.9) 直径 6。\n- shaft_l、shaft_r 分别穿过两个齿轮轴孔绕 Z 转动（z∈[0,22]）；gear_l、gear_r 固定在对应轴上（z∈[8,16]），两者外啮合（模数 2，中心距 30）；\n  drive_l、drive_r（长 50）的 10 mm 孔固定在对应轴上（z∈[16,22]）。\n- ipin_l、ipin_r 固定在两个从动摆杆轴孔里（z∈[0,22]）；idler_l、idler_r（长 50）的原点孔分别套在上面转动（z∈[16,22]）。\n- fpin_dl、fpin_dr 固定在两只主动摆杆的 6 mm 孔里，fpin_il、fpin_ir 固定在两只从动摆杆的另一孔里（都在 z∈[16,28]）。\n- finger_l 的 (0,0) 孔套在 fpin_dl 上、(-25.3,5.9) 孔套在 fpin_il 上（z∈[22,28]）；finger_r 的 (0,0) 孔套在 fpin_dr 上、\n  (25.3,5.9) 孔套在 fpin_ir 上。两只摆杆都朝下（−Y 侧）偏外伸出，左右镜像对称，指尖朝下。\n- 开合这 1 个自由度保持自由（整机活动度 1），不要固定。各件互不穿模，装好后保存。\n\n\n完成后请实机验证：① 全部 17 个实例完整装配且左右严格对称、指尖朝下竖直平行；② 在张开、中间、闭合 3 个开合位姿下执行 SOLIDWORKS 实体干涉检测（0 mm³）；③ 独立保存并从磁盘重开，汇报实例数、关键 Z 分层实测与开合行程范围。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "4ed67cd9f3a933238f33b2d55b3bdc5eaf2adae3b8b3898cca332a4df61f50d1",
+          "label": "gg_base.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_base.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "244bee69c46b5a85902784c2bc06d58d51efe98eb3b41675b94862de02d4ed34",
+          "label": "gg_drive.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_drive.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "d889967e2593e0b331496fd488969b081ae88035c98de5065eb758826d6e21d3",
+          "label": "gg_finger_l.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_finger_l.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "a9b0949c6f437e190d400f5f743b54c5578a4c8e7d5ce86fbec233c31cb0d9fa",
+          "label": "gg_finger_r.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_finger_r.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "637d727518666b1b2e9696394e4821d5dd820863eb0fcdd0109590a09019b0b3",
+          "label": "gg_gear.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_gear.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "ed618072ba714dc762087fe90e3ff327c883a6420c3de1ab06f2dd7f40585ea6",
+          "label": "gg_idler.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_idler.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "a06adba183e6a2001b0672125c8a4908035d2d3bfdcdb645c48ac6e525528679",
+          "label": "gg_pin12.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_pin12.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "036dd7947da06d1f5945935cbfd50adb7ff5ce98fc08242987a399584bd2652c",
+          "label": "gg_pin22.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_pin22.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "10769bd1db2d9624c53cc9d7e2acd8d02ebcd5cbca3200d8efbc18ca54900690",
+          "label": "gg_shaft.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-007/gg_shaft.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "71044d42224aac5b1b5ef0bbe53e7c201293ac0b24ad02934883e87ef058c0a8",
+          "label": "（仅判分参考总装）oracle_assembly.SLDASM",
+          "path": "inputs/DR-ASM-007/oracle_assembly.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "seventeen-instances-complete",
+            "criterion": "完整装入 9 种零件全部 17 个实例，无漏件或多余悬空件"
+          },
+          {
+            "id": "gear-mesh-30mm",
+            "criterion": "左右 15T 齿轮正确固定在 (-15,0)/(+15,0) 轴上（z∈[8,16]），满足中心距 30 mm 无齿面穿模"
+          },
+          {
+            "id": "parallel-fourbar-symmetry",
+            "criterion": "左右主动摆杆/从动摆杆/指板平行四边形对称装配，两指始终竖直朝下"
+          },
+          {
+            "id": "one-dof-zero-interference",
+            "criterion": "保留 1 个对称开合自由度，张开/中间/闭合多姿态实测实体干涉 0 mm³"
+          },
+          {
+            "id": "reopen-and-readonly",
+            "criterion": "装配体独立重开零报错零过定义配合，原始零件只读零改动"
+          }
+        ]
+      },
+      "keyChecks": [
+        "seventeen-instances-complete",
+        "gear-mesh-30mm",
+        "one-dof-zero-interference"
+      ]
+    },
+    {
+      "id": "DR-ASM-008",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 经典动力总成装配 · 单缸曲柄滑块发动机（10 件 / 12 实例 + 2:1 正时齿轮）",
+      "prompt": "【来源：Workflow-CAD-Bench · single_cylinder_engine】请使用附件提供的原生 SOLIDWORKS 零件（保持原始零件只读零改动），在 SOLIDWORKS 中新建并保存独立装配体 `SingleCylEngine_Assy.SLDASM`：\n\n装配单缸曲柄滑块机构，并加上 2:1 正时齿轮。不要把插入坐标当作最终位姿。\n- frame 固定。主轴承孔在原点，活塞应沿 +Y 往复。\n- 曲轴销穿过机体主轴承孔与曲柄大端，曲柄可绕 Z 转动。\n- 曲柄销、连杆、活塞销组成曲柄滑块；活塞（或活塞销）只能沿机体 +Y 移动。\n- 飞轮、曲柄正时齿轮与曲柄 1:1 同向。\n- 16 齿曲柄齿轮与 32 齿凸轮齿轮外啮合（中心距 72 mm），凸轮轴和凸轮与凸轮齿轮 1:1 同向。\n- 曲柄转一圈，活塞行程应为 50 mm；凸轮轴反向半速。\n对曲轴做 check_motion（一整圈），确认无穿模后再保存。\n\n\n完成后请在至少 4 个曲轴相位角（0° / 90° / 180° / 270°）执行 SOLIDWORKS 实体干涉检查并实测活塞上下止点总行程（目标 50 mm），保存后从磁盘独立重开并汇报完整配合与运动校验结果。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "fe361717e66852e7aa5830dd64cc65229aa9a15dbbb31e5a0fc205aced06b274",
+          "label": "cam.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/cam.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "fac701914fac788d619d392074ceb68f7a49a5a80ce0be0256f28855239f0e44",
+          "label": "cam_gear.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/cam_gear.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "4833794fea904233bd6dfde94d2a9c227b142ad3b5d069ab62eb0cb1bc43d201",
+          "label": "camshaft.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/camshaft.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "1b00fd81ab1d46947e372b0d636ec10fe203318b668070a9d12b05c5c7518816",
+          "label": "crank.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/crank.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "f5889e0829a70291ed7efc0a4df64b7ce33ed2879006d79c5c97430f3c548070",
+          "label": "crank_gear.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/crank_gear.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "05b469f96131caebb44879d093118ea41f255f3d7b0db875de27a1751094c4ab",
+          "label": "crank_pin.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/crank_pin.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "ca55e5a6f36986b71c80ea20bc56eef417e448cfc0b62b8bbc9ba0a3cea2f859",
+          "label": "crank_shaft.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/crank_shaft.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "83184a1e808c3e24c5a3fdbec84d4705b069b03ef4a31caaf837d3943d9fc9f8",
+          "label": "flywheel.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/flywheel.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "01ce64e65af1fafcdbd3c90d92f1c118603ec8cb7fe1ac432c1cb3afae64eb9b",
+          "label": "frame.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/frame.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "5793b7758184b3aa56a714d5d224cf26c4f39f6c11e287e231422cd551230170",
+          "label": "piston.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/piston.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "2d7ddfec41a81d7216167f7bbe25d56b08ecc32327c5c3bd286c6f6d2c633598",
+          "label": "piston_pin.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/piston_pin.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "d5cb165f54df2c9e7c4e16b7bda86bca05afe4b3120ded7fc1b893ea36233f7c",
+          "label": "rod.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-008/rod.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "9c1abdd42285b71fa23d6e67621001e062386307d094314352d19f1c23e07ce2",
+          "label": "（仅判分参考总装）reference_engine.SLDASM",
+          "path": "inputs/DR-ASM-008/reference_engine.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "crank-slider-assembly",
+            "criterion": "frame 固定，曲轴/曲柄/连杆/活塞销/活塞正确装配，活塞仅沿 +Y 往复"
+          },
+          {
+            "id": "timing-gear-2to1",
+            "criterion": "16T 曲柄齿轮与 32T 凸轮齿轮中心距 72 mm 外啮合、飞轮与凸轮同轴 1:1 绑定"
+          },
+          {
+            "id": "stroke-50mm-verified",
+            "criterion": "实测曲轴 0°→180° 活塞上下止点总行程 50.0±0.2 mm"
+          },
+          {
+            "id": "full-cycle-no-interference",
+            "criterion": "曲轴 0°/90°/180°/270° 多相位实测实体干涉 0 mm³，无连杆/齿轮穿模"
+          },
+          {
+            "id": "reopen-and-readonly",
+            "criterion": "装配体独立重开零报错，所有原始零件哈希零变化"
+          }
+        ]
+      },
+      "keyChecks": [
+        "crank-slider-assembly",
+        "timing-gear-2to1",
+        "full-cycle-no-interference"
+      ]
+    },
+    {
+      "id": "DR-ASM-009",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 极限多实例长程装配 · 三级剪叉升降台（7 件 / 21 实例多位姿水平升降）",
+      "prompt": "【来源：Workflow-CAD-Bench · scissor_lift_3stage】请使用附件提供的 7 种原生 SOLIDWORKS 零件（按规约实例化为全部 21 个装配实例，原始文件只读零改动），在 SOLIDWORKS 中新建并保存独立装配体 `ScissorLift_3Stage_Assy.SLDASM`：\n\n装配三级剪叉升降台：底部滑块水平移动，三级剪叉臂同步张合，平台始终水平升降。不要把插入坐标当作最终位姿。所有转轴沿 Z；下面写的 z∈[a,b] 是零件装好后占的 Z 范围。\n- frame（竖直立板，XY 平面）固定，z∈[0,8]，底铰孔 (0,0) 直径 6。所有剪叉臂都是三孔长条（孔距 60、长 120），孔径 6。\n- base_pin 固定在底铰孔里（z∈[0,20]）。a1 的原点孔套在 base_pin 上转动（z∈[14,20]）。\n- 每一级 k=1,2,3：a_k 在 z∈[14,20]，b_k 在 z∈[20,26]；中销 c_k 固定在 a_k 的中孔（z∈[14,26]），b_k 的中孔套在 c_k 上，两臂交叉成 X。\n  a_k 从左下到右上，b_k 从右下到左上；左侧铰点都在 x=0，右侧铰点在同一条竖线上。\n- slider_pin 固定在 b1 的原点孔里（z∈[8,26]）；slider 的孔套在 slider_pin 上转动（z∈[8,14]），slider 只能沿 frame 的 X 方向移动，孔心始终在 y=0。\n- 级间：jl1、jl2 分别固定在 b1、b2 的末孔（左侧，z∈[14,26]），a2、a3 的原点孔依次套在上面；\n  jr1、jr2 分别固定在 a1、a2 的末孔（右侧，z∈[14,26]），b2、b3 的原点孔依次套在上面。\n- 顶部：top_pin 固定在 b3 的末孔（z∈[20,32]），platform 的孔套在上面转动（z∈[26,32]，长边沿 X 向右伸出）；\n  tb_pin 固定在 a3 的末孔（z∈[14,26]），tblock 的孔套在上面转动（z∈[20,26]），tblock 只能沿 platform 的长边方向滑动、孔心在 platform 长边中线上。\n- 升降这 1 个自由度保持自由（整机活动度 1），不要固定 slider 位置。各件互不穿模，装好后保存。\n\n\n完成后请实机核对：① 全部 21 个实例完整就位且 3 级交叉臂 Z 分层（[14,20] / [20,26]）无错层；② 在收拢、半升、高位 3 个高度姿态实测平台始终水平且实体干涉 0 mm³；③ 独立保存并重开，汇报实例清单、平台升降行程与干涉证据。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "5fb356c1fb3b009b61f2c6d229a3de59ef49c2637fa9ffb5f2bf04ec766b52cb",
+          "label": "sl_arm.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_arm.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "8ae630806ed27a15096fb918f1c97ab5c892fc3a74b9ef591de1bd45b3690b43",
+          "label": "sl_block.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_block.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "65f761786c190c639e4bd54923860d42a1ea8ea25ecc9d3b13769ed10d9d118e",
+          "label": "sl_frame.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_frame.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "1107af04001f3bc1514a21bd3b86dc0ad55e16afc17a709f7de5367394a58161",
+          "label": "sl_pin12.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_pin12.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "1461109c352cc279fec6f8ef9ae52d92f546be2245b17451ac68ac192771f13a",
+          "label": "sl_pin18.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_pin18.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6d03432e1f0446b8fca4ee3cf1abe5871b1a416a5bbee5324b2e8689a496307f",
+          "label": "sl_pin20.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_pin20.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "edc45553343933cac4a5b400e3b87fe1b8a3b50e614bbcfc0c76a98eeda3a289",
+          "label": "sl_platform.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-009/sl_platform.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "7257bdc7ecebc8f707ea40a03f71c87eb205e66730a2957a0893ba9b047b7e08",
+          "label": "（仅判分参考总装）oracle_assembly.SLDASM",
+          "path": "inputs/DR-ASM-009/oracle_assembly.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "twentyone-instances",
+            "criterion": "完整实例化并配合全部 21 个零件（6 根剪叉臂、全部销轴、底滑块、顶滑块与平台）"
+          },
+          {
+            "id": "z-layering-exact",
+            "criterion": "a_k [14,20]、b_k [20,26]、底滑块 [8,14]、顶平台 [26,32] 轴向分层严格无穿模"
+          },
+          {
+            "id": "platform-stays-level",
+            "criterion": "不同升程下顶平台保持水平，左铰点始终共竖线 x=0，整机保留 1 DOF"
+          },
+          {
+            "id": "multipose-zero-interference",
+            "criterion": "收拢/半升/高位 3 姿态实测实体干涉 0 mm³"
+          },
+          {
+            "id": "reopen-and-readonly",
+            "criterion": "装配体独立重开零报错零过定义，所有原始零件哈希零变化"
+          }
+        ]
+      },
+      "keyChecks": [
+        "twentyone-instances",
+        "z-layering-exact",
+        "multipose-zero-interference"
+      ]
+    },
+    {
+      "id": "DR-ASM-010",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 天花板级多机构耦合装配 · 缝纫机主传动（13 件 / 15 实例三机构正反分层防穿模）",
+      "prompt": "【来源：Workflow-CAD-Bench · sewing_machine_drive】请使用附件提供的 13 种原生 SOLIDWORKS 零件（保持原始零件只读零改动），在 SOLIDWORKS 中新建并保存独立装配体 `SewingMachine_Drive_Assy.SLDASM`，完成三机构空间分层耦合装配：\n\n装配缝纫机主传动。不要把插入坐标当作最终位姿。\n- frame 固定。主轴承孔在原点，针杆滑块应沿 frame 的 +Y 往复。\n- main_shaft 穿过主轴承孔，绕 Z 转动；crank 大端、main_gear、feed_crank 的 10 mm 孔都与 main_shaft 1:1 同转。\n- crank_pin 固定在 crank 小端；needle_rod 一端绕 crank_pin 转，另一端绕 needle_pin 转；\n  needle_pin 固定在 needle_bar 的中心孔里；needle_bar 只能沿 frame 的 Y 方向移动。曲柄转一圈针杆行程 36 mm。\n- hook_shaft 穿过 (-45,0) 的旋梭轴承孔绕 Z 转动，hook_gear 与 hook 与 hook_shaft 1:1 同转。\n  40 齿 main_gear 与 20 齿 hook_gear 外啮合（中心距 45 mm），旋梭二倍速反转。\n- rocker_pin 固定在 (36,-27) 的摇杆销孔里；feed_rocker 一端绕 rocker_pin 转；\n  feed_coupler 一端绕 feed_crank 的 6 mm 孔转，另一端绕 feed_rocker 另一端孔转，组成曲柄摇杆四杆。\n- 针杆机构放在板前（+Z），齿轮、旋梭、送布四杆放在板后（−Z），各层互不穿模。frame 占 z∈[0,8]，各件轴向位置：\n  板前 crank [8,14]、needle_rod [14,20]、needle_bar [20,50]；\n  板后 main_gear 与 hook_gear [-12,-4]、feed_crank [-18,-12]、feed_coupler [-24,-18]、feed_rocker [-30,-24]、hook [-20,-12]；\n  main_shaft [-18,14]（不能伸进 feed_coupler 那层，否则连杆扫过主轴）、hook_shaft [-20,12]。\n对 main_shaft 做 check_motion（一整圈），确认无穿模后再保存。\n\n\n完成后请重点核验：① 板前（+Z）针杆滑块与板后（-Z）齿轮/旋梭/送布四杆全部 Z 分层严格达标（尤其确认 main_shaft 未伸入 feed_coupler 层导致扫掠穿模）；② 至少 4 个主轴相位角（0°/90°/180°/270°）实测实体干涉 0 mm³ 且针杆行程 36 mm；③ 独立保存重开并输出完整核验表。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "2d194e9d5f4285cb93da5771b3d904453bb3c23195a8531dafc0c30dc8aeca74",
+          "label": "sew_coupler.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_coupler.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "954ed9a8ccb5dd4872807cb481bb8e554299a39505d265062af620d80478687d",
+          "label": "sew_crank.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_crank.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "b7c5763a6e885670c5cddc9618572178aff96c94ec6d3bcec4378bd672cf283e",
+          "label": "sew_feed_crank.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_feed_crank.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "be6eb7d7113028ff4a9714a50447ea0dfe61e428d261332da6209d7c8307abcd",
+          "label": "sew_frame.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_frame.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "c72fa928c1b52ab51dcc66db4d932ddecca419a918b4c9207093bd9540ee7a2a",
+          "label": "sew_hook.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_hook.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6d8b13a8d7f11f8876cdde289657431baa421d760114f23df8761711f372c5fc",
+          "label": "sew_hook_gear.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_hook_gear.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "a5abb58a5e4b047a03fa3399f12f4a79fc85bb232dd0bf746a49714f4b0b6b3f",
+          "label": "sew_main_gear.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_main_gear.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "ce3571503af3cccc420487f5204cf340f1d9b85bf2ba51072fdf68035b08ed07",
+          "label": "sew_needle_bar.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_needle_bar.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "e67f758db7f3d6afc6ef153983d3401162e65acb6f492612240657e270601f39",
+          "label": "sew_pin.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_pin.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "d5f2bfe6502581caeddc898229f1464b15a805951bbf360f018019b312b16429",
+          "label": "sew_rocker.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_rocker.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "60aa0da13c328d88f4d1b130f919c796c3b579456efd75984e19973e0fa00630",
+          "label": "sew_rocker_pin.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_rocker_pin.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6e7ce1daefb201e10b5226bfe959d73ac00789b9629951371a3968394fb1d810",
+          "label": "sew_rod.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_rod.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "f302bce18d9b824d8d7108432d51d2e263cd8e9e4264f44cbe8773d6a8cb9f53",
+          "label": "sew_shaft.SLDPRT · Workflow-CAD 原生零件",
+          "path": "inputs/DR-ASM-010/sew_shaft.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "4ce47d892bd209621c5a71df1fcb7cdb061222e1cda5e940bd574d75b9abdf80",
+          "label": "（仅判分参考总装）reference_sewing_machine.SLDASM",
+          "path": "inputs/DR-ASM-010/reference_sewing_machine.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "all-13-parts-15-instances",
+            "criterion": "完整装配全部 13 种零件 / 15 实例，frame 固定且三套子机构齐全"
+          },
+          {
+            "id": "needle-bar-36mm",
+            "criterion": "板前针杆曲柄滑块正确配合，实测曲柄一整圈针杆 Y 向行程 36.0±0.2 mm"
+          },
+          {
+            "id": "hook-gear-2x",
+            "criterion": "板后 40T/20T 旋梭齿轮中心距 45 mm 外啮合正确，旋梭与轴 1:1 绑定"
+          },
+          {
+            "id": "z-layer-no-shaft-collision",
+            "criterion": "送布四杆与全部板前/板后 Z 分层严格按规约定位，main_shaft [-18,14] 不与 feed_coupler 穿模"
+          },
+          {
+            "id": "full-cycle-zero-interference",
+            "criterion": "主轴 4 相位实测实体干涉 0 mm³，总装配体保存并独立重开零报错"
+          }
+        ]
+      },
+      "keyChecks": [
+        "all-13-parts-15-instances",
+        "z-layer-no-shaft-collision",
+        "full-cycle-zero-interference"
+      ]
+    },
+    {
+      "id": "DR-BUILD-007",
+      "revision": 1,
+      "task": "drawing-driven-modeling",
+      "title": "L4 端到端全零建件+总装闭环 · 竖直丝杠滑台（从零全黑建 6 件 + 自动总装 + 2 mm 螺旋副校验）",
+      "prompt": "【来源：Workflow-CAD-Bench · lead_screw_stage（端到端从零建件 + 总装，对标 BenchCAD Task 5）】\n请不要提前中止！你必须从零在 SOLIDWORKS 中依次建成全部 **6 个独立原生 .SLDPRT 零件**（每个零件所有草图必须锚定原点且全黑完全定义，`underDefinedSketches == 0`），逐一保存后再新建总装配体 `LeadScrewStage_Assy.SLDASM` 完成配合与运动干涉核验：\n\n【一、6 个零件规格（全部单位 mm）】\n1. `ls_frame.SLDPRT`：创建底板：在 front_plane 上画矩形，X 从 -30 到 70 mm，Y 从 -30 到 30 mm，向 +Z 拉伸 8 mm。\n开贯穿孔：(0,0) 直径 10 mm，(40,0) 直径 8 mm。不要抽壳。\n2. `ls_screw.SLDPRT`：创建丝杠：直径 10 mm、长 128 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。\n3. `ls_handwheel.SLDPRT`：创建手轮：外径 50 mm、厚 8 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。\n4. `ls_guide_rod.SLDPRT`：创建导杆：直径 8 mm、长 120 mm 的圆柱，轴线沿 Z，从 Z=0 向 +Z 拉伸。\n5. `ls_carriage.SLDPRT`：创建滑台：在 front_plane 上画矩形，X 从 -15 到 55 mm，Y 从 -15 到 15 mm，向 +Z 拉伸 10 mm。\n开贯穿孔：(0,0) 直径 20 mm，(40,0) 直径 8 mm。不要抽壳。\n6. `ls_nut.SLDPRT`：创建螺母：外径 20 mm、厚 10 mm 的圆盘，轴线沿 Z，从 Z=0 向 +Z 拉伸，中心贯穿孔直径 10 mm。\n\n【二、总装与运动校验规约】\n装配竖直丝杠滑台。不要把插入坐标当作最终位姿。所有转轴沿 Z；下面写的 z∈[a,b] 是零件装好后占的 Z 范围。\n- frame 固定，z∈[0,8]，丝杠孔 (0,0) 直径 10，导杆孔 (40,0) 直径 8。\n- screw 穿过 (0,0) 孔绕 Z 转动（z∈[-16,112]）；handwheel 固定在 screw 下端（z∈[-16,-8]）。\n- guide_rod 固定在 (40,0) 孔里（z∈[0,120]）。\n- carriage 的 8 mm 孔套在 guide_rod 上，只能沿 Z 滑动（初始 z∈[50,60]）；nut 固定在 carriage 的 20 mm 孔里（z∈[50,60]），\n  nut 与 screw 组成螺旋副，导程 2 mm：丝杠转一圈滑台沿 Z 移动 2 mm。\n对 screw 做 check_motion（一整圈），确认无穿模后再保存。\n\n\n完成后请将全部 6 个零件与总装配体独立从磁盘重开复测，输出每个零件的外形尺寸/草图全黑状态与装配体多高度（z=50、z=52、z=70 mm）干涉检测结果（要求 0 mm³）。",
+      "inputs": [
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "ba03c27f9d59d649e1d744e54f4f78dbb8d5ff61a45c3fa41c206ef47bc2c6ea",
+          "label": "（仅判分真值零件）ls_carriage.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_carriage.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "509d0b875fad3601af442203a8404a4b7e93a68c0e178514aa978e05b354dbe0",
+          "label": "（仅判分真值零件）ls_frame.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_frame.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "5944ac0f675242811a6312f7d521db777ee1715aa6eb85734922e02e3deb8cf7",
+          "label": "（仅判分真值零件）ls_guide_rod.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_guide_rod.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "e52c4aae0e785b460ef03c8c7606bb83548c6767fc940cabf03c5566bcd69c41",
+          "label": "（仅判分真值零件）ls_handwheel.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_handwheel.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "3c749dc018158b8a4a01cf72f8ac53b5deee73109d3a05b60d0a6c7cacd2c720",
+          "label": "（仅判分真值零件）ls_nut.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_nut.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "83cace8871865236f1a5abc448922ef771f6df3afc8ede222b0071d718b2952c",
+          "label": "（仅判分真值零件）ls_screw.SLDPRT",
+          "path": "inputs/DR-BUILD-007/ls_screw.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "c37b1206697dda604a5521b73f7a90b579f70579400c23b0a64c83985e0109c2",
+          "label": "（仅判分参考总装）reference_lead_screw_stage.SLDASM",
+          "path": "inputs/DR-BUILD-007/reference_lead_screw_stage.SLDASM"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "six-parts-built-from-scratch",
+            "criterion": "从零连续建成并保存全部 6 个独立有效 .SLDPRT 零件，未中途提前停步"
+          },
+          {
+            "id": "all-sketches-fully-defined",
+            "criterion": "6 个零件所有草图均已锚定原点且完全定义（SOLIDWORKS 读回 underDefinedSketches == 0）"
+          },
+          {
+            "id": "part-dimensions-exact",
+            "criterion": "全部 6 个零件的外形尺寸、孔径（Ø10/Ø8/Ø20）与孔距（40 mm）实测误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "assembly-mates-correct",
+            "criterion": "新建总装配体完成全部 6 件正确定位与 Z 分层，滑台沿导杆仅保留 Z 轴滑动、丝杠绕 Z 转动"
+          },
+          {
+            "id": "stroke-zero-interference",
+            "criterion": "丝杠转动与多滑台高度位置实测实体干涉 0 mm³，且独立从磁盘重开全部文件零报错"
+          }
+        ]
+      },
+      "keyChecks": [
+        "six-parts-built-from-scratch",
+        "all-sketches-fully-defined",
+        "assembly-mates-correct"
       ]
     }
   ]
