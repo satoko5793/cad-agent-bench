@@ -720,6 +720,7 @@ if (opts.model) console.log(`[GUI 演示] 演示模型：${opts.model} (${modelP
 let client = null;
 let appProc = null;
 let descriptorPath = null;
+let activeDataDir = null;
 
 // Try reusing an already-open live Gouxing demo window when target, version/commit, and model match!
 if (existsSync(DEMO_SESSION_FILE)) {
@@ -739,6 +740,7 @@ if (existsSync(DEMO_SESSION_FILE)) {
         await probe.call({action: 'model-state'}, {signal: ctrl.signal});
         client = probe;
         descriptorPath = prev.descriptorPath;
+        activeDataDir = prev.dataDir || null;
         console.log(`[GUI 演示] 检测到已有同版本构形窗口在运行，直接复用该窗口新建会话（左侧栏保留上一题记录）！`);
       } finally {
         clearTimeout(t);
@@ -753,6 +755,7 @@ if (!client) {
     ? await mkdtemp(path.join(os.tmpdir(), `gouxing-gui-demo-${CASE_ID}-`))
     : path.join(latestSource.dir, '.data', `turing-responses-${fixtureId}`);
   const effectiveModelDir = useInstalled ? path.join(demoDataDir, 'GouxingCAD-Turing') : demoDataDir;
+  activeDataDir = useInstalled ? effectiveModelDir : path.join(latestSource.dir, 'desktop', '.data', `turing-responses-${fixtureId}`);
   await mkdir(effectiveModelDir, {recursive: true});
 
   if (opts.model) {
@@ -829,6 +832,7 @@ if (!client) {
 
   await writeFile(DEMO_SESSION_FILE, JSON.stringify({
     descriptorPath,
+    dataDir: activeDataDir,
     target: useInstalled ? 'installed' : 'source',
     sourceDir: latestSource.dir,
     commit: latestSource.commit,
@@ -949,6 +953,16 @@ while (Date.now() < deadline) {
     console.log((st.reply.text || '').slice(0, 1800));
     break;
   }
+}
+
+const sessionCandidates = [activeDataDir, activeDataDir?.replace(`${path.sep}desktop${path.sep}.data${path.sep}`, `${path.sep}.data${path.sep}`)]
+  .filter(Boolean)
+  .map(dir => path.join(dir, 'conversations', conversationId, 'session.json'));
+const sessionJsonPath = sessionCandidates.find(p => existsSync(p)) || sessionCandidates[0] || null;
+if (sessionJsonPath) {
+  const traceProbeScript = path.join(BENCH_ROOT, 'scripts', 'traceprobe.py');
+  console.log(`\n[GUI 演示] 本次隔离会话轨迹：${sessionJsonPath}`);
+  console.log(`[GUI 演示] 离线轨迹诊断命令（零模型费）：python "${traceProbeScript}" --session "${sessionJsonPath}" --case-id ${CASE_ID}`);
 }
 
 console.log('\n[GUI 演示] 构形窗口与 SOLIDWORKS 均已为你保留打开，可以直接交互检查！');
