@@ -129,6 +129,22 @@ async function loadCatalog() {
       });
     }
   }
+  // Optionally load local-only gated benchmark cases (e.g. BenchCAD 2.0 Public in .local/, never re-uploaded)
+  const localBenchPaths = [
+    path.join(BENCH_ROOT, '.local/BenchCAD-2.0-public/local-cases.json'),
+    'E:\\dsh\\cad-agent-bench\\.local\\BenchCAD-2.0-public\\local-cases.json',
+  ];
+  for (const lp of localBenchPaths) {
+    if (!existsSync(lp)) continue;
+    try {
+      const lc = JSON.parse(await readFile(lp, 'utf8'));
+      for (const c of lc.cases || []) {
+        const id = c.id.toUpperCase();
+        if (!allCases.has(id)) allCases.set(id, {...c, localOnly: true});
+      }
+      break;
+    } catch {}
+  }
   return {allCases, assetMap};
 }
 
@@ -178,6 +194,7 @@ function resolveCaseAttachments(benchCase, assetMap) {
 
 function caseNeedsSolidWorks(caseId, benchCase) {
   const id = caseId.toUpperCase();
+  if (/^BC-T[1-5]-/.test(id)) return true;
   if (/^DR-(CAD2D|BUILD|EDIT|SW)-/.test(id)) return true;
   if (/^DR-ASM-00[3-9]$|^DR-ASM-01\d$/.test(id) || id === 'DR-MATCH-005') return true;
   if (/^DR-(PDF|MATCH|ASM|SUM|VIEW|TOL|CMP)-/.test(id)) return false;
@@ -259,12 +276,16 @@ const FEATURED_CASES = [
   {key: '10', group: 'hard', id: 'DR-BUILD-005', tag: 'L4 长程 ~12m', sw: true, desc: '机械台钳 4 件全黑全约束草图连续建模 + 自动总装配合 + 干涉校验'},
   {key: '11', group: 'hard', id: 'DR-BUILD-006', tag: 'L4 联动 ~10m', sw: true, desc: '3 轮全局方程参数驱动 + 散热孔阵追加 + 工程打回回滚重开闭环'},
   {key: '12', group: 'hard', id: 'DR-ASM-005',   tag: 'L4 ECO  ~10m', sw: true, desc: '分度滑台跨图孔距 76->80 mm 双件改型 + 子装零干涉重配 + 交付'},
-  // 国际基准 L4 多机构/超多实例极限压测 [13-17] (Workflow-CAD-Bench)
+  // 国际基准 L4 多机构/超多实例极限压测 [13-17] (Workflow-CAD-Bench，每题均 <=12 附件)
   {key: '13', group: 'ext',  id: 'DR-ASM-006',   tag: 'L4 4DOF ~8m',  sw: true, desc: 'SCARA 4 自由度机械臂 6 件装配 + 多位姿零干涉校验'},
   {key: '14', group: 'ext',  id: 'DR-ASM-007',   tag: 'L4 17件 ~14m', sw: true, desc: '齿轮同步平行夹爪（9 件/17 实例 + 双 15T 啮合 + 对称开合）'},
   {key: '15', group: 'ext',  id: 'DR-ASM-008',   tag: 'L4 引擎 ~12m', sw: true, desc: '单缸曲柄滑块发动机（10 件/12 实例 + 2:1 正时齿轮 + 50mm 行程）'},
-  {key: '16', group: 'ext',  id: 'DR-ASM-010',   tag: 'L4 极限 ~18m', sw: true, desc: '缝纫机主传动（13 件/15 实例三机构正反 Z 分层耦合防穿模）'},
+  {key: '16', group: 'ext',  id: 'DR-ASM-009',   tag: 'L4 21件 ~16m', sw: true, desc: '三级剪叉升降台（7 种件/21 实例交叉 X 臂精确 Z 分层压测）'},
   {key: '17', group: 'ext',  id: 'DR-BUILD-007', tag: 'L4 全零 ~14m', sw: true, desc: '竖直丝杠滑台从零全黑建 6 件 + 自动总装 + 2mm 螺旋副校验'},
+  // BenchCAD 2.0 Public 本地私有长难压测 [18-20]（仅本机 .local 存在时展示）
+  {key: '18', group: 'bc',   id: 'BC-T2-005',    tag: 'L4 图装 ~12m', sw: true, desc: 'BenchCAD T2 · 真实去位姿 10×STEP + 总装 PDF 实机装配'},
+  {key: '19', group: 'bc',   id: 'BC-T2-002',    tag: 'L4 多例 ~14m', sw: true, desc: 'BenchCAD T2 · 真实去位姿 10 种件 / 13 实例多件复用总装'},
+  {key: '20', group: 'bc',   id: 'BC-T5-003',    tag: 'L4 终极 ~20m', sw: true, desc: 'BenchCAD T5 · 5 件按图从零建模 + 9 种 STEP 19 实例混合总装'},
 ];
 
 const MODEL_CYCLE = ['', 'gpt-6.3-astra', 'deepseek-v4.1-flash', 'gpt-6.2-sol'];
@@ -447,7 +468,16 @@ async function runInteractiveMenu() {
         const swTag = item.sw ? '[SW  ]' : '[读图]';
         console.log(`  [${item.key.padStart(2)}] ${item.id} (${item.tag.padEnd(11)}) ${swTag} : ${item.desc}`);
       }
-      console.log(`  [ A] 自选全部 ${allCases.size} 题任意题号        : 输入题号直接跑，输入 ? 查看完整清单（含 DR-ASM-009 21实例剪叉台 / DR-EDIT-006 等）`);
+      const bcItems = FEATURED_CASES.filter(i => i.group === 'bc' && allCases.has(i.id));
+      if (bcItems.length) {
+        console.log('');
+        console.log('  [BenchCAD 2.0 本地私有长难压测 · 真实去位姿 STEP 总装 / T5 混合建件+总装（仅本地 .local）]');
+        for (const item of bcItems) {
+          const swTag = item.sw ? '[SW  ]' : '[读图]';
+          console.log(`  [${item.key.padStart(2)}] ${item.id} (${item.tag.padEnd(11)}) ${swTag} : ${item.desc}`);
+        }
+      }
+      console.log(`  [ A] 自选全部 ${allCases.size} 题任意题号        : 输入题号直接跑，输入 ? 查看完整清单（含 BC-T4-002 / DR-ASM-010 / DR-EDIT-006 等）`);
       console.log('');
       console.log('  [自由体验 / 目标与模型切换 / 验收工具]');
       console.log('  [S] 自由体验最新开发源码版    : 直接打开最新版构形（独立预览数据，可试新皮肤）');
@@ -459,7 +489,8 @@ async function runInteractiveMenu() {
       console.log('  [0] 退出');
       console.log('================================================================================');
 
-      const raw = await ask('请输入选项 [1-17 / A / S / I / T / M / G / R / 0]: ', {flushTty: true});
+      const maxKey = bcItems.length ? '20' : '17';
+      const raw = await ask(`请输入选项 [1-${maxKey} / A / S / I / T / M / G / R / 0]: `, {flushTty: true});
       if (raw === null) break;
       const choice = raw.toUpperCase();
       if (!choice) continue;
@@ -870,7 +901,7 @@ const run = await client.call({
 });
 const activeRunId = run.runId;
 
-const isLongHorizon = benchCase.longHorizon || benchCase.difficulty === 'L4' || /^DR-ASM-0(0[5-9]|1\d)$|^DR-BUILD-00[5-7]$|^DR-CAD2D-005$|^DR-EDIT-00[56]$/.test(CASE_ID);
+const isLongHorizon = benchCase.longHorizon || benchCase.difficulty === 'L4' || /^BC-T[1-5]-|^DR-ASM-0(0[5-9]|1\d)$|^DR-BUILD-00[5-7]$|^DR-CAD2D-005$|^DR-EDIT-00[56]$/.test(CASE_ID);
 const deadline = Date.now() + (isLongHorizon ? 30 : 15) * 60 * 1000;
 if (isLongHorizon) {
   console.log(`[GUI 演示] 检测到长难综合任务（${benchCase.difficulty || 'L4'}），已自动放宽演示守望窗口至 30 分钟。`);
