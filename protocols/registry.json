@@ -84,10 +84,77 @@
       "agent": "真实 Windows 隔离 Electron 源码构形",
       "reasoningEffort": "high",
       "deadlinePolicy": "natural-settlement",
-      "status": "in-progress",
+      "status": "completed",
       "maxModelReconnects": 5,
       "targetOutputTokensPerResponse": 9000,
       "tools": "两模型分别记录相同题面的实际配置。只读题核对多张 PDF，原生题使用独立 SOLIDWORKS 进程及工作副本。GPT Responses 路线的客户端目标单列，按实际请求回执记录。"
+    },
+    {
+      "id": "windows-turing-api-019",
+      "task": "drawing-suite",
+      "agent": "真实 Windows 源码构形 Turing API（Node 无头 Session + 真实 Python 3.13 + gpt-6.2-sol）",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "natural-settlement",
+      "status": "completed",
+      "tools": "真实 Turing API Responses 路线 + 真实 PDF/STEP/DXF 附件读取器；只读题无连接外部 CAD，诚实记录无 CAD 外壳时的 STEP 包络读回短板。"
+    },
+    {
+      "id": "windows-turing-api-020-live-sw",
+      "task": "drawing-suite",
+      "agent": "真实 Windows 源码构形 Turing API（Session + 真实 Python 3.13 + gpt-6.2-sol + 可见 SOLIDWORKS 2026 SP5.2）",
+      "cad": "SOLIDWORKS 2026 SP5.2",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "natural-settlement",
+      "status": "completed",
+      "tools": "真实 Turing API Responses 路线 + STEP 封闭壳包络/平面层级读数 + DXF 矢量解析与 2D↔3D 核对 + SOLIDWORKS 2026 原生 COM 桥接（含确认卡自动批准与原件 SHA-256 只读校验）。"
+    },
+    {
+      "id": "windows-sw-delivery-harness-020",
+      "task": "existing-model-edit",
+      "agent": "真实 Windows 构形 Session + SOLIDWORKS 2026 原生交付回归夹具（turing-adoption-live-check --delivery）",
+      "cad": "SOLIDWORKS 2026 SP5.2",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "recorded-workflow",
+      "status": "completed",
+      "tools": "针对 DEV-028 连续不存盘打孔/圆角/刻意注入失败批次精准回退/STEP+STL导出/安全另存重开的确定性实机验证（非自由多轮 LLM 规划）。"
+    },
+    {
+      "id": "windows-turing-installer-022-recorded",
+      "task": "drawing-suite",
+      "agent": "真实已安装 Windows 独立版 Gouxing CAD Turing 1.3.0-dev.16（可见窗口 + 自动化连接）",
+      "cad": "SOLIDWORKS 2026 SP5.2（真实可见窗口复用，独立 C# COM 几何读回校验）",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "recorded-app-turn-timeout-180s",
+      "status": "completed",
+      "tools": "安装包内置全套工具（PDF 视觉裁切、STEP/SolidCraft、离线 CADCraft CLI 0.21.0 二进制 DWG/DXF 解析、SOLIDWORKS 原生建/改/装/保存与拓扑读回）；每题全程 FFmpeg 6fps MP4 录屏 + 前后桌面截图 + 生成产物归档。"
+    },
+    {
+      "id": "windows-turing-installer-023-dual1080p",
+      "task": "drawing-suite",
+      "agent": "真实已安装 Windows 独立版 Gouxing CAD Turing 1.3.0-dev.17（15 分钟整轮预算 + 新版 SW 容器头修复）",
+      "cad": "SOLIDWORKS 2026 SP5.2（实机可见窗口，独立 C# COM 几何读回校验）",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "natural-settlement-900s-turn-ceiling",
+      "status": "completed",
+      "tools": "安装包内置全套工具；采用自研 Win32 PrintWindow(PW_RENDERFULLCONTENT) 1920x1080 双窗直录合成器（左屏构形实时 UI + 右屏 SOLIDWORKS 2026 实时 3D 视口，免疫 Windows 锁屏与前景遮挡）。"
+    },
+    {
+      "id": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "task": "drawing-suite",
+      "agent": "真实已安装 Windows 独立版 Gouxing CAD Turing 1.3.0-dev.17（15 分钟整轮预算 + 新版 SW 容器头修复）",
+      "cad": "SOLIDWORKS 2026 SP5.2（实机可见窗口，独立 C# COM 几何读回校验）",
+      "reasoningEffort": null,
+      "maxOutputTokensPerResponse": null,
+      "deadlinePolicy": "natural-settlement-900s-turn-ceiling",
+      "status": "completed",
+      "tools": "安装包内置全套工具；采用自研 Win32 PrintWindow(PW_RENDERFULLCONTENT) 1920x1080 双窗直录合成器（左屏构形实时 UI + 右屏 SOLIDWORKS 2026 实时 3D 视口，免疫 Windows 锁屏与前景遮挡）。",
+      "name": "v1.4.1 主子 Agent 流光协作双窗 1080p 实机直录协议",
+      "note": "基于已安装 Gouxing CAD Turing v1.4.1 独立安装包（主子 Agent v3 路由 + SW 2018-2026 兼容），1920x1080 双窗直录与原生几何读回独立核验。"
     }
   ]
 }

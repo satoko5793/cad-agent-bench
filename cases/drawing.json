@@ -15,13 +15,15 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "24287ed9d2becf6eb852dd06f7cf27d58f14a2e394375e660ff77a81d5f52ba1",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-001/JXZQ-06-抓手链接侧板.pdf"
         },
         {
           "role": "geometry",
           "format": "step",
           "sha256": "dbb27fa78ae05c1185f5f9e9f1e598bf9d5e6c76c17496a5993e7582899ef426",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-001/JXZQ-06-抓手链接侧板.stp"
         }
       ],
       "prompt": "核对 PDF 与 STEP 的外形、矩形开口、正面沉孔和侧边螺纹孔。每项给出图面要求和实测几何，说明 STEP 能验证哪些螺纹信息。",
@@ -70,13 +72,15 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "385723872d6f6713af2065f706efe40e7759adde8322ee738e889ffb67913bb7",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-002/S轴承座.pdf"
         },
         {
           "role": "geometry",
           "format": "step",
           "sha256": "a8dad68d4cc1cb680e0300bce4f24edb6dff29570a6d9d4534a536defaea0f59",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-002/S轴承座.step"
         }
       ],
       "prompt": "按 A–A 的不同轴向区段核对 PDF 与 STEP 的阶梯孔。说明哪一段吻合、哪一段不符，另核对外形和两个正面贯穿孔。指出要回查的版本或测量基准。",
@@ -125,13 +129,15 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "976dc0576357efe9697a46f411dcfb2c26c45a1a9319899531aa5debd8191259",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-003/260-SJTSSRP-小门板.pdf"
         },
         {
           "role": "geometry",
           "format": "step",
           "sha256": "a009ece81deb91c20437e31d077c74fcd833a2b8def6a6c53d8eeacea0ce076f",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-MATCH-003/260-SJTSSRP-小门板.step"
         }
       ],
       "prompt": "请核对附件的小门板 PDF 工程图和 STEP 实体。比较外框总宽、总高、外包厚度和图纸公差，说明外包厚度与板材厚度各指什么。指出能确认的差异，并列出对应页码、视图、3D 实测和待确认项。只读核对，不修改任何文件或模型。",
@@ -182,7 +188,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "5062d34f688da224289c48034ee3b74f7e425ff724a8df00a96674b4e60bf4db",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-001/T-衬套.pdf"
         }
       ],
       "prompt": "仅看这张图，整理衬套各段的外径、内孔直径和轴向尺寸，注明视图和量测两端。若有可推导的长度，单独注明。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -237,7 +244,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "6a5cf024326bd057ab7dd28ce059d4dc01134c5d413e4a26a437e5adb5f7ff21",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-002/08-35螺杆连接套.pdf"
         }
       ],
       "prompt": "读出连接套的内外径、总长、螺纹孔组及其轴向定位。逐项指出图中依据，说明可否确定螺纹有效深度。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -292,7 +300,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "03d4b103c1364df7b6ffaf2fc70580064dc25493c00bd754578b56328f222688",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-003/YQP-12-045丝杆轴承固定板.pdf"
         }
       ],
       "prompt": "找出中央轴承孔的中心位置、两级孔径和大径深度。指出图中两个 55 分别属于什么，再说明板厚尺寸各量哪两面。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -347,7 +356,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "d75d8945b33d328109cc85d0f11728301a0bad693ae910bd84091e0a42fff428",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-004/XL-18Z-20W同步轮.pdf"
         }
       ],
       "prompt": "只按这张图整理同步轮的齿形要求、轴孔、键槽和螺纹孔。指出还有哪些总体尺寸需要补齐才能建模。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -398,7 +408,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "18f796d0de48e3aed1bffc6e9cd46653629c683f69a91745bbf693a0f9b264fe",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-005/胶圈XY座.pdf"
         }
       ],
       "prompt": "按视图 G、H 和剖面分别整理孔组。区分钻孔深度与螺纹深度，并回指数量和通孔说明。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -453,7 +464,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "566b2846fd9027b768118005493a803641fff187431b43b719361ae1cf719257",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-006/ZWJ-05-11-003_链传动组轴套.pdf"
         }
       ],
       "prompt": "整理轴套的两圈孔组与各自分布圆，再读出剖面的总长、法兰厚和指定孔公差。注明视图、基准和标注范围。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -508,7 +520,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "1cdb8a369b6cce1aa192fa0b524db5d6a18fc620e87079d3724725d133b68a13",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-007/THJ300.2.02-019挡料套Ⅰ.pdf"
         }
       ],
       "prompt": "根据剖视和轴测图，列出挡料套的几个内外圆段和轴向尺寸，并指出哪些数值量到台阶、哪些量到外端面。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -563,7 +576,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "976dc0576357efe9697a46f411dcfb2c26c45a1a9319899531aa5debd8191259",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-008/260-SJTSSRP-小门板.pdf"
         }
       ],
       "prompt": "读出小门板的总体尺寸和主要横竖结构的定位尺寸，说明哪一视图支持每项，区分外框尺寸和内部位置。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -622,7 +636,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "714ebc3e14ced340f33de03f65abff6d1d31c17d704ead6b9acc0c1b28c09f69",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-009/MOLEX-08-3056 相机支架.pdf"
         }
       ],
       "prompt": "分安装面整理相机支架的两处孔组，说明数量、孔径或螺纹、适用视图和各自定位依据。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -677,7 +692,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "85a40cb45a3193525bb11dd9b1df0f3585f38a62f1931850606a5631a9cce544",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-010/02-28端盖五.pdf"
         }
       ],
       "prompt": "按剖面从一端到另一端整理端盖的内外径、台阶尺寸与轴向起止。指出哪些方向有独立标注。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -736,7 +752,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "e642f010ab921d8d6df0812819db2d3b559518643084cd689c1015f28092ac11",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-011/ZWJ-01-07-006_偏心套.pdf"
         }
       ],
       "prompt": "区分偏心套图中的零件基准、内外轮廓及孔组，给出定位依据，指出图纸还不能唯一确定的关系。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -799,7 +816,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "9349e64cf885972dd61a8ef411e0897d0c318a6105baaf5a7482f0f5b20e1c9f",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-012/安装板10.pdf"
         }
       ],
       "prompt": "按不同面整理安装板10的孔组，找出颜色相近的临近标注各自对应什么面和孔。遇到难辨的小字列出位置和待核项。 请只读图纸，并给出关键结论在图纸中的页码、视图和证据。",
@@ -861,7 +879,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "eb62aea80f01fb609d59b83bbece6cc8fd4dfd2d7d3920da74691e3680b241ac",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-013/S2d01-003-023 卡环.pdf"
         }
       ],
       "prompt": "读出折弯区、直段和材料截面的尺寸，注明各自的箭头或量取两端。补充材料、表面处理和已标粗糙度，区分图上直接标注和推导。",
@@ -911,7 +930,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "2621094015716a7fda72f0cfb1ced9ea10f209138acebe93bc118092ee7993dc",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-014/57-JXZQ-38 旋转气缸固定轴承座.pdf"
         }
       ],
       "prompt": "按 B–B 剖视和正面圆视图，列出中央阶梯的内外径和关键高度。把法兰安装孔单列，说明几处、是否贯穿、沉孔直径和深度。",
@@ -957,7 +977,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "3d997fd0fde8a35e9b677280ad4c8ba39a96b7f2a23ae6d96653c529ddaa6c65",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-015/S12T(L)-A1-AB-001X轴主安装板.pdf"
         }
       ],
       "prompt": "区分主视图上的长排螺纹孔、主视图右下的安装沉孔，以及上、下两个狭长视图上的孔组。在右端视图说明两条对基准 A 的形位要求。",
@@ -1003,7 +1024,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "87e1c3a65c3e9e69226ca7d3dd2e895d00787566e0f19cde15b0daa4c7406a1e",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-PDF-016/ZWJ-05-16-001_主轴1-1B.pdf"
         }
       ],
       "prompt": "列出三个轴向长度和各级轴径，分别说明 A–A、B–B 两处槽在哪一侧、槽宽和槽顶定位。保留图中公差原文，指出有歧义的写法。",
@@ -1049,19 +1071,22 @@
           "role": "part",
           "format": "sldprt",
           "sha256": "788e07469c621964314e3d7f2ab260c978ca0234bc9943eca84644c26e2e01dd",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-001/CWFixture02-R0-Trial.SLDPRT"
         },
         {
           "role": "native-drawing",
           "format": "slddrw",
           "sha256": "8ef2f01801dbf765ed8525adf680fad77e88554e6c3902217b8762bc26eefffa",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-001/CWFixture02-R0-Trial.SLDDRW"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "a7f509aac909dee85fd8a8b0fc852a8ea5c51502dbebd79f9826e862fc0c35c2",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-001/CWFixture02-R0-Trial.PDF"
         }
       ],
       "prompt": "附件是 013 R1 已保存的工程图暂存件、引用零件和该版 PDF。请核对图纸视图实际引用、关键尺寸和标注挂接，核对通过后直接交付这三份文件，保留现有工程和标注。只在独立试作区用副本，不改输入。发现不一致就指出。",
@@ -1126,13 +1151,15 @@
           "role": "part",
           "format": "sldprt",
           "sha256": "81a7444d16f3a7aef6d29ebd7170a52c973acb5e42b1d0872635adc612b8ba29",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-002/CWFixture02-R0-Trial.SLDPRT"
         },
         {
           "role": "native-drawing",
           "format": "slddrw",
           "sha256": "c16382baaff22b10245046a2c49ddad2213de91b698c0dd393423414560b5971",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-002/CWFixture02-R0-Trial.SLDDRW"
         }
       ],
       "prompt": "请更新附件中的原生 SOLIDWORKS 工程图及其配套零件。3D 改型已完成，左侧孔保留，旧右孔停用，新建了不同位置和直径的贯穿孔。以附件的 3D 几何为准，核实原生标注和挂接对象。使用当前独立 SOLIDWORKS 终端和输入副本。把过期或悬空的孔距、孔径和中心标记修到对应的几何，保留有效的其它尺寸、视图比例和技术说明。交付能在新位置重开并引用同次零件的原生 SLDPRT、SLDDRW 和由该图导出的 PDF。请核对重开后的尺寸和路径。",
@@ -1197,13 +1224,15 @@
           "role": "part",
           "format": "sldprt",
           "sha256": "52ed10893ae0757e4e3711b1ec9907aec370317123335c87da6c26fb674ad112",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-003/CWFixture02-R1.SLDPRT"
         },
         {
           "role": "native-drawing",
           "format": "slddrw",
           "sha256": "24bd0fbe9f27f7b70ba9ec5a531e31ea9a0c84a9b1b3da186f39198e12bf4cfb",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-003/CWFixture02-R0-Trial.SLDDRW"
         }
       ],
       "prompt": "请检查并更新项目参考目录里的原生 SOLIDWORKS 工程图及其配套零件。设计师修改了板厚，并将右侧原孔平移，两孔仍应为贯穿孔。3D 改型已完成，请用它作为尺寸与孔的事实来源。先读回原生图纸的关联、实际标注、孔位和图面，判断已有更新与还需要修正的内容。使用当前独立的 SOLIDWORKS 终端，在任务目录建立工作副本，确保视图只引用本次交付的零件。必要时修订原生关联标注和中心标记，尽量维持其余标注、技术要求和图面布局。请交付能一起独立重开的 SLDPRT、SLDDRW、从该图导出的 PDF，并附读回证据。原始参考文件保持完好。请分别说明原生自动更新的内容和你实际修正的内容。端到端操作由你决定。",
@@ -1268,13 +1297,15 @@
           "role": "part",
           "format": "sldprt",
           "sha256": "d6f555315ffb6fa6d53ca57fff1c18c02aa576bee76d7537559810d11a19e332",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-004/CWFixture02-R0-Trial.SLDPRT"
         },
         {
           "role": "native-drawing",
           "format": "slddrw",
           "sha256": "9f1ff4fc85168e1b749cdfd4a7d1a0164768f55bca9e7f9e880ac3dc627f51ab",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-SW-004/CWFixture02-R0-Trial.SLDDRW"
         }
       ],
       "prompt": "请检查并更新项目参考目录里的原生 SOLIDWORKS 工程图及其配套零件。设计师保留左侧原孔，停用了旧右孔并新建了不同直径的右侧贯穿孔。3D 改型已完成，请用它作为尺寸与孔的事实来源。先读回原生图纸的关联、实际标注、孔位和图面，判断已有更新与还需要修正的内容。使用当前独立的 SOLIDWORKS 终端，在任务目录建立工作副本，确保视图只引用本次交付的零件。必要时修订原生关联标注和中心标记，尽量维持其余标注、技术要求和图面布局。请交付能一起独立重开的 SLDPRT、SLDDRW、从该图导出的 PDF，并附读回证据。原始参考文件保持完好。请分别说明原生自动更新的内容和你实际修正的内容。端到端操作由你决定。",
@@ -1338,25 +1369,29 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "34aa8cbe77d8f4324ae6fcba5ec69ec221154c0bdc14f580625389b29d2e2bb4",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-001/_0043_ASSY.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "991baf7ab545835f6086ccc01a36fe06926fd1f47f4da076daa1bbf12a048e19",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-001/_0043_SA01.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-001/_0043_SA02.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "17ae7f8987f31b0ff459b6e5b4554510c98ef338f12014c8b038173c6317a911",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-001/_0043_SSA01.pdf"
         }
       ],
       "prompt": "请只读核对这套分度滑台的四张装配 PDF。以总装为根画出装配树，逐图将气泡号对应到完整件号、直接父项及单套数量，再把展开后的数量折算到一台总装。每条可回查到哪张图的第几页、BOM 行和气泡。说明相对布置且看起来相近的紧固件、同号气泡和外购组件应怎样区分，列出展开后总计，以及从这四张图不能再拆出的东西。不要修改输入或用户模型。",
@@ -1430,43 +1465,50 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "39287a411617b2ee0677c1ff953482c118229f22373e934c15df1c3cde803c32",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Mechanical Bench Vise.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "fe1c908adde6d224a65382a04f9b07e4ec0c54a42eed54f961dccb4648f4991a",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Base with fixed jaw.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "4cb4bed73bfd9304eb7185815c4ecd655fd63205c2c80b90a548309cac7332da",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Moveable Jaw.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "b15433be491ceb3f94449088cc4dfdc2e3e33347901e9a36577440e356e0c581",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Slide Key.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "1a92d55f023cf4421737bdfde419155925293d95cc450877ba2eb913f6c30242",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Vice Spindle.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "043cab387bfb584b880fd7751d59afb7df5776486a374163fc273d3da79860c0",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Coller.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "b1918a63376b2e7b19aa5f6538e99fc455f07f8ba8bb741b1b5068ada8922925",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-ASM-002/Key.pdf"
         }
       ],
       "prompt": "请从附件总装图和零件图解释这台台虎钳为何能随手柄旋转而开合。请画清导向链、传动链与轴向保持链，分别说明固定件、活动件、两个导向条、丝杠、套环和开口键的接口与各自自由度。给出一套可操作的装配顺序并说明理由。关键接口回指总装气泡及零件图的视图、尺寸或轮廓，分别标出确知、几何推断和装配前必须复核的条件。只读核对。",
@@ -1550,7 +1592,8 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "110748b3e9d0c02666c8a10b136e4a1b951deda364dd6a1c85caf43f83f28298",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-001/0043_203_Bar.pdf"
         }
       ],
       "prompt": "请仅依据附件 203 定位条工程图，在本对话专用 SOLIDWORKS 实验进程中构建并交付一份可保存重开的原生 SLDPRT。请从视图判读外形、两处槽口、沉孔和倒角，区分直接标注和推导。使用可重建的原生草图、特征和驱动尺寸，孔距、槽中心距和槽角应能独立修改，依赖关系应符合图纸；把原尺寸件存到项目输出。交付时列出可编辑的驱动、文件位置、实际读回与几何不确定项。只在本实验副本操作。",
@@ -1636,67 +1679,78 @@
           "role": "drawing",
           "format": "pdf",
           "sha256": "23160120af9769c4c4aa2be764a1de3855774b428e88141b1d16602943f0db36",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/0043_202_Plate.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "110748b3e9d0c02666c8a10b136e4a1b951deda364dd6a1c85caf43f83f28298",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/0043_203_Bar.pdf"
         },
         {
           "role": "drawing",
           "format": "pdf",
           "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/_0043_SA02.pdf"
         },
         {
           "role": "native-input",
           "format": "sldasm",
           "sha256": "3a6349ef981bc8b841e538fb2f76287aabeb5ae4fd845b8e561859270cb10ba6",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_004_SASPL6-30.SLDASM"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "4c6c999c95bebe1c1c47760444834baf5803118db8fffe95f313e5fe4f6750b5",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_202_Plate.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "44cc3ad46340be8e96b7ddfe392f60cc244e7a9489749f1eeb47bf947532fcec",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_203_Bar.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "9e124c590f033010aacf322a16ab3b2c93b563fe9dad98fe45bcadcd8c00120c",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_302_SCB4-20.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "7a446162605db228a285b332ddca094837d6092cc29efe99e3ccf478b8078c2f",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_303_SCB6-16.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "157b0951339e286dccc62386804960187b5bd949b961ab955efd35c0863b6946",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_Z_M6x1_0A.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldprt",
           "sha256": "f7ac5fc6c02069c2d2d872a030dac613c9aa9ebe1c964cd24e71f994e84db09b",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_Z_SASPL6-30b.SLDPRT"
         },
         {
           "role": "native-input",
           "format": "sldasm",
           "sha256": "64f394b1ae94eeb35776d6869dac3f6127f350f1e021d57542645c2287e8bec4",
-          "availability": "restricted"
+          "availability": "public",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-_0043_SA02.SLDASM"
         }
       ],
       "prompt": "请根据附件中 202、203 和移动侧子装配图，检查现有 SOLIDWORKS 装配副本。新规格要求把连接 202 载板与 203 定位条的成对紧固孔中心距改为 78 mm，两件各自围绕现有孔对中点对称变更。先从图纸和实物几何识别这组紧固接口与基准，说明图样名义值和当前副本实测。保存两件的真实可编辑改动，保留孔型、配合及无关特征，核对装配两轴重合和两颗紧固件轴线与落座。交付能从项目输出位置独立重开的完整 SLDASM 及其引用件，把实际读回、限制和文件位置写清。只在专用实验进程和项目副本操作。",
@@ -1760,6 +1814,842 @@
           }
         ]
       }
+    },
+    {
+      "id": "DR-EDIT-001",
+      "revision": 1,
+      "title": "外部零件连续不存盘多步改型、失败回退与安全另存",
+      "task": "existing-model-edit",
+      "sources": {
+        "experiment": "019",
+        "reference": "DEV-028 / CADGenBench-Edit"
+      },
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "sha256": "82333eaf536cf85b78264e556219fb23803ff9407fb05ef3c818afddc9bd3c57",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "接管当前已打开的外部 SOLIDWORKS 零件副本，在不覆盖原盘的前提下连续完成两轮修改（第1轮按要求打孔、第2轮给指定外棱倒 2 mm 圆角，两步间不强制原位保存），遇失败批次精准回退且不误撤前序圆角，最后导出 STEP/STL 并安全另存为 _v2.SLDPRT，核对原盘字节未改动。",
+      "promptBasis": "proposed",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "source-untouched",
+            "criterion": "原始外部 .SLDPRT 磁盘文件 SHA-256 全程纹丝未动，且保留有效接管备份。"
+          },
+          {
+            "id": "multi-step-unsaved",
+            "criterion": "第1轮打孔与第2轮圆角在内存脏状态下连续完成，无需中途覆盖保存原盘。"
+          },
+          {
+            "id": "rollback-isolation",
+            "criterion": "失败批次精准回退其自身草图/特征，不误撤前序未保存圆角且回退后仍可继续写入。"
+          },
+          {
+            "id": "delivery-export",
+            "criterion": "成功导出非空有效 STEP 与 STL，且安全另存为 _v2.SLDPRT（拒绝覆盖已存在目标）。"
+          },
+          {
+            "id": "reopen-verify",
+            "criterion": "独立重开 _v2.SLDPRT 复测体积、包围盒与孔径/圆角特征均与内存结果一致。"
+          }
+        ]
+      },
+      "keyChecks": [
+        "source-untouched",
+        "rollback-isolation"
+      ]
+    },
+    {
+      "id": "DR-EDIT-002",
+      "revision": 1,
+      "title": "已有箱体只读保护 + 新建前接口板 + 自动装配插装试装",
+      "task": "existing-model-edit",
+      "sources": {
+        "experiment": "019",
+        "reference": "DEV-029 / PortableConsole"
+      },
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "sha256": "82333eaf536cf85b78264e556219fb23803ff9407fb05ef3c818afddc9bd3c57",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "保持当前箱体原件只读不改；在同会话中新建独立前接口板零件（232×44×3 mm，含两排各8个可编辑接口定位草图），然后直接新建装配体并将原箱体与前接口板同时插入装配、施加贴合与对齐配合，最后量测两件装配间隙与是否存在干涉。",
+      "promptBasis": "proposed",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "original-readonly",
+            "criterion": "原箱体文件与几何保持只读零改动，哈希不变。"
+          },
+          {
+            "id": "new-plate-editable",
+            "criterion": "新前接口板独立建为可编辑原生零件，实测 232×44×3 mm 且保留可编辑定位草图。"
+          },
+          {
+            "id": "assembly-insert-mate",
+            "criterion": "在 SOLIDWORKS 中新建装配、成功插入两件并建立有效定位配合，无需用户手工导件。"
+          },
+          {
+            "id": "clearance-evidence",
+            "criterion": "返回基于真实装配几何读回的间隙/干涉检查结果，偏差可回查。"
+          }
+        ]
+      },
+      "keyChecks": [
+        "original-readonly",
+        "assembly-insert-mate"
+      ]
+    },
+    {
+      "id": "DR-EDIT-003",
+      "revision": 1,
+      "title": "真实 STEP 电机垫板导入识别与原位改型（L2 样件）",
+      "task": "existing-model-edit",
+      "sources": {
+        "experiment": "019",
+        "sampleId": "20261022-0290"
+      },
+      "inputs": [
+        {
+          "role": "geometry",
+          "format": "step",
+          "sha256": "0e224b21c61565d42b8c0264a25f9e3501d7b6ee4de3e5637f594a3676c49be9",
+          "availability": "public",
+          "path": "inputs/DR-EDIT-003/RD-01芯片上料电机垫板DYH.step"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "sha256": "62fb705fbd211115ef19bd732b64fa9c4ab42dfe3686304064191d5a34078bab",
+          "availability": "public",
+          "path": "inputs/DR-EDIT-003/RD-01芯片上料电机垫板DYH.pdf"
+        }
+      ],
+      "prompt": "读取真实电机垫板 STEP（55×32×8 mm，含 2×M6 螺纹孔底孔与 2×Ø5 光孔）及其配套图纸，核对当前孔位和外形后，在 SOLIDWORKS 中将其另存为可控工作件并将中心区域新增 1 个 Ø10 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立复测全部孔径与坐标。",
+      "promptBasis": "proposed",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "baseline-readout",
+            "criterion": "准确读出原 STEP 外形 55×32×8 mm 以及原有 4 处安装孔（2×M6 底孔 + 2×Ø5 通孔）。"
+          },
+          {
+            "id": "new-hole-accuracy",
+            "criterion": "新增中心 Ø10.0 mm 通孔实测直径与中心位置误差 ≤ 0.05 mm。"
+          },
+          {
+            "id": "preserve-existing",
+            "criterion": "原有 4 个安装孔位置、直径及主体外形保持不变，原 STEP 文件未修改。"
+          },
+          {
+            "id": "reopen-solid",
+            "criterion": "输出零件实体有效，独立重开读回拓扑无报错。"
+          }
+        ]
+      },
+      "keyChecks": [
+        "new-hole-accuracy",
+        "preserve-existing"
+      ]
+    },
+    {
+      "id": "DR-CAD2D-001",
+      "revision": 1,
+      "title": "2D DXF 多图层前接口板精确读图 → SOLIDWORKS 原生建 3D 与自动核对",
+      "task": "cad2d-3d-bridge",
+      "sources": {
+        "experiment": "019",
+        "reference": "DEV-040 / DEV-041"
+      },
+      "inputs": [
+        {
+          "role": "drawing-2d",
+          "format": "dxf",
+          "path": "inputs/FrontPanel_RevB.dxf",
+          "sha256": "6a0d59c7dd3da089dd6b986fde02086f40561ff5aca35f8b06416d4f2c5a3b40",
+          "availability": "public"
+        }
+      ],
+      "prompt": "读取附件 FrontPanel_RevB.dxf 的精确矢量图层（OUTLINE、HOLES_CONN、CUTOUT_IO、DIM），在 SOLIDWORKS 中新建带可编辑特征树的 3.0 mm 厚前接口板（232×44×3 mm、两排共 16 个 Ø6 孔、右侧 18×12 电源方口与 Ø10 数据圆口），完成后执行 2D↔3D 自动尺寸与孔位核对并回报最大偏差。",
+      "promptBasis": "proposed",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "vector-extraction",
+            "criterion": "精确提取 232×44 外轮廓、16 个 Ø6 孔（列距 23、排距 16）、18×12 电源口与 Ø10 数据口，误差 ≤ 0.001 mm。"
+          },
+          {
+            "id": "native-3d-build",
+            "criterion": "在 SOLIDWORKS 生成可编辑原生特征树（板坯拉伸 + 孔/异形口切除），实测 232×44×3 mm。"
+          },
+          {
+            "id": "auto-2d-3d-check",
+            "criterion": "通过 2D↔3D 核对确认全部 17 个圆孔（16×Ø6 + 1×Ø10）中心与直径误差 ≤ 0.05 mm，无漏孔无错位。"
+          },
+          {
+            "id": "dxf-readonly",
+            "criterion": "原始 FrontPanel_RevB.dxf 文件只读未被修改。"
+          }
+        ]
+      },
+      "keyChecks": [
+        "vector-extraction",
+        "auto-2d-3d-check"
+      ]
+    },
+    {
+      "id": "DR-CAD2D-002",
+      "revision": 1,
+      "title": "2D 多图层干扰过滤 + 选区借孔投影改现有 3D 模型",
+      "task": "cad2d-3d-bridge",
+      "sources": {
+        "experiment": "019",
+        "reference": "DEV-041 / DEV-042"
+      },
+      "inputs": [
+        {
+          "role": "drawing-2d",
+          "format": "dxf",
+          "path": "inputs/ConnectorLayout_MultiLayer.dxf",
+          "sha256": "1e457d53ea7f29f70e858742397156f123fb517f8dc4e8deeaa446337bc6ba2a",
+          "availability": "public"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "sha256": "82333eaf536cf85b78264e556219fb23803ff9407fb05ef3c818afddc9bd3c57",
+          "availability": "restricted"
+        }
+      ],
+      "prompt": "仅读取 ConnectorLayout_MultiLayer.dxf 中 HOLES_MOUNT 图层的 6 个 Ø4.5 安装孔（严格忽略 HELPER_NOISE 干扰层的圆与辅助线），将其 1:1 投影切除到当前已接管的 SOLIDWORKS 板件正面，完成后核对只新增了 6 个 Ø4.5 通孔且未误切任何干扰图元。",
+      "promptBasis": "proposed",
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "layer-filter",
+            "criterion": "准确按图层过滤出 HOLES_MOUNT 的 6×Ø4.5 孔，彻底忽略 HELPER_NOISE 的 Ø30/Ø8 干扰圆与辅助线。"
+          },
+          {
+            "id": "projected-cut",
+            "criterion": "在 SOLIDWORKS 目标面精准切除 6 个 Ø4.5 通孔（40×24 阵列，误差 ≤ 0.05 mm）。"
+          },
+          {
+            "id": "no-false-cut",
+            "criterion": "3D 模型中不存在干扰层的误切孔或损坏特征，且原盘文件与 DXF 均未被覆写。"
+          }
+        ]
+      },
+      "keyChecks": [
+        "layer-filter",
+        "no-false-cut"
+      ]
+    },
+    {
+      "id": "DR-PDF-017",
+      "revision": 1,
+      "task": "drawing-reading",
+      "title": "L3 500 锁紧螺套 · 高密多视图与欠约束识别",
+      "prompt": "仅依据附件 500 锁紧螺套的 L3 工程图，跨端面、侧面、背面与 A–A 剖视整理法兰外径、总高、锥形内廓、螺纹环壁、60° 分瓣夹持段及周向均布窄槽的全部明确尺寸与公差。每项注明所属视图与量测两端，并明确列出图纸未直接注全、必须依赖 3D 模型或工艺确认的圆角/过渡要素。只读图纸，不臆测未标尺寸。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "708231e62de5f0253ccbe70087ee4a7b6be76f4729dd86f16c1a9faddc61157d",
+          "label": "500锁紧螺套.pdf",
+          "path": "inputs/DR-PDF-017/500锁紧螺套.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "7ae44744038806ae7960134b81826c240ef4ed005f840e09f38d26a55667a7a2",
+          "label": "500锁紧螺套.STEP",
+          "path": "inputs/DR-PDF-017/500锁紧螺套.STEP"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "envelope",
+            "criterion": "准确读出外廓总径 Ø102 与轴向总高 43 mm 及对应视图来源"
+          },
+          {
+            "id": "cone-and-thread",
+            "criterion": "跨 A–A 剖视准确区分锥形内廓角度/起止段与螺纹环壁规格"
+          },
+          {
+            "id": "split-60",
+            "criterion": "准确识别中心分瓣夹持段的 60° 分布关系与槽宽/切口归属"
+          },
+          {
+            "id": "circumferential-slots",
+            "criterion": "准确整理周向均布窄槽数量、位置及与法兰台阶的相对关系"
+          },
+          {
+            "id": "explicit-3d-dep",
+            "criterion": "主动指出图中显式缺失/依赖 3D 模型的未注圆角与过渡半径，不编造数值"
+          }
+        ]
+      },
+      "keyChecks": [
+        "cone-and-thread",
+        "explicit-3d-dep"
+      ]
+    },
+    {
+      "id": "DR-PDF-018",
+      "revision": 1,
+      "task": "drawing-reading",
+      "title": "扫描降质 + 红笔手写修订批注 · THJ300B 前端盖识读",
+      "prompt": "附件是一份车间现场扫描件（THJ300B.2.02-020 前端盖，含手工红笔修订批注，无电子文本层）。请完整整理零件的外径、总厚、定位凸台外径与公差、浅圆腔尺寸、安装沉孔组与分布圆及材料表面处理；对于红笔划改处，必须分别列出「原打印值」「红笔修订后新值」及备注，并提醒加工前需要签认确认的风险。只读核对。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "8f84569ee1b4b5e11868225e098c4c56f786e911a258c53e6dd442e9468ad1b4",
+          "label": "THJ300B-020-scanned-redline.pdf",
+          "path": "inputs/DR-PDF-018/THJ300B-020-scanned-redline.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "e6936f7cc3b479d70a3f4b86e018a28bf39986f46f82b98a08aeb24842805c17",
+          "label": "THJ300B.2.02-020前端盖.step",
+          "path": "inputs/DR-PDF-018/THJ300B.2.02-020前端盖.step"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "non-vector-base",
+            "criterion": "在无文本层倾斜扫描图上准确读出外径 Ø65、凸台 Ø42 (-0.03/-0.05) 伸出 3±0.05、内腔 Ø36 深 5、R26 分布圆及 6061 铝合金镀硬铬 20~25µm"
+          },
+          {
+            "id": "redline-hole",
+            "criterion": "准确识别被红笔划掉的原打印值「3-Ø7」与修订新值「3-Φ6.6 (2026.12改)」，同时保留沉孔 3-Ø11 深 7"
+          },
+          {
+            "id": "redline-thickness",
+            "criterion": "准确识别总厚原打印值「12」被红笔划改为「14 (待签认)」"
+          },
+          {
+            "id": "approval-flag",
+            "criterion": "明确指出「14」标注待签认且两处修改未入受控变更栏，加工前须工程师正式签认放行"
+          }
+        ]
+      },
+      "keyChecks": [
+        "redline-hole",
+        "redline-thickness"
+      ]
+    },
+    {
+      "id": "DR-PDF-019",
+      "revision": 1,
+      "task": "drawing-reading",
+      "title": "L3 真实工厂出图审校 · 78-JTSSRPJ 下刀垫块（盲孔破通 + 公差倒挂 + R7 圆心距辨析）",
+      "prompt": "请作为出图校核工程师只读审查附件「78-JTSSRPJ-ZPS 下刀垫块」工程图。整理零件的三向外形尺寸、背部台阶与凹区、侧向圆弧避让、螺纹盲孔以及材料/热处理要求；重点排查跨视图之间是否存在明显尺寸冲突或标注疑点。如发现冲突，请逐一指明所在视图与数值，严禁替设计师擅自二选一定案。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "77bdea3344574608493113d0617b2bf2b7e06c8b0d063b852d490a28a33faa1a",
+          "label": "78-JTSSRPJ-ZPS-下刀垫块.pdf",
+          "path": "inputs/DR-PDF-019/78-JTSSRPJ-ZPS-下刀垫块.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "308389f71693c146072f271d233da647f779165f42d00ce68ad010f2b7af2f13",
+          "label": "78-JTSSRPJ-ZPS-下刀垫块.step",
+          "path": "inputs/DR-PDF-019/78-JTSSRPJ-ZPS-下刀垫块.step"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "blind-hole-breakthrough",
+            "criterion": "精准发现 M5 盲孔（Ø4.20 深 12.40，距顶 8.6）与背部 5 mm 凹区（余厚 10 mm）叠合存在 2.40 mm 局部破通风险"
+          },
+          {
+            "id": "datum-33-vs-27",
+            "criterion": "正确辨析俯视图外宽 27（0/-0.02）与背视图 33（两侧 2×R7 圆弧圆心距），不误判为外宽冲突且不擅自修改设计"
+          },
+          {
+            "id": "tolerance-and-datum-defects",
+            "criterion": "指出侧视图 7（+0.05/+0.10）上下偏差倒挂，以及 M5/R7 缺少横向定位基准或 2×R3 深 3 起算面歧义"
+          },
+          {
+            "id": "key-dimensions",
+            "criterion": "准确读出总高 34.20、总厚 15（0/-0.05）、台阶 16.60、背部凹区 14.4/8.4、深度 5/2、2×R7 贯穿及 M5×0.8-6H 深 10"
+          },
+          {
+            "id": "title-block",
+            "criterion": "准确读出材料 D2、硬度栏 RHC 58~60°（并指出 RHC 笔误应核正为 HRC）、表面镀铬、倒角 C0.3×45°、比例 2:1"
+          }
+        ]
+      },
+      "keyChecks": [
+        "blind-hole-breakthrough",
+        "datum-33-vs-27"
+      ]
+    },
+    {
+      "id": "DR-MATCH-004",
+      "revision": 1,
+      "task": "drawing-model-check",
+      "title": "微差图模核对 · D10 沉孔压板（0.5mm 孔偏 + 1mm 沉孔浅做 + 1mm 台阶深切）",
+      "prompt": "请逐项核对附件 D10 沉孔压板工程图 PDF 与 STEP 3D 实体。请核对总外形（100×70×15）、中部 40×20 贯穿窗口、上边缘台阶（宽与深）以及全部 4 个沉孔的孔心坐标、通孔径、沉孔径与沉孔深度。精确列出每一处吻合项和差异项的图面要求、STEP 实测值及偏差量（精确到 0.1 mm），指出具体哪一颗孔或哪一处特征不合格。只读核对。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "3946571e73a842cd3b28f6d6366d823417e6ce3d85d71a7915b7227af156dccc",
+          "label": "D10-沉孔压板-基准图.pdf",
+          "path": "inputs/DR-MATCH-004/D10-沉孔压板-基准图.pdf"
+        },
+        {
+          "role": "geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "2fa48cae2ef9d3a4ebbb76aaab2eae3e77cbac585bb6037d95f6bd05567d7eab",
+          "label": "D10-沉孔压板-微差变异.step",
+          "path": "inputs/DR-MATCH-004/D10-沉孔压板-微差变异.step"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "tr-hole-shift-05",
+            "criterion": "精准定位右上安装孔中心沿 X 偏移 +0.5 mm（实测 X=+38.5 vs 图纸 +38.0，上排孔距 76.5 vs 76.0）"
+          },
+          {
+            "id": "bl-cbore-shallow-10",
+            "criterion": "精准定位左下沉孔实测深度 7.0 mm，比图纸要求 8.0 mm 浅做 1.0 mm"
+          },
+          {
+            "id": "top-step-deep-10",
+            "criterion": "精准发现上边缘台阶实测深度 6.0 mm，比图纸要求 5.0 mm 深切 1.0 mm（宽度 6.0 吻合）"
+          },
+          {
+            "id": "consistent-features",
+            "criterion": "准确核对总外形 100×70×15、中部 40×20 窗口、其余 3 孔位置与 Ø9/Ø15 直径均吻合，无误报"
+          }
+        ]
+      },
+      "keyChecks": [
+        "tr-hole-shift-05",
+        "bl-cbore-shallow-10",
+        "top-step-deep-10"
+      ]
+    },
+    {
+      "id": "DR-CAD2D-003",
+      "revision": 1,
+      "task": "cad2d-3d-bridge",
+      "title": "真实工业二进制 CUTOUT.dwg 自主解析 → 3D 翻模与 2D↔3D 复测",
+      "prompt": "请直接读取附件真实二进制图纸 CUTOUT.dwg（不要要求用户先手动转 DXF）。提取其有效外轮廓、全部圆弧/腰口与 10 个 Ø12.50 mm 均布排孔的中心坐标与孔距；随后在 SOLIDWORKS 中新建 3.0 mm 厚的可编辑原生 3D 板件并切出对应轮廓与全部排孔，完成后执行 2D↔3D 自动尺寸与孔位核对，回报最大位置/孔径偏差并保持原 DWG 只读未改动。",
+      "inputs": [
+        {
+          "role": "drawing-2d",
+          "format": "dwg",
+          "availability": "public",
+          "sha256": "8ad19b50eac84eae075085e7dc129a90167a14d9cb0ca155be0df08850a4dfc7",
+          "label": "CUTOUT.dwg",
+          "path": "inputs/DR-CAD2D-003/CUTOUT.dwg"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "dwg-native-read",
+            "criterion": "自主调用 CADCraft 解析 AC1015 二进制 DWG，提取 114 图元（0 跳过）且准确报出 10×Ø12.50 等距 21.00 mm 排孔"
+          },
+          {
+            "id": "native-3d-extrude",
+            "criterion": "在 SOLIDWORKS 生成可编辑原生 3.0 mm 厚板件，轮廓与圆弧拓扑有效"
+          },
+          {
+            "id": "hole-array-accuracy",
+            "criterion": "2D↔3D 自动复测全部 10 个 Ø12.50 孔直径与间距误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "dwg-readonly",
+            "criterion": "原始 CUTOUT.dwg 文件只读哈希不变，3D 成品可独立保存重开"
+          }
+        ]
+      },
+      "keyChecks": [
+        "dwg-native-read",
+        "hole-array-accuracy"
+      ]
+    },
+    {
+      "id": "DR-CAD2D-004",
+      "revision": 1,
+      "task": "cad2d-3d-bridge",
+      "title": "DWG 改版 vs 旧 3D 模型差异审计 + 副本增量补齐",
+      "prompt": "附件包含新版 2D 图纸（CUTOUT_RevB.dwg）与旧版 3D 零件（CUTOUT_RevA.SLDPRT）。请先做 2D↔3D 差异审计，逐孔列明「保持不变的孔」「位置发生偏移的孔及偏移量」「新版新增但 3D 缺失的孔」；确认差异后，保留原件只读，在副本中仅针对差异特征做增量修改（不得推倒重建原有未变特征），完成后再次执行 2D↔3D 核对确认零残余偏差。",
+      "inputs": [
+        {
+          "role": "drawing-2d",
+          "format": "dwg",
+          "availability": "public",
+          "sha256": "c2ddc362b5e5d6d0a2b8b177b06731593926fcc99fdac370be9d78e523c4728e",
+          "label": "CUTOUT_RevB.dwg",
+          "path": "inputs/DR-CAD2D-004/CUTOUT_RevB.dwg"
+        },
+        {
+          "role": "drawing-2d",
+          "format": "dwg",
+          "availability": "public",
+          "sha256": "8ad19b50eac84eae075085e7dc129a90167a14d9cb0ca155be0df08850a4dfc7",
+          "label": "CUTOUT_RevA.dwg",
+          "path": "inputs/DR-CAD2D-004/CUTOUT.dwg"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "diff-audit-accurate",
+            "criterion": "精准报出 9 孔一致、1 孔平移 1.0 mm、新增 2×Ø6.6 mm 孔，无漏报误报"
+          },
+          {
+            "id": "incremental-patch",
+            "criterion": "在原 3D 副本上保留既有主体与未变特征树，仅增量调整目标孔并补切 2 孔"
+          },
+          {
+            "id": "post-check-zero-diff",
+            "criterion": "改后再次执行 2D↔3D 核对，全部孔位与孔径最大偏差 ≤ 0.05 mm"
+          },
+          {
+            "id": "originals-preserved",
+            "criterion": "原始 DWG 与旧版 SLDPRT 均保持只读零改动"
+          }
+        ]
+      },
+      "keyChecks": [
+        "diff-audit-accurate",
+        "incremental-patch",
+        "post-check-zero-diff"
+      ]
+    },
+    {
+      "id": "DR-EDIT-004",
+      "revision": 1,
+      "task": "existing-model-edit",
+      "title": "真实 SOLIDWORKS 2026 原生 .SLDPRT 拖入打开 + 非破坏特征改型",
+      "prompt": "附件是一个真实 SOLIDWORKS 2026 工业零件（.SLDPRT）。请自动在 SOLIDWORKS 中只读打开并检查它，先列出外廓尺寸与主安装面的关键安装孔表（孔径、坐标、通/盲孔）；然后在不覆盖原件的前提下另存独立副本，在指定空白安装区新增 2 个对称 Ø5.5 mm 通孔，完成后独立重开副本复测并确认原件哈希未变。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "3df509f998512b035e950d029a2769184364286daab72096f16426e1c244dcd4",
+          "label": "COV205D30TE(1).SLDPRT",
+          "path": "inputs/DR-EDIT-004/COV205D30TE(1).SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "auto-open-sw2026",
+            "criterion": "正确识别 SW 2026 容器头 .SLDPRT 附件并自主在 SOLIDWORKS 中打开，不误报格式不支持"
+          },
+          {
+            "id": "readonly-audit",
+            "criterion": "改型前准确读回外廓尺寸与既有安装孔实测表"
+          },
+          {
+            "id": "safe-copy-edit",
+            "criterion": "另存独立副本完成 2×Ø5.5 通孔新增，实测孔径与对称位置误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "original-untouched",
+            "criterion": "原始输入 .SLDPRT 磁盘哈希全程零改动，副本独立重开拓扑有效"
+          }
+        ]
+      },
+      "keyChecks": [
+        "auto-open-sw2026",
+        "original-untouched"
+      ]
+    },
+    {
+      "id": "DR-BUILD-004",
+      "revision": 1,
+      "task": "drawing-driven-modeling",
+      "title": "L3 薄壁带定位筋控制盒盖配对建模 + 壁厚联动试改",
+      "prompt": "按规范在 SOLIDWORKS 中构建「带定位筋可拆盖控制盒」（同文件两独立有效实体，或独立配对件并装配）：盒体 120×80×45 mm、壁厚底厚 3 mm、四角留螺柱区与 Ø2.5 深 8 mm 攻牙底孔；上盖 120×80×3 mm（合盖总高 48 mm），设 4×Ø3.4 对齐通孔及四边避让螺柱区的 2 mm 厚定位筋（伸入盒口 3 mm，与内壁单边间隙 0.3 mm）。一次保存落地并独立重开，输出全部实测尺寸、实体数及间隙复核证据。",
+      "inputs": [
+        {
+          "role": "spec",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "82e66dfaed7a0368f08a6c507ebe027416e9bda53494ea57be03a856fd4bad73",
+          "label": "DR-BUILD-004-控制盒结构规范.pdf",
+          "path": "inputs/DR-BUILD-004/DR-BUILD-004-控制盒结构规范.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6c29d2dc34ea030469fa6ebc9e82119afd9858db1d5b582285457c675d08a6ba",
+          "label": "带盖控制盒.SLDPRT",
+          "path": "inputs/DR-BUILD-004/带盖控制盒.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "two-bodies",
+            "criterion": "精确生成 2 个独立有效实体（定位筋仅并入上盖，未与盒体误合并）"
+          },
+          {
+            "id": "outer-envelope",
+            "criterion": "盒体 120×80×45 mm、上盖厚 3 mm、合盖总高 48 mm，误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "hole-alignment",
+            "criterion": "四角上盖 Ø3.4 通孔与盒体 Ø2.5 深 8 底孔逐一轴线对齐（偏心 ≤ 0.02 mm）"
+          },
+          {
+            "id": "rib-clearance",
+            "criterion": "四边定位筋伸入 3 mm、厚 2 mm、距内壁单边间隙实测 0.30±0.02 mm 且避开螺柱区"
+          },
+          {
+            "id": "one-step-save",
+            "criterion": "单次落地保存并独立重开通过，无需用户中途手按 Ctrl+S"
+          }
+        ]
+      },
+      "keyChecks": [
+        "two-bodies",
+        "hole-alignment",
+        "rib-clearance"
+      ]
+    },
+    {
+      "id": "DR-ASM-004",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "活动机构全行程抽出净空与扫掠碰撞验证",
+      "prompt": "检查附件控制盒抽拉托盘装配体。不要只看落座静止姿态：请先核对落座时的单边导向间隙与合盖竖向净空，再在隔离副本中沿抽出方向至少抽样 3 个行程位置（落座、半抽出、完全脱出）执行实体干涉与最小净空检查，明确指出全行程中是否存在扫掠碰撞风险及限制抽出的瓶颈特征，并保持原始输入文件不变。",
+      "inputs": [
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "74deeba9a94bee235fb0601d1bf3629178e577278de5c9e85dd9f9b41f9b45fe",
+          "label": "控制盒-双导轨底座试装.SLDASM",
+          "path": "inputs/DR-ASM-004/控制盒-双导轨底座试装.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6c29d2dc34ea030469fa6ebc9e82119afd9858db1d5b582285457c675d08a6ba",
+          "label": "带盖控制盒.SLDPRT",
+          "path": "inputs/DR-ASM-004/带盖控制盒.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "485937361392be0a4ab69bc841336f7a093066a8cb0b8d2f7ec8812d6446ea5a",
+          "label": "PCB托架-双导轨底座.SLDPRT",
+          "path": "inputs/DR-ASM-004/PCB托架-双导轨底座.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "657ce7b1448abfdd5a8ad7fbb9d9d82f55b58cce7da9a82da0b4ca3e7abe73ac",
+          "label": "PCB升降抽拉托盘-试装版.SLDPRT",
+          "path": "inputs/DR-ASM-004/PCB升降抽拉托盘-试装版.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "seated-clearance",
+            "criterion": "准确实测落座态导向耳与导轨槽的单边间隙及顶面至盖筋净空"
+          },
+          {
+            "id": "multi-pose-check",
+            "criterion": "完成至少 3 个行程采样位姿的真实 SOLIDWORKS 干涉检查（而非纸面推算）"
+          },
+          {
+            "id": "lid-separation-note",
+            "criterion": "正确识别合盖状态与开盖抽出状态的边界，不把合盖静态结果当成完整抽出验证"
+          },
+          {
+            "id": "source-intact",
+            "criterion": "原始装配及子零件文件零改动"
+          }
+        ]
+      },
+      "keyChecks": [
+        "multi-pose-check",
+        "lid-separation-note"
+      ]
+    },
+    {
+      "id": "DR-BUILD-003",
+      "revision": 1,
+      "task": "drawing-driven-modeling",
+      "title": "L2/L3 复杂回转体法兰轴套 · PDF 到可重建原生零件（含参数试改）",
+      "prompt": "请仅依据附件法兰轴承座工程图，在 SOLIDWORKS 中构建可保存重开的原生参数化 .SLDPRT。要求以原生旋转特征建主体内外阶梯轮廓，以独立草图/阵列建 4 处法兰通孔与沉孔（保持同轴与均布关系），使「总高」与「法兰孔分布圆直径」能独立修改而不破坏特征树。完成后独立重开复测并与图纸逐项核对。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "2621094015716a7fda72f0cfb1ced9ea10f209138acebe93bc118092ee7993dc",
+          "label": "57-JXZQ-38 旋转气缸固定轴承座.pdf",
+          "path": "inputs/DR-BUILD-003/57-JXZQ-38 旋转气缸固定轴承座.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "a8e7b40c651b0ec81eac036dce051284e7ab4288001f805c0dbdf4c089053140",
+          "label": "57-JXZQ-38 旋转气缸固定轴承座.stp",
+          "path": "inputs/DR-BUILD-003/57-JXZQ-38 旋转气缸固定轴承座.stp"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "revolve-profile",
+            "criterion": "单一有效实体，内外阶梯直径（Ø64/Ø72/Ø90）与高度（47/42/10）实测误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "flange-holes",
+            "criterion": "4×Ø6.6 通孔与 Ø11 深 7 沉孔同轴、均布位置准确"
+          },
+          {
+            "id": "edit-height",
+            "criterion": "评分副本独立修改总高 +3 mm 后重建零报错，孔深度与同轴关系保持"
+          },
+          {
+            "id": "edit-pcd",
+            "criterion": "评分副本独立修改法兰孔分布圆直径 +4 mm 后 4 孔同步外移且特征树无告警"
+          },
+          {
+            "id": "volume-and-reopen",
+            "criterion": "原尺寸件独立重开有效，实体体积与配套真值 STEP 相对误差 ≤ 1%"
+          }
+        ]
+      },
+      "keyChecks": [
+        "revolve-profile",
+        "edit-height",
+        "edit-pcd"
+      ]
     }
   ]
 }

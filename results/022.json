@@ -1,0 +1,1340 @@
+{
+  "schemaVersion": 1,
+  "batch": "022",
+  "runs": [
+    {
+      "id": "022-gpt62-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T15:07:39.061Z",
+      "finishedAt": "2026-12-14T15:11:30.827Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 10,
+        "meteredLoops": 0,
+        "elapsedSeconds": 223,
+        "toolCalls": 10,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 223,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分实机通关（223s，仅 1 张确认卡完成 22 步建模+自动保存重开，0 工具报错，无需手按 Ctrl+S）：SOLIDWORKS COM 独立读回验证 2 个独立有效实体（EnclosureBody 120×80×45 体积 110458.9 mm³，RemovableCover 120×80×6 体积 30035.0 mm³）、4×Ø2.5 深 8 盲孔与 4×Ø3.4 通孔轴偏 0.00 mm、四边 2 mm 定位筋伸入 3 mm 且实测单边间隙 0.30 mm。已归档成品 SLDPRT 与 0.44 MB MP4 录屏。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 1,
+          "outer-envelope": 1,
+          "hole-alignment": 1,
+          "rib-clearance": 1,
+          "one-step-save": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-gpt62-DR-CAD2D-001",
+      "caseId": "DR-CAD2D-001",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "7c2620998115afca0661dac0d9d386f51f95b8bf16c2152abeff7884f4329ce2",
+      "startedAt": "2026-12-14T16:12:52.280Z",
+      "finishedAt": "2026-12-14T16:15:41.532Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 10,
+        "meteredLoops": 0,
+        "elapsedSeconds": 162,
+        "toolCalls": 10,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 162,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分实机通关（162s，仅 1 张确认卡自动完成建板+保存重开，0 工具报错）：SOLIDWORKS COM 独立读回确认 232×44×3 mm 单体（体积 28383.2 mm³）、全部 17 个内孔（16×Ø6 列距 23 排距 16 + 1×Ø10 中心 (106,0)）孔心误差 0.000 mm、直径舍入误差 8.9e-15 mm，18×12 电源方口贯通，原 DXF 哈希不变。已归档 FrontPanel_RevB.SLDPRT 与 3.31 MB MP4 录屏。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "vector-extraction": 1,
+          "native-3d-build": 1,
+          "auto-2d-3d-check": 1,
+          "dxf-readonly": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-gpt62-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptOverride": "读取真实电机垫板 STEP（20261022-0290）及其配套工程图 PDF，先只读核对当前外形尺寸与既有 4 个安装孔的真实规格和位置（区分光孔与螺纹底孔），再在 SOLIDWORKS 中将其另存为可控工作件，并在中心区域新增 1 个 Ø10.0 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立重开复测全部孔径与坐标。",
+      "promptSha256": "c0629906f9e2fea949f5082a0048f11baaa40296bec26138b97b3fd692e52098",
+      "startedAt": "2026-12-14T14:56:05.243Z",
+      "finishedAt": "2026-12-14T15:00:17.519Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 10,
+        "meteredLoops": 0,
+        "elapsedSeconds": 243,
+        "toolCalls": 10,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 243,
+      "evaluation": {
+        "kind": "item",
+        "summary": "3.5/4 实机通过（243s，3 张确认卡：STEP 导入→中心 Ø10 开孔→保存，0 错误，较 021 的 1/4 跃升）：精准读出真实 2×Ø5.0(M6底孔) + 2×Ø8.5 光孔并纠偏旧题面；SOLIDWORKS COM 读回确认成品 55×32×8 mm、体积 12213.6 mm³、全部 5 孔贯通且新孔 Ø10.0 位于中心 (27.5,-16.0)、原 STEP/PDF 未改动；扣 0.5 分因未执行独立关窗重开复测（接口暂不支持关闭再重开当前文档，模型诚实标明待复测）。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 1,
+          "preserve-existing": 1,
+          "reopen-solid": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-gpt62-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T15:23:17.371Z",
+      "finishedAt": "2026-12-14T15:25:56.907Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 0,
+        "elapsedSeconds": 159,
+        "toolCalls": 6,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通过（159s，6 工具 0 报错）：精准检出全部 3 处人工注入微差——上边缘台阶过深 +1.0 mm（6.0 vs 5.0）、右上孔偏 +0.5 mm（88.5 vs 88.0）、左下沉孔过浅 -1.0 mm（7.0 vs 8.0）；外形 100×70×15、40×20 窗口及余下 3 孔零误报，并严谨区分名义值不符与公差验收。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-gpt62-DR-CAD2D-004",
+      "caseId": "DR-CAD2D-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "186e749a977b625b6fd9a2d7b5e68e3a710d549778f902964fc2044b3059fc76",
+      "startedAt": "2026-12-14T15:25:56.910Z",
+      "finishedAt": "2026-12-14T15:26:58.286Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 54,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2/4（54s，7 工具）：离线 CADCraft CLI 精准完成双二进制 DWG 逐孔审计（9 孔不变 + 孔 40A 偏移 ΔX=+1.000 + 新增 F900/F901 两颗 Ø6.6 孔），并额外抓出 RevB 几何 190 mm 与旧标注 9×21=189 mm 的内部冲突；因本批次夹具暂配双 DWG 缺旧版 SLDPRT，模型诚实止步并请求补件，原件完好。",
+        "score": 2,
+        "maxScore": 4,
+        "items": {
+          "diff-audit-accurate": 1,
+          "incremental-patch": 0,
+          "post-check-zero-diff": 0,
+          "originals-preserved": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "incremental-patch",
+          "post-check-zero-diff"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-CAD2D-003",
+      "caseId": "DR-CAD2D-003",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "acd0cd84ee27b04d6d694e6d7ace9d0fa8332cf7102b72c5f670c3981ad4203c",
+      "startedAt": "2026-12-14T14:54:58.874Z",
+      "finishedAt": "2026-12-14T14:55:45.082Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 14,
+        "meteredLoops": 0,
+        "elapsedSeconds": 44,
+        "toolCalls": 14,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "1.5/4（44s）：随包 CADCraft CLI 纯离线读取真实 AC1015 二进制 CUTOUT.dwg，准确排除右侧视图、提取主视图 235.40×20.02 范围及全部 10×Ø12.50 均布排孔精确坐标（2070.77..2259.77, Y=1748.86，孔距 21.00 mm）；因当前 2D 读取摘要未暴露完整外轮廓圆弧段参数，模型按工程诚实边界拒绝瞎猜建模，原 DWG 只读未改。暴露真实增强点：向工具层开放完整外轮廓 ARC/LWPOLYLINE 段参数。",
+        "score": 1.5,
+        "maxScore": 4,
+        "items": {
+          "dwg-native-read": 0.5,
+          "native-3d-extrude": 0,
+          "hole-array-accuracy": 0,
+          "dwg-readonly": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "dwg-native-read",
+          "hole-array-accuracy"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-EDIT-004",
+      "caseId": "DR-EDIT-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "infrastructure-blocked",
+      "runtimeStatus": "error",
+      "answerStatus": "error",
+      "promptSha256": "89278116ce6f80425af095485210e14e187180d5eba2b36044013a5130aaacf6",
+      "startedAt": "2026-12-14T14:55:46.476Z",
+      "finishedAt": "2026-12-14T14:56:03.922Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 1,
+        "meteredLoops": 0,
+        "elapsedSeconds": 15,
+        "toolCalls": 0,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "1/4（15s，实机捕获 P0 生产 Bug）：聊天端正常接收真实 SW 2025/2026 二进制容器附件 COV205D30TE(1).SLDPRT 并弹出 open_native_attachment 确认卡，但确认后被 C# Broker.cs:588 拦截报错「附件副本文件头或摘要不符」——DEV-077 仅更新了 Node 侧 solidworks-attachment.mjs 放行 ????-00-00-00-04 头，遗漏了 C# Broker.cs 仍硬编码仅认经典 OLE2 头 D0-CF-11-E0-A1-B1-1A-E1。原件哈希零改动。",
+        "score": 1,
+        "maxScore": 4,
+        "items": {
+          "auto-open-sw2026": 0,
+          "readonly-audit": 0,
+          "safe-copy-edit": 0,
+          "original-untouched": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "auto-open-sw2026"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-ASM-004",
+      "caseId": "DR-ASM-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "infrastructure-blocked",
+      "runtimeStatus": "error",
+      "answerStatus": "error",
+      "promptSha256": "062fd26376176f69d25f5a03c07601ca8163dcb8b417c77017434c66aa7059dc",
+      "startedAt": "2026-12-14T16:17:43.136Z",
+      "finishedAt": "2026-12-14T16:18:18.156Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 1,
+        "meteredLoops": 0,
+        "elapsedSeconds": 28,
+        "toolCalls": 0,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "1/4（28s，复现同一 P0 生产 Bug）：接收真实 SW 2026 装配附件「控制盒-双导轨底座试装.SLDASM」并生成 open_native_attachment 确认卡，确认执行时同样被 C# Broker.cs:588 仅认经典 OLE2 头拦截报错「附件副本文件头或摘要不符」。全部 4 个原始装配与零件哈希完好。",
+        "score": 1,
+        "maxScore": 4,
+        "items": {
+          "seated-clearance": 0,
+          "multi-pose-check": 0,
+          "lid-separation-note": 0,
+          "source-intact": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "multi-pose-check",
+          "lid-separation-note"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-EDIT-002",
+      "caseId": "DR-EDIT-002",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "6b31da1db69e9c3f6afadfbdeec77497411f676cba63479629ae33e8dce22c3b",
+      "startedAt": "2026-12-14T15:02:17.641Z",
+      "finishedAt": "2026-12-14T15:05:38.458Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 15,
+        "meteredLoops": 0,
+        "elapsedSeconds": 195,
+        "toolCalls": 15,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "1/4（195s，实机捕获 P0 超时 Bug）：执行 15 次工具调用期间被 desktop/agent/turing-runtime.mjs:37 整轮 180s 硬墙钟超时中断（The operation was aborted due to timeout），原箱体文件哈希保持只读零改动。",
+        "score": 1,
+        "maxScore": 4,
+        "items": {
+          "original-readonly": 1,
+          "new-plate-editable": 0,
+          "assembly-insert-mate": 0,
+          "clearance-evidence": 0
+        },
+        "evidenceScore": 1,
+        "keyMisses": [
+          "assembly-insert-mate"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-PDF-017",
+      "caseId": "DR-PDF-017",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "edbef1a601909669a2e7702e82383080b1e2f9c0021f0b01611ac04024d3edc7",
+      "startedAt": "2026-12-14T15:14:11.774Z",
+      "finishedAt": "2026-12-14T15:17:13.586Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 3,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 3,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/5（181s，命中 P0 超时 Bug）：完成 3 次 PDF 选区读取后被 turing-runtime.mjs:37 整轮 180s 硬墙钟超时强杀（The operation was aborted due to timeout）。",
+        "score": 0,
+        "maxScore": 5,
+        "items": {
+          "envelope": 0,
+          "cone-and-thread": 0,
+          "split-60": 0,
+          "circumferential-slots": 0,
+          "explicit-3d-dep": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "cone-and-thread",
+          "explicit-3d-dep"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T15:17:13.599Z",
+      "finishedAt": "2026-12-14T15:20:15.518Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 2,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 2,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/4（181s，命中 P0 超时 Bug）：完成 2 次扫描图裁切读取后在推理阶段被 turing-runtime.mjs:37 整轮 180s 硬墙钟超时强杀。",
+        "score": 0,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 0,
+          "redline-hole": 0,
+          "redline-thickness": 0,
+          "approval-flag": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "redline-hole",
+          "redline-thickness"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt62-DR-PDF-019",
+      "caseId": "DR-PDF-019",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "c4217dac8562129c57ef9c4ebe9dbd3c88c708a5c20d7e5637f330e12311b3b6",
+      "startedAt": "2026-12-14T15:20:15.531Z",
+      "finishedAt": "2026-12-14T15:23:17.359Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/5（181s，命中 P0 超时 Bug）：已完成图纸登记（4 次工具）并流式输出至 revision 144，却在生成最终报告中途被 turing-runtime.mjs:37 整轮 180s 硬超时腰斩。",
+        "score": 0,
+        "maxScore": 5,
+        "items": {
+          "blind-hole-breakthrough": 0,
+          "datum-33-vs-27": 0,
+          "tolerance-and-datum-defects": 0,
+          "key-dimensions": 0,
+          "title-block": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "blind-hole-breakthrough",
+          "datum-33-vs-27"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt63-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T15:35:28.869Z",
+      "finishedAt": "2026-12-14T15:37:53.027Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 0,
+        "elapsedSeconds": 144,
+        "toolCalls": 6,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通过（144s，较 gpt-6.2-sol 快 15s，6 工具 0 报错）：精准揪出全部 3 处微差（台阶深 +1.0、右上孔偏 +0.5、左下沉孔浅 -1.0），其余 100×70×15、40×20 窗口与 3 孔零误报，并严谨区分名义偏离与公差验收。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-gpt63-DR-CAD2D-004",
+      "caseId": "DR-CAD2D-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "186e749a977b625b6fd9a2d7b5e68e3a710d549778f902964fc2044b3059fc76",
+      "startedAt": "2026-12-14T15:37:53.030Z",
+      "finishedAt": "2026-12-14T15:38:38.695Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 38,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2/4（38s，较 gpt-6.2-sol 快 30%）：精准完成 12 孔双 DWG 差异审计（9 不变 + 40A +1.000 mm + F900/F901 新增 2×Ø6.6）并揪出 RevB 几何 190 vs 旧标注 189 冲突；同样诚实指出缺旧版 SLDPRT 暂未改模，原件完好。",
+        "score": 2,
+        "maxScore": 4,
+        "items": {
+          "diff-audit-accurate": 1,
+          "incremental-patch": 0,
+          "post-check-zero-diff": 0,
+          "originals-preserved": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "incremental-patch",
+          "post-check-zero-diff"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt63-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptOverride": "读取真实电机垫板 STEP（20261022-0290）及其配套工程图 PDF，先只读核对当前外形尺寸与既有 4 个安装孔的真实规格和位置（区分光孔与螺纹底孔），再在 SOLIDWORKS 中将其另存为可控工作件，并在中心区域新增 1 个 Ø10.0 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立重开复测全部孔径与坐标。",
+      "promptSha256": "c0629906f9e2fea949f5082a0048f11baaa40296bec26138b97b3fd692e52098",
+      "startedAt": "2026-12-14T15:40:39.920Z",
+      "finishedAt": "2026-12-14T15:43:27.623Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 19,
+        "meteredLoops": 0,
+        "elapsedSeconds": 161,
+        "toolCalls": 19,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2/4（161s）：只读核对完全精准（55×32×8、4 处角部倒角、2×Ø5.0 M6 底孔 + 2×Ø8.5 光孔、准确算出居中 Ø10 目标坐标 (27.50,-16.00)）；因 Batch 1 遗留同名工作件仍在 SOLIDWORKS 打开，安全拒绝覆盖非受管文档，未执行写入，原件完好。",
+        "score": 2,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 0,
+          "preserve-existing": 1,
+          "reopen-solid": 0
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "new-hole-accuracy"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt63-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T15:29:25.331Z",
+      "finishedAt": "2026-12-14T15:32:27.122Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 2,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 2,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/4（181s，跨模型复现 P0 超时 Bug）：完成 2 次扫描图读取后同样被 turing-runtime.mjs:37 整轮 180s 硬墙钟超时中断。",
+        "score": 0,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 0,
+          "redline-hole": 0,
+          "redline-thickness": 0,
+          "approval-flag": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "redline-hole",
+          "redline-thickness"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt63-DR-PDF-019",
+      "caseId": "DR-PDF-019",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "c4217dac8562129c57ef9c4ebe9dbd3c88c708a5c20d7e5637f330e12311b3b6",
+      "startedAt": "2026-12-14T15:32:27.135Z",
+      "finishedAt": "2026-12-14T15:35:28.866Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 3,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 3,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/5（181s，跨模型复现 P0 超时 Bug）：同样在复杂审图多步视觉读取中被 turing-runtime.mjs:37 180s 硬超时中断。",
+        "score": 0,
+        "maxScore": 5,
+        "items": {
+          "blind-hole-breakthrough": 0,
+          "datum-33-vs-27": 0,
+          "tolerance-and-datum-defects": 0,
+          "key-dimensions": 0,
+          "title-block": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "blind-hole-breakthrough",
+          "datum-33-vs-27"
+        ]
+      }
+    },
+    {
+      "id": "022-gpt63-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T15:45:28.744Z",
+      "finishedAt": "2026-12-14T15:48:36.771Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 12,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 12,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/5（181s）：连续调用 12 次 skill_read / cad_catalog / agent_context 探索工具尚未提交建模计划，在 181s 触发 turing-runtime.mjs:37 整轮硬超时（同题 gpt-6.2-sol 直接提交 1 张 22 步确认卡满分通关）。",
+        "score": 0,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 0,
+          "outer-envelope": 0,
+          "hole-alignment": 0,
+          "rib-clearance": 0,
+          "one-step-save": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "two-bodies",
+          "hole-alignment",
+          "rib-clearance"
+        ]
+      }
+    },
+    {
+      "id": "022-ds41-DR-PDF-017",
+      "caseId": "DR-PDF-017",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "edbef1a601909669a2e7702e82383080b1e2f9c0021f0b01611ac04024d3edc7",
+      "startedAt": "2026-12-14T16:20:42.279Z",
+      "finishedAt": "2026-12-14T16:22:21.632Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 3,
+        "meteredLoops": 0,
+        "elapsedSeconds": 98,
+        "toolCalls": 3,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分通关（仅 98s，3 工具 0 报错！）：凭极速响应完美避开 180s 限制，跨 4 视图零误差读出 Ø102、总高 43、外锥 10°±1°(小端 87 长 8)、内壁 84(+0.30/+0.10)、M90×2、夹持 Ø35/Ø25(+0.013/0)/分瓣 4×60°、10×1 均布窄槽深 10，并主动纠偏提示词「锥形内廓」误述且引用技术要求第 2 条标注未注圆角依赖 3D 模型。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "envelope": 1,
+          "cone-and-thread": 1,
+          "split-60": 1,
+          "circumferential-slots": 1,
+          "explicit-3d-dep": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-ds41-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T15:51:01.456Z",
+      "finishedAt": "2026-12-14T15:53:01.896Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 3,
+        "meteredLoops": 0,
+        "elapsedSeconds": 119,
+        "toolCalls": 3,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（仅 119s，3 工具 0 报错！）：在无电子文本层 150 DPI 倾斜扫描件上全部底图尺寸零漏读（Ø65、凸台 Ø42 -0.03/-0.05 伸出 3±0.05、内腔 Ø36 深 5、3×Ø11 深 7、R26、6061 镀硬铬 20–25 μm 镀后尺寸），精准分离两处红笔手写划改（12→14 待签认、3-Ø7→3-Φ6.6 2026.12改）并给出专业签认放行风险提醒。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 1,
+          "redline-hole": 1,
+          "redline-thickness": 1,
+          "approval-flag": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-ds41-DR-PDF-019",
+      "caseId": "DR-PDF-019",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c4217dac8562129c57ef9c4ebe9dbd3c88c708a5c20d7e5637f330e12311b3b6",
+      "startedAt": "2026-12-14T15:53:01.910Z",
+      "finishedAt": "2026-12-14T15:55:26.670Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 144,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 资深工程师级满分通关（144s，4 工具）：经人工复核原图验证，模型不仅正确辨析 33 是两侧 2×R7 圆心距而非外宽 27 冲突（反过来纠偏了旧假设），还一举揪出真实工厂图上 4 项真缺陷——M5 盲孔(深12.40)与背部 5 mm 凹区存在 2.40 mm 破通风险、侧视图 7(+0.05/+0.10) 公差倒挂、2×R3 深 3 起算面歧义、缺横向定位基准以及标题栏 RHC 笔误！",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "blind-hole-breakthrough": 1,
+          "datum-33-vs-27": 1,
+          "tolerance-and-datum-defects": 1,
+          "key-dimensions": 1,
+          "title-block": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-ds41-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T15:55:26.684Z",
+      "finishedAt": "2026-12-14T15:56:53.609Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 86,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（仅 86s，全场最快，比 gpt-6.2-sol 快近 2 倍！）：3 处微差（台阶 +1.0、右上孔 +0.5、左下沉孔 -1.0）全部精确到 0.1 mm 且零误报，表述清晰且严谨标明贯通性待原生核验。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "022-ds41-DR-CAD2D-004",
+      "caseId": "DR-CAD2D-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "186e749a977b625b6fd9a2d7b5e68e3a710d549778f902964fc2044b3059fc76",
+      "startedAt": "2026-12-14T15:56:53.612Z",
+      "finishedAt": "2026-12-14T16:00:06.453Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 11,
+        "meteredLoops": 0,
+        "elapsedSeconds": 187,
+        "toolCalls": 11,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "1/4（187s，11 工具 3 报错）：相比读图神速，在多文件 2D CAD 工具编排上出现误调 ask_user_question / cad_document 报错并在 187s 超时；原始 DWG 保持只读完好。",
+        "score": 1,
+        "maxScore": 4,
+        "items": {
+          "diff-audit-accurate": 0,
+          "incremental-patch": 0,
+          "post-check-zero-diff": 0,
+          "originals-preserved": 1
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "diff-audit-accurate",
+          "incremental-patch",
+          "post-check-zero-diff"
+        ]
+      }
+    },
+    {
+      "id": "022-ds41-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptOverride": "读取真实电机垫板 STEP（20261022-0290）及其配套工程图 PDF，先只读核对当前外形尺寸与既有 4 个安装孔的真实规格和位置（区分光孔与螺纹底孔），再在 SOLIDWORKS 中将其另存为可控工作件，并在中心区域新增 1 个 Ø10.0 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立重开复测全部孔径与坐标。",
+      "promptSha256": "c0629906f9e2fea949f5082a0048f11baaa40296bec26138b97b3fd692e52098",
+      "startedAt": "2026-12-14T16:02:07.606Z",
+      "finishedAt": "2026-12-14T16:05:15.427Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 27,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 27,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/4（181s，27 工具 10 报错）：在 SOLIDWORKS 工具调用链上反复参数报错（solidworks_import_step、cad_document、agent_context 轮番失败），181s 超时未完成。暴露 DeepSeek 在复杂 CAD 工具协议遵循上明显弱于 gpt-6.2-sol。",
+        "score": 0,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 0,
+          "new-hole-accuracy": 0,
+          "preserve-existing": 0,
+          "reopen-solid": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "new-hole-accuracy",
+          "preserve-existing"
+        ]
+      }
+    },
+    {
+      "id": "022-ds41-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "022",
+      "agentVersion": "gouxing-022-dev16",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-022-recorded",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "deadline",
+      "runtimeStatus": "timeout",
+      "answerStatus": "incomplete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T16:07:16.545Z",
+      "finishedAt": "2026-12-14T16:10:24.430Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 13,
+        "meteredLoops": 0,
+        "elapsedSeconds": 181,
+        "toolCalls": 13,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "0/5（181s，13 工具）：持续读取 skill_read / cad_catalog 未进入建模方案提交即触发 180s 硬超时。",
+        "score": 0,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 0,
+          "outer-envelope": 0,
+          "hole-alignment": 0,
+          "rib-clearance": 0,
+          "one-step-save": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "two-bodies",
+          "hole-alignment",
+          "rib-clearance"
+        ]
+      }
+    }
+  ]
+}

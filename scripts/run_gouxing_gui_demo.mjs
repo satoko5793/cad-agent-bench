@@ -1,0 +1,877 @@
+// Side-by-side LIVE GUI demo: launches real visible Gouxing CAD Turing Electron window
+// (either latest dev source OR latest installed .exe) and connects it to live visible SOLIDWORKS 2026
+// via Gouxing's official --automation API, so the user watches BOTH Gouxing UI and SOLIDWORKS executing live!
+// Supports ALL 42 benchmark cases dynamically via cases/drawing.json + cases/v2-blueprint.json + .local/asset-preview-map.json.
+import {execFileSync, spawn, spawnSync} from 'node:child_process';
+import {createHash, randomUUID} from 'node:crypto';
+import {existsSync, readdirSync} from 'node:fs';
+import {mkdir, mkdtemp, readFile, realpath, writeFile} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import readline from 'node:readline/promises';
+import {setTimeout as delay} from 'node:timers/promises';
+import {pathToFileURL} from 'node:url';
+
+const MAIN_REPO = 'E:\\dsh\\dsh-cad-turing';
+const DEV_WORKTREE = path.join(MAIN_REPO, '.build', 'dev-loop', 'worktree');
+const BENCH_ROOT = 'E:\\dsh\\cad-agent-bench';
+const TURING_PYTHON = process.env.GOUXING_TURING_PYTHON || process.env.GOUXING_SKILL_PYTHON || 'E:\\dsh\\runtime\\Python313\\python.exe';
+
+function gitMeta(dir) {
+  try {
+    if (!existsSync(path.join(dir, 'package.json'))) return null;
+    const pkg = JSON.parse(execFileSync(process.execPath, ['-e', `console.log(require('fs').readFileSync(${JSON.stringify(path.join(dir, 'package.json'))},'utf8'))`], {encoding: 'utf8'}));
+    const out = execFileSync('git', ['-C', dir, 'log', '-1', '--format=%ct|%h|%D'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
+    const [tsStr, hash, refs] = out.split('|');
+    const branch = execFileSync('git', ['-C', dir, 'rev-parse', '--abbrev-ref', 'HEAD'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim();
+    return {
+      dir,
+      version: pkg.version || 'unknown',
+      commitTime: Number(tsStr) || 0,
+      commit: hash || 'unknown',
+      branch: branch || (refs || '').trim() || 'HEAD',
+      hasElectron: existsSync(path.join(dir, 'node_modules', 'electron')),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function resolveLatestSource() {
+  if (process.env.GOUXING_BENCH_WORKTREE && existsSync(path.join(process.env.GOUXING_BENCH_WORKTREE, 'package.json'))) {
+    const meta = gitMeta(process.env.GOUXING_BENCH_WORKTREE);
+    if (meta) return meta;
+  }
+  const candidates = [gitMeta(DEV_WORKTREE), gitMeta(MAIN_REPO)].filter(Boolean);
+  const withElectron = candidates.filter(c => c.hasElectron);
+  const pool = withElectron.length ? withElectron : candidates;
+  pool.sort((a, b) => b.commitTime - a.commitTime);
+  if (!pool.length) throw Error('未找到可用的构形源码仓库（请检查 E:\\dsh\\dsh-cad-turing）');
+  return pool[0];
+}
+
+function resolveInstalledApp() {
+  const dirs = [
+    process.env.GOUXING_INSTALLED_DIR,
+    process.env.LOCALAPPDATA ? path.join(process.env.LOCALAPPDATA, 'Programs', 'Gouxing CAD Turing') : null,
+    path.join(MAIN_REPO, '.build', 'turing-bundled-candidate', 'win-unpacked'),
+  ].filter(Boolean);
+  for (const dir of dirs) {
+    const exe = path.join(dir, 'Gouxing CAD Turing.exe');
+    if (!existsSync(exe)) continue;
+    let version = 'unknown';
+    const pkgPath = path.join(dir, 'resources', 'app', 'package.json');
+    if (existsSync(pkgPath)) {
+      try {
+        version = JSON.parse(execFileSync(process.execPath, ['-e', `console.log(require('fs').readFileSync(${JSON.stringify(pkgPath)},'utf8'))`], {encoding: 'utf8'})).version || 'unknown';
+      } catch {}
+    }
+    return {dir, exe, appDir: path.join(dir, 'resources', 'app'), version};
+  }
+  return null;
+}
+
+function parseCli(argv) {
+  const opts = {
+    caseId: '',
+    target: (process.env.GOUXING_DEMO_TARGET || 'source').toLowerCase(),
+    model: process.env.GOUXING_DEMO_MODEL || '',
+    effort: process.env.GOUXING_DEMO_EFFORT || '',
+    menu: false,
+    list: false,
+    dryRun: false,
+    needsSwCheck: false,
+    probeVersions: false,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === '--menu') opts.menu = true;
+    else if (a === '--list') opts.list = true;
+    else if (a === '--dry-run') opts.dryRun = true;
+    else if (a === '--needs-sw') opts.needsSwCheck = true;
+    else if (a === '--probe-versions') opts.probeVersions = true;
+    else if (a === '--target' && argv[i + 1]) opts.target = argv[++i].toLowerCase();
+    else if (a === '--model' && argv[i + 1]) opts.model = argv[++i];
+    else if (a === '--effort' && argv[i + 1]) opts.effort = argv[++i];
+    else if (!a.startsWith('--') && !opts.caseId) opts.caseId = a.trim().toUpperCase();
+  }
+  return opts;
+}
+
+async function loadCatalog() {
+  const drawingCatalog = JSON.parse(await readFile(path.join(BENCH_ROOT, 'cases/drawing.json'), 'utf8'));
+  let v2Catalog = {cases: []};
+  const v2Path = path.join(BENCH_ROOT, 'cases/v2-blueprint.json');
+  if (existsSync(v2Path)) v2Catalog = JSON.parse(await readFile(v2Path, 'utf8'));
+  let assetMap = {cases: {}};
+  const mapPath = path.join(BENCH_ROOT, '.local/asset-preview-map.json');
+  if (existsSync(mapPath)) assetMap = JSON.parse(await readFile(mapPath, 'utf8'));
+
+  const allCases = new Map();
+  for (const c of drawingCatalog.cases || []) allCases.set(c.id.toUpperCase(), c);
+  for (const c of v2Catalog.cases || []) {
+    if (!allCases.has(c.id.toUpperCase())) allCases.set(c.id.toUpperCase(), c);
+  }
+  return {allCases, assetMap};
+}
+
+const FALLBACK_ATTACHMENTS = {
+  'DR-CAD2D-001': [path.join(BENCH_ROOT, 'inputs', 'FrontPanel_RevB.dxf')],
+  'DR-CAD2D-002': [path.join(BENCH_ROOT, 'inputs', 'ConnectorLayout_MultiLayer.dxf')],
+  'DR-EDIT-002': [],
+  'DR-EDIT-003': [
+    'E:\\dsh\\图纸理解测试\\03_二维三维配套\\03_二维三维配套\\L2_中等\\20261022-0290\\RD-01芯片上料电机垫板DYH.step',
+    'E:\\dsh\\图纸理解测试\\03_二维三维配套\\03_二维三维配套\\L2_中等\\20261022-0290\\RD-01芯片上料电机垫板DYH.pdf',
+  ],
+  'DR-MATCH-002': [
+    'E:\\dsh\\图纸理解测试\\03_二维三维配套\\03_二维三维配套\\L3_复杂\\20261022-0875\\S轴承座.pdf',
+    'E:\\dsh\\图纸理解测试\\03_二维三维配套\\03_二维三维配套\\L3_复杂\\20261022-0875\\S轴承座.step',
+  ],
+};
+
+function resolveCaseAttachments(benchCase, assetMap) {
+  const caseId = benchCase.id.toUpperCase();
+  const mapped = assetMap.cases?.[caseId] || assetMap.cases?.[benchCase.id] || {};
+  const list = [];
+  const missing = [];
+  (benchCase.inputs || []).forEach((inp, idx) => {
+    if (inp.role === 'judge-only-geometry') return;
+    const entry = mapped[String(idx)];
+    if (entry?.path && existsSync(entry.path)) {
+      list.push(entry.path);
+      return;
+    }
+    if (inp.path) {
+      const p = path.isAbsolute(inp.path) ? inp.path : path.resolve(BENCH_ROOT, inp.path);
+      if (existsSync(p)) {
+        list.push(p);
+        return;
+      }
+    }
+    missing.push({idx, role: inp.role, format: inp.format, name: entry?.name || inp.path || `input#${idx}`});
+  });
+  if (!list.length && FALLBACK_ATTACHMENTS[caseId]) {
+    for (const p of FALLBACK_ATTACHMENTS[caseId]) {
+      if (existsSync(p)) list.push(p);
+    }
+    if (list.length) missing.length = 0;
+  }
+  return {attachments: list, missing};
+}
+
+function caseNeedsSolidWorks(caseId, benchCase) {
+  const id = caseId.toUpperCase();
+  if (/^DR-(CAD2D|BUILD|EDIT|SW)-/.test(id)) return true;
+  if (id === 'DR-ASM-003' || id === 'DR-ASM-004') return true;
+  if (/^DR-(PDF|MATCH|ASM|SUM|VIEW|TOL|CMP)-/.test(id)) return false;
+  return Boolean(benchCase?.requiresSolidWorks);
+}
+
+function modelProtocol(modelId) {
+  if (/^deepseek/i.test(modelId)) return 'chat-completions';
+  return 'responses';
+}
+
+function findCadCraftCli(installedApp) {
+  if (process.env.CADCRAFT_CLI && existsSync(process.env.CADCRAFT_CLI)) {
+    return process.env.CADCRAFT_CLI;
+  }
+  const searchRoots = [
+    installedApp ? path.join(installedApp.dir, 'resources', 'components', 'cadcraft') : null,
+    process.env.APPDATA ? path.join(process.env.APPDATA, 'GouxingCAD-Turing', 'components', 'cadcraft') : null,
+    path.join(MAIN_REPO, '.build', 'turing-bundled-candidate', 'win-unpacked', 'resources', 'components', 'cadcraft'),
+    path.join(MAIN_REPO, '.data', 'turing-responses', 'components', 'cadcraft'),
+  ].filter(Boolean);
+
+  function walkFind(dir, depth = 0) {
+    if (depth > 4 || !existsSync(dir)) return null;
+    try {
+      const entries = readdirSync(dir, {withFileTypes: true});
+      for (const e of entries) {
+        const full = path.join(dir, e.name);
+        if (e.isFile() && e.name.toLowerCase() === 'cadcraft-cli.exe') return full;
+      }
+      for (const e of entries) {
+        if (e.isDirectory()) {
+          const hit = walkFind(path.join(dir, e.name), depth + 1);
+          if (hit) return hit;
+        }
+      }
+    } catch {}
+    return null;
+  }
+
+  for (const root of searchRoots) {
+    const found = walkFind(root, 0);
+    if (found) return found;
+  }
+  return '';
+}
+
+const opts = parseCli(process.argv.slice(2));
+const latestSource = resolveLatestSource();
+const installedApp = resolveInstalledApp();
+const CADCRAFT_CLI_PATH = findCadCraftCli(installedApp);
+
+if (opts.probeVersions) {
+  // Emit KEY=VALUE lines for Run-Live-Demo.cmd to consume safely (UTF-8)
+  console.log(`SRC_DIR=${latestSource.dir}`);
+  console.log(`SRC_VER=${latestSource.version}`);
+  console.log(`SRC_COMMIT=${latestSource.commit}`);
+  console.log(`SRC_BRANCH=${latestSource.branch}`);
+  console.log(`INST_EXE=${installedApp ? installedApp.exe : ''}`);
+  console.log(`INST_DIR=${installedApp ? installedApp.dir : ''}`);
+  console.log(`INST_VER=${installedApp ? installedApp.version : '未安装'}`);
+  process.exit(0);
+}
+
+const {allCases, assetMap} = await loadCatalog();
+
+const FEATURED_CASES = [
+  {key: '1', id: 'DR-CAD2D-001', tag: '推荐 ~2m', sw: true,  desc: '2D DXF 前接口板 -> 原生建 3D + 17 孔核对'},
+  {key: '2', id: 'DR-CAD2D-003', tag: 'DWG  ~3m', sw: true,  desc: '真实二进制 CUTOUT.dwg 解析 -> 异形 3D 翻模'},
+  {key: '3', id: 'DR-BUILD-004', tag: 'L3   ~4m', sw: true,  desc: '带盖控制盒多体配对建模 + 壁厚联动试改'},
+  {key: '4', id: 'DR-BUILD-003', tag: 'L2   ~3m', sw: true,  desc: '复杂回转体法兰轴套 PDF -> 原生零件建模'},
+  {key: '5', id: 'DR-EDIT-003',  tag: 'L2   ~3m', sw: true,  desc: '真实电机垫板 STEP+PDF 识别 + 新增 Ø10 孔'},
+  {key: '6', id: 'DR-EDIT-004',  tag: '原生 ~3m', sw: true,  desc: '真实 .SLDPRT 附件直开副本 + 非破坏特征改型'},
+  {key: '7', id: 'DR-PDF-019',   tag: 'L3   ~1m', sw: false, desc: '真实工厂出图排雷（盲孔破通/公差倒挂/R7 辨析）'},
+  {key: '8', id: 'DR-MATCH-002', tag: 'L3   ~2m', sw: false, desc: '真实 S 轴承座 PDF+STEP 核对（揪出 Ø42 vs Ø47）'},
+];
+
+const MODEL_CYCLE = ['', 'gpt-6.3-astra', 'deepseek-v4.1-flash', 'gpt-6.2-sol'];
+const SW_EXE = 'E:\\solidworks\\SOLIDWORKS\\SLDWORKS.exe';
+
+function ensureSolidWorksVisible() {
+  const res = spawnSync('tasklist', ['/FI', 'IMAGENAME eq SLDWORKS.exe'], {encoding: 'utf8', windowsHide: true});
+  if ((res.stdout || '').toLowerCase().includes('sldworks.exe')) {
+    console.log('[复用] 检测到 SOLIDWORKS 已在运行，直接复用当前窗口！');
+    return;
+  }
+  if (existsSync(SW_EXE)) {
+    console.log('[启动] 未检测到运行中的 SOLIDWORKS，同步拉起 SOLIDWORKS 2026...');
+    const p = spawn(SW_EXE, [], {detached: true, stdio: 'ignore', windowsHide: false});
+    p.unref();
+  }
+}
+
+function printCaseList() {
+  console.log(`共发现 ${allCases.size} 道基准测试题（标注 [SW] 表示会自动联动 SOLIDWORKS 2026）：\n`);
+  for (const [id, c] of allCases.entries()) {
+    const swTag = caseNeedsSolidWorks(id, c) ? '[SW  ]' : '[读图]';
+    const {attachments, missing} = resolveCaseAttachments(c, assetMap);
+    const status = missing.length ? `(缺附件:${missing.length})` : `(附件:${attachments.length})`;
+    const diff = (c.difficulty || '').padEnd(2, ' ');
+    console.log(`  ${id.padEnd(13)} ${swTag} ${diff} ${status.padEnd(11)} ${c.title}`);
+  }
+}
+
+async function runInteractiveMenu() {
+  const rl = readline.createInterface({input: process.stdin, output: process.stdout});
+  const lineQueue = [];
+  let lineWaiter = null;
+  let closed = false;
+  rl.on('line', line => {
+    if (lineWaiter) {
+      const resolve = lineWaiter;
+      lineWaiter = null;
+      resolve(line);
+    } else {
+      lineQueue.push(line);
+    }
+  });
+  rl.on('close', () => {
+    closed = true;
+    if (lineWaiter) {
+      const resolve = lineWaiter;
+      lineWaiter = null;
+      resolve(null);
+    }
+  });
+  let target = opts.target === 'installed' && installedApp ? 'installed' : 'source';
+  let modelIdx = Math.max(0, MODEL_CYCLE.indexOf(opts.model));
+  let src = latestSource;
+  let inst = installedApp;
+
+  const refreshVersions = () => {
+    src = resolveLatestSource();
+    inst = resolveInstalledApp();
+    if (target === 'installed' && !inst) target = 'source';
+  };
+
+  const runChildSync = (cmd, args, options) => {
+    if (process.stdin.isTTY) {
+      rl.pause();
+      try { process.stdin.setRawMode?.(false); } catch {}
+    }
+    try {
+      return spawnSync(cmd, args, {...options, stdio: ['ignore', 'inherit', 'inherit']});
+    } finally {
+      lineQueue.length = 0;
+      if (process.stdin.isTTY) {
+        rl.resume();
+      }
+    }
+  };
+
+  const ask = async (prompt, {flushTty = false} = {}) => {
+    if (flushTty && process.stdin.isTTY) {
+      await delay(80);
+      lineQueue.length = 0;
+    }
+    process.stdout.write(prompt);
+    if (lineQueue.length) return lineQueue.shift().trim();
+    if (closed) return null;
+    const ans = await new Promise(resolve => { lineWaiter = resolve; });
+    return ans === null ? null : ans.trim();
+  };
+
+  const pauseReturn = async (ok = true) => {
+    console.log('\n================================================================================');
+    if (ok) {
+      console.log('  本次操作结束！构形窗口与 SOLIDWORKS 窗口均已保留打开，可直接交互检查。');
+    } else {
+      console.log('  本次操作未正常完成（见上方日志）。可直接按回车返回菜单重试或切换选项。');
+    }
+    console.log('================================================================================');
+    await ask('按回车键返回菜单（返回时会自动刷新最新版本号）...', {flushTty: true});
+    refreshVersions();
+  };
+
+  const runBenchmarkCase = async (caseId) => {
+    const id = caseId.trim().toUpperCase();
+    const c = allCases.get(id);
+    if (!c) {
+      console.log(`[错误] 未找到题号 "${id}"，请输入 ? 查看全部 ${allCases.size} 道题号。`);
+      return;
+    }
+    const {missing} = resolveCaseAttachments(c, assetMap);
+    if (missing.length) {
+      console.log(`[错误] 题目 ${id} 缺少本地附件（${missing.map(m => m.name).join(', ')}），暂无法运行。`);
+      return;
+    }
+    const sw = caseNeedsSolidWorks(id, c);
+    const model = MODEL_CYCLE[modelIdx];
+    const childEnv = {
+      ...process.env,
+      GOUXING_BENCH_WORKTREE: src.dir,
+      GOUXING_TURING_PYTHON: TURING_PYTHON,
+      GOUXING_SKILL_PYTHON: TURING_PYTHON,
+      GOUXING_DEMO_TARGET: target,
+      GOUXING_DEMO_MODEL: model,
+      GOUXING_DEMO_KEEP_OPEN: '1',
+    };
+    const selfScript = path.join(BENCH_ROOT, 'scripts', 'run_gouxing_gui_demo.mjs');
+    console.log('');
+    let res;
+    if (sw) {
+      console.log(`[实机演示] 题目 ${id} 需要联动 SOLIDWORKS 2026，正在复用/拉起 SOLIDWORKS 与构形窗口...`);
+      res = runChildSync(process.execPath, [
+        path.join(src.dir, 'scripts', 'cad-live-harness.mjs'),
+        '--',
+        process.execPath,
+        selfScript,
+        id,
+      ], {cwd: src.dir, env: childEnv});
+    } else {
+      console.log(`[实机演示] 题目 ${id} 为纯图纸/模型审校题，直接拉起构形桌面窗口...`);
+      res = runChildSync(process.execPath, [selfScript, id], {cwd: src.dir, env: childEnv});
+    }
+    await pauseReturn(res?.status === 0);
+  };
+
+  try {
+    while (true) {
+      const targetLabel = target === 'installed'
+        ? `本机已安装版 v${inst?.version || '未知'}`
+        : `最新开发源码 v${src.version} @ ${src.commit} [${src.branch}]`;
+      const modelLabel = MODEL_CYCLE[modelIdx] || '默认 (跟随版本内置)';
+      if (process.stdout.isTTY) process.stdout.write('\x1b[2J\x1b[H');
+      console.log('================================================================================');
+      console.log('  构形 CAD Turing · 最新版实机演示与测试启动器（自动追踪最新版）');
+      console.log('--------------------------------------------------------------------------------');
+      console.log(`  最新源码 : v${src.version} @ ${src.commit} [${src.branch}]`);
+      console.log(`  源码目录 : ${src.dir}`);
+      console.log(`  已安装版 : ${inst ? `v${inst.version} (${inst.exe})` : '未安装'}`);
+      console.log(`  当前目标 : ${targetLabel}`);
+      console.log(`  当前模型 : ${modelLabel}`);
+      console.log('================================================================================');
+      console.log('  [实机自动化演示 · 自动挂载附件 + 实时推理/确认卡，[SW] 自动联动 SOLIDWORKS]');
+      for (const item of FEATURED_CASES) {
+        const swTag = item.sw ? '[SW  ]' : '[读图]';
+        console.log(`  [${item.key}] ${item.id} (${item.tag}) ${swTag} : ${item.desc}`);
+      }
+      console.log(`  [A] 自选全部 ${allCases.size} 题任意题号    : 输入题号直接跑，输入 ? 查看完整清单`);
+      console.log('');
+      console.log('  [自由体验 / 目标与模型切换 / 验收工具]');
+      console.log('  [S] 自由体验最新开发源码版    : 直接打开最新版构形（独立预览数据，可试新皮肤）');
+      console.log('  [I] 打开本机已安装正式版      : 直接打开本机已安装的 Gouxing CAD Turing.exe');
+      console.log('  [T] 切换运行目标              : 最新开发源码版 <-> 本机已安装版');
+      console.log('  [M] 切换演示模型              : 默认 / gpt-6.3-astra / deepseek-v4.1-flash / gpt-6.2-sol');
+      console.log('  [G] 运行发版门禁检查          : release-gate (static + unit)');
+      console.log('  [R] 刷新最新版本号            : 重新扫描源码与已安装版本');
+      console.log('  [0] 退出');
+      console.log('================================================================================');
+
+      const raw = await ask('请输入选项 [1-8 / A / S / I / T / M / G / R / 0]: ', {flushTty: true});
+      if (raw === null) break;
+      const choice = raw.toUpperCase();
+      if (!choice) continue;
+      if (choice === '0' || choice === 'Q') break;
+
+      if (choice === 'R') {
+        refreshVersions();
+        continue;
+      }
+      if (choice === 'T') {
+        if (target === 'source') {
+          if (!inst) console.log('[提示] 未检测到本机已安装版，保持「最新开发源码版」。');
+          else target = 'installed';
+        } else {
+          target = 'source';
+        }
+        continue;
+      }
+      if (choice === 'M') {
+        modelIdx = (modelIdx + 1) % MODEL_CYCLE.length;
+        continue;
+      }
+      if (choice === 'S') {
+        console.log(`\n[自由体验] 正在打开最新开发源码版构形 v${src.version} @ ${src.commit} [${src.branch}] ...`);
+        ensureSolidWorksVisible();
+        const previewUuid = '11111111-1111-4111-8111-111111111111';
+        const previewData = path.join(src.dir, '.data', `turing-responses-${previewUuid}`);
+        await mkdir(previewData, {recursive: true});
+        const model = MODEL_CYCLE[modelIdx];
+        if (model) {
+          await writeFile(path.join(previewData, 'turing-api-model.json'), JSON.stringify({
+            model, protocol: modelProtocol(model), reasoningEffort: null,
+          }, null, 2), 'utf8');
+        }
+        const env = {
+          ...process.env,
+          GOUXING_TURING_PYTHON: TURING_PYTHON,
+          GOUXING_SKILL_PYTHON: TURING_PYTHON,
+          ...(CADCRAFT_CLI_PATH ? {CADCRAFT_CLI: CADCRAFT_CLI_PATH} : {}),
+        };
+        delete env.LIB;
+        const p = spawn(process.execPath, [
+          path.join(src.dir, 'scripts', 'start-desktop.mjs'),
+          '--turing-api',
+          `--turing-fixture-id=${previewUuid}`,
+        ], {
+          cwd: src.dir, env, detached: true, stdio: 'ignore', windowsHide: false,
+        });
+        p.unref();
+        console.log(`[已启动] 独立预览配置目录：${previewData}（与自动化演示及正式数据完全隔离）。`);
+        console.log('可在右上角设置中体验「赛博蓝图 / 机甲白瓷」主题与新界面！');
+        await pauseReturn(true);
+        continue;
+      }
+      if (choice === 'I') {
+        if (!inst) {
+          console.log('\n[错误] 未检测到本机已安装的 Gouxing CAD Turing.exe，请先打包安装或选 [S] 体验最新源码版。');
+        } else {
+          console.log(`\n[正式版] 正在打开本机已安装版 v${inst.version} (${inst.exe}) ...`);
+          ensureSolidWorksVisible();
+          const p = spawn(inst.exe, [], {cwd: inst.dir, detached: true, stdio: 'ignore', windowsHide: false});
+          p.unref();
+          console.log('[已启动] 本机已安装版构形已打开！');
+        }
+        await pauseReturn(Boolean(inst));
+        continue;
+      }
+      if (choice === 'G') {
+        console.log(`\n[发版门禁] 正在 ${src.dir} 运行 release-gate (static + unit) ...`);
+        const res = runChildSync(process.execPath, [
+          path.join(src.dir, 'scripts', 'release-gate.mjs'),
+          '--stages=static,unit',
+          `--report=${path.join(MAIN_REPO, '.build', 'release-gate-local.json')}`,
+        ], {cwd: src.dir});
+        await pauseReturn(res?.status === 0);
+        continue;
+      }
+      if (choice === 'A') {
+        while (true) {
+          const custom = await ask(`\n请输入题号 (例如 DR-PDF-017 / DR-EDIT-002，输入 ? 查看全部 ${allCases.size} 题，直接回车返回): `);
+          if (!custom) break;
+          if (custom === '?') {
+            console.log('');
+            printCaseList();
+            continue;
+          }
+          await runBenchmarkCase(custom);
+          break;
+        }
+        continue;
+      }
+      const featured = FEATURED_CASES.find(f => f.key === choice);
+      if (featured) {
+        await runBenchmarkCase(featured.id);
+        continue;
+      }
+      if (allCases.has(choice)) {
+        await runBenchmarkCase(choice);
+        continue;
+      }
+      console.log(`[提示] 未识别选项 "${raw}"，请重新输入。`);
+    }
+  } finally {
+    rl.close();
+  }
+}
+
+if (opts.menu) {
+  await runInteractiveMenu();
+  process.exit(0);
+}
+
+if (opts.list) {
+  printCaseList();
+  process.exit(0);
+}
+
+const CASE_ID = opts.caseId || 'DR-CAD2D-001';
+const benchCase = allCases.get(CASE_ID);
+if (!benchCase) {
+  console.error(`[错误] 未找到题号 "${CASE_ID}"。可使用 --list 查看全部 ${allCases.size} 道题号。`);
+  process.exit(1);
+}
+
+const needsSolidWorks = caseNeedsSolidWorks(CASE_ID, benchCase);
+
+if (opts.needsSwCheck) {
+  process.exit(needsSolidWorks ? 0 : 2);
+}
+
+const {attachments, missing} = resolveCaseAttachments(benchCase, assetMap);
+const useInstalled = opts.target === 'installed';
+if (useInstalled && !installedApp) {
+  console.error('[错误] 当前选择了已安装正式版，但本机未找到 Gouxing CAD Turing.exe，请切回最新开发源码版。');
+  process.exit(1);
+}
+
+const runtimeAppDir = useInstalled && existsSync(path.join(installedApp.appDir, 'desktop/infrastructure/automation-client.mjs'))
+  ? installedApp.appDir
+  : latestSource.dir;
+
+if (opts.dryRun) {
+  console.log(JSON.stringify({
+    caseId: CASE_ID,
+    title: benchCase.title,
+    target: useInstalled ? 'installed' : 'source',
+    version: useInstalled ? installedApp.version : `${latestSource.version} @ ${latestSource.commit} (${latestSource.branch})`,
+    sourceDir: latestSource.dir,
+    installedExe: installedApp?.exe || null,
+    cadcraftCli: CADCRAFT_CLI_PATH || null,
+    model: opts.model || '(默认模型)',
+    protocol: opts.model ? modelProtocol(opts.model) : '(默认)',
+    needsSolidWorks,
+    attachments,
+    missing,
+  }, null, 2));
+  process.exit(missing.length ? 3 : 0);
+}
+
+if (missing.length) {
+  console.error(`[错误] 题目 ${CASE_ID} 缺少本地附件，暂无法直接运行：`);
+  for (const m of missing) console.error(`  - [${m.role}] ${m.name}`);
+  process.exit(1);
+}
+
+const {connectAutomation} = await import(pathToFileURL(path.join(runtimeAppDir, 'desktop/infrastructure/automation-client.mjs')).href);
+const {SolidWorksBridge} = await import(pathToFileURL(path.join(runtimeAppDir, 'desktop/cad/solidworks/bridge.mjs')).href);
+const {Session, validateProposal} = await import(pathToFileURL(path.join(runtimeAppDir, 'desktop/application/session.mjs')).href);
+
+const sha256File = async (p) => createHash('sha256').update(await readFile(p)).digest('hex');
+
+async function prepareSyntheticSolidWorksPart({id, center, size, label}) {
+  const pid = Number(process.env.GOUXING_TEST_SW_PID || 0);
+  const started = process.env.GOUXING_TEST_SW_STARTED || '';
+  const swData = process.env.GOUXING_SW_TEST_DATA || '';
+  if (!pid || !started || !swData) return null;
+  console.log(`[GUI 演示] 正在 SOLIDWORKS 中准备合成测试件：${label} (${size.join('×')} mm)...`);
+  const bridge = new SolidWorksBridge(swData, {workspace: path.join(swData, 'solidworks-workspace')});
+  await bridge.connect({target: {pid, started}});
+  const fixtureRoot = await realpath(await mkdtemp(path.join(os.tmpdir(), 'gouxing-adopt-live-')));
+  const nativeDir = path.join(fixtureRoot, 'native-fixtures');
+  await mkdir(nativeDir, {recursive: true});
+  const filePath = path.join(nativeDir, `DEV-029-${randomUUID().slice(0, 8)}.SLDPRT`);
+  const prepDir = await mkdtemp(path.join(fixtureRoot, 'prep-'));
+  const prep = new Session(prepDir, bridge, {turing: {responses: true}, fixedProject: true});
+  await prep.load();
+  const snap0 = await bridge.snapshot();
+  const created = await bridge.execute({action: 'doc.new_role_fixture', path: filePath, expected: snap0.fingerprint, instance: snap0.instance});
+  const token = created.snapshot.document.token;
+  await prep.setDocumentRole({role: 'edit', token, confirm: true});
+  let ctx = await prep.readContext();
+  prep.state.context = ctx;
+  prep.state.plan = validateProposal({action: 'solidworks_operations', operations: [{method: 'shape.box', args: {id, center, size}}]}, ctx, {requireSolidWorksCreateConfirmation: true});
+  prep.state.phase = 'ready';
+  const built = await prep.confirm(prep.state.plan.id);
+  if (!built?.ok) throw Error(`准备测试件失败：${prep.state.status}`);
+  ctx = await prep.readContext();
+  prep.state.context = ctx;
+  prep.state.plan = {
+    id: randomUUID(), action: 'save_current', path: filePath, fileHash: await sha256File(filePath),
+    expected: ctx.fingerprint, instance: ctx.instance, description: 'Save synthetic demo fixture', requiresConfirmation: true,
+  };
+  prep.state.phase = 'ready';
+  const saved = await prep.confirm(prep.state.plan.id);
+  if (!saved?.ok) throw Error(`保存测试件失败：${prep.state.status}`);
+  await prep.saving;
+  await bridge.close();
+  console.log(`[GUI 演示] 合成测试件已就绪并打开在 SOLIDWORKS：${filePath}`);
+  return {filePath, token};
+}
+
+let prepped = null;
+if (CASE_ID === 'DR-CAD2D-002') {
+  prepped = await prepareSyntheticSolidWorksPart({id: 'BasePlate', center: [0, 0, 4], size: [120, 60, 8], label: '120×60×8 基板'});
+} else if (CASE_ID === 'DR-EDIT-002') {
+  prepped = await prepareSyntheticSolidWorksPart({id: 'ConsoleEnclosure', center: [0, 0, 25], size: [240, 100, 50], label: '240×100×50 原箱体(保持只读)'});
+}
+
+const DEMO_SESSION_FILE = path.join(os.tmpdir(), 'gouxing-live-demo-window.json');
+const targetLabel = useInstalled
+  ? `已安装正式版 v${installedApp.version} (${installedApp.exe})`
+  : `最新开发源码 v${latestSource.version} @ ${latestSource.commit} [${latestSource.branch}]`;
+console.log(`[GUI 演示] 运行目标：${targetLabel}`);
+console.log(`[GUI 演示] 题目编号：${CASE_ID} · ${benchCase.title}`);
+if (opts.model) console.log(`[GUI 演示] 演示模型：${opts.model} (${modelProtocol(opts.model)})`);
+
+let client = null;
+let appProc = null;
+let descriptorPath = null;
+
+// Try reusing an already-open live Gouxing demo window when target, version/commit, and model match!
+if (existsSync(DEMO_SESSION_FILE)) {
+  try {
+    const prev = JSON.parse(await readFile(DEMO_SESSION_FILE, 'utf8'));
+    const sameTarget = prev.target === (useInstalled ? 'installed' : 'source');
+    const sameVersion = useInstalled
+      ? (prev.installedExe === installedApp.exe && prev.installedVersion === installedApp.version)
+      : (prev.sourceDir === latestSource.dir && prev.commit === latestSource.commit);
+    const sameModel = (prev.model || '') === (opts.model || '');
+    const sameCadCraft = (prev.cadcraftCli || '') === (CADCRAFT_CLI_PATH || '');
+    if (sameTarget && sameVersion && sameModel && sameCadCraft && prev.descriptorPath && existsSync(prev.descriptorPath)) {
+      const probe = await connectAutomation(prev.descriptorPath);
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 2500);
+      try {
+        await probe.call({action: 'model-state'}, {signal: ctrl.signal});
+        client = probe;
+        descriptorPath = prev.descriptorPath;
+        console.log(`[GUI 演示] 检测到已有同版本构形窗口在运行，直接复用该窗口新建会话（左侧栏保留上一题记录）！`);
+      } finally {
+        clearTimeout(t);
+      }
+    }
+  } catch {}
+}
+
+if (!client) {
+  const fixtureId = randomUUID();
+  const demoDataDir = useInstalled
+    ? await mkdtemp(path.join(os.tmpdir(), `gouxing-gui-demo-${CASE_ID}-`))
+    : path.join(latestSource.dir, '.data', `turing-responses-${fixtureId}`);
+  const effectiveModelDir = useInstalled ? path.join(demoDataDir, 'GouxingCAD-Turing') : demoDataDir;
+  await mkdir(effectiveModelDir, {recursive: true});
+
+  if (opts.model) {
+    const pref = {
+      model: opts.model,
+      protocol: modelProtocol(opts.model),
+      reasoningEffort: ['low', 'medium', 'high'].includes(opts.effort) ? opts.effort : null,
+    };
+    await writeFile(path.join(effectiveModelDir, 'turing-api-model.json'), JSON.stringify(pref, null, 2), 'utf8');
+  }
+
+  if (CADCRAFT_CLI_PATH) console.log(`[GUI 演示] 已自动挂载 CADCraft 2D CLI（支持原生 DWG/DXF 解析）：${CADCRAFT_CLI_PATH}`);
+  console.log(`[GUI 演示] 独立隔离数据目录（避免单实例冲突且不影响日常数据）：${effectiveModelDir}`);
+  console.log(`[GUI 演示] 正在启动真实的 构形 CAD Turing 桌面窗口...`);
+
+  const env = {
+    ...process.env,
+    GOUXING_TURING_PYTHON: TURING_PYTHON,
+    ...(CADCRAFT_CLI_PATH ? {CADCRAFT_CLI: CADCRAFT_CLI_PATH} : {}),
+    ...(useInstalled ? {GOUXING_DATA_DIR: demoDataDir} : {}),
+  };
+  delete env.LIB;
+
+  appProc = useInstalled
+    ? spawn(installedApp.exe, ['--automation'], {
+        cwd: installedApp.dir,
+        env,
+        detached: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: false,
+      })
+    : spawn(process.execPath, [
+        path.join(latestSource.dir, 'scripts/start-desktop.mjs'),
+        '--turing-api',
+        `--turing-fixture-id=${fixtureId}`,
+        '--automation',
+      ], {
+        cwd: latestSource.dir,
+        env,
+        detached: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+        windowsHide: false,
+      });
+
+  const descriptorReady = new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(Error('等待构形窗口启动及测试接口超时（60s）')), 60000);
+    let buf = '';
+    const inspect = chunk => {
+      buf += chunk.toString('utf8');
+      for (const line of buf.split(/\r?\n/)) {
+        const m = line.match(/本机测试接口已开启\s*·\s*(.+)$/);
+        if (m) {
+          clearTimeout(timer);
+          descriptorPath = m[1].trim();
+          resolve(descriptorPath);
+          return;
+        }
+      }
+    };
+    appProc.stdout.on('data', inspect);
+    appProc.stderr.on('data', inspect);
+    appProc.on('exit', code => {
+      clearTimeout(timer);
+      if (!descriptorPath) {
+        const detail = buf.trim().slice(-800);
+        reject(Error(`构形窗口提前退出（code=${code}）${detail ? '\n' + detail : ''}`));
+      }
+    });
+  });
+
+  await descriptorReady;
+  console.log(`[GUI 演示] 构形桌面窗口已就绪！正在连接本机控制接口...`);
+  client = await connectAutomation(descriptorPath);
+
+  await writeFile(DEMO_SESSION_FILE, JSON.stringify({
+    descriptorPath,
+    target: useInstalled ? 'installed' : 'source',
+    sourceDir: latestSource.dir,
+    commit: latestSource.commit,
+    installedExe: installedApp?.exe || null,
+    installedVersion: installedApp?.version || null,
+    cadcraftCli: CADCRAFT_CLI_PATH || '',
+    model: opts.model || '',
+    updatedAt: new Date().toISOString(),
+  }, null, 2), 'utf8').catch(() => {});
+}
+
+const modelInfo = await client.call({action: 'model-state'}).catch(() => null);
+if (modelInfo?.selectedModel) {
+  console.log(`[GUI 演示] 当前实际使用模型：${modelInfo.selectedModel}${modelInfo.reasoningEffort ? ` (effort=${modelInfo.reasoningEffort})` : ''}`);
+}
+
+const created = await client.call({
+  action: 'create',
+  adapterId: 'solidworks',
+  name: `实机演示 · ${CASE_ID} (${benchCase.title.slice(0, 16)})`,
+  activate: true,
+});
+const conversationId = created.id;
+console.log(`[GUI 演示] 已在构形界面创建并切入演示会话：${created.title}`);
+
+if (needsSolidWorks) {
+  let swWin = null;
+  for (let i = 0; i < 25; i++) {
+    const wins = await client.call({action: 'solidworks-windows'});
+    if (Array.isArray(wins) && wins.length > 0) {
+      const wantPid = Number(process.env.GOUXING_TEST_SW_PID || 0);
+      swWin = (wantPid ? wins.find(w => w.pid === wantPid) : null) || wins[0];
+      break;
+    }
+    await delay(1000);
+  }
+  if (!swWin) throw Error('未检测到可见的 SOLIDWORKS 窗口，请确认 SOLIDWORKS 2026 已打开');
+  console.log(`[GUI 演示] 已检测到可见 SOLIDWORKS 窗口：PID=${swWin.pid} (${swWin.release?.year || '2026'})`);
+
+  let st = await client.call({action: 'state', conversationId});
+  await client.call({
+    action: 'solidworks-bind',
+    conversationId,
+    expected: st.expected,
+    process: swWin,
+  });
+  console.log(`[GUI 演示] 构形已成功连接 SOLIDWORKS 2026！`);
+  await delay(1200);
+}
+
+for (const file of attachments) {
+  const st = await client.call({action: 'state', conversationId});
+  await client.call({action: 'attach', conversationId, expected: st.expected, file});
+  console.log(`[GUI 演示] 已挂载附件：${path.basename(file)}`);
+}
+if (attachments.length) await delay(1500);
+
+const promptText = CASE_ID === 'DR-CAD2D-002' && prepped
+  ? `${benchCase.prompt}\n（注：当前 SOLIDWORKS 中打开的合成板件 ${path.basename(prepped.filePath)} 为本次演示允许写入的目标板件，请先核对并在需要时通过文档角色切换为可编辑，不要保存覆盖原盘文件。）`
+  : benchCase.prompt;
+
+let st = await client.call({action: 'state', conversationId});
+console.log(`[GUI 演示] 正在构形聊天框发送任务指令，请观看构形流式推理与确认卡...`);
+const run = await client.call({
+  action: 'send',
+  conversationId,
+  expected: st.expected,
+  text: promptText,
+  allowAttachments: attachments.length > 0,
+});
+const activeRunId = run.runId;
+
+const deadline = Date.now() + 15 * 60 * 1000;
+let lastPhase = '';
+let lastToolCount = 0;
+let confirmedCount = 0;
+let sawRunning = false;
+while (Date.now() < deadline) {
+  await delay(1000);
+  st = await client.call({action: 'state', conversationId});
+  if (st.modelRunning || st.execution?.active) sawRunning = true;
+  if (st.phase !== lastPhase) {
+    console.log(`[GUI 演示] 当前阶段：${st.phase} · ${st.status || ''}`);
+    lastPhase = st.phase;
+  }
+  const tools = st.reply?.tools || [];
+  if (tools.length > lastToolCount) {
+    for (const t of tools.slice(lastToolCount)) {
+      console.log(`  [工具 #${tools.indexOf(t) + 1}] ${t.name}${t.method ? `(${t.method})` : ''} · ${t.state}`);
+    }
+    lastToolCount = tools.length;
+  }
+  if (st.phase === 'ready' && st.plan?.id && !st.modelRunning) {
+    confirmedCount++;
+    console.log(`[GUI 演示] 建模确认卡 #${confirmedCount} 已弹出：${st.plan.description}`);
+    console.log(`[GUI 演示] 停留 2.5 秒供你在构形界面查看确认卡，随后自动确认执行...`);
+    await delay(2500);
+    st = await client.call({action: 'state', conversationId});
+    if (st.phase === 'ready' && st.plan?.id) {
+      const conf = await client.call({
+        action: 'confirm',
+        conversationId,
+        expected: st.expected,
+        runId: st.plan.runId || activeRunId,
+        planId: st.plan.id,
+      });
+      console.log(`[GUI 演示] 执行回执 #${confirmedCount}：ok=${conf.result?.ok}（请继续观看 SOLIDWORKS 与构形后续核对/续提）`);
+    }
+    continue;
+  }
+  const doneTurn = !st.modelRunning && !st.execution?.active && ['idle', 'error'].includes(st.phase) && st.reply && !st.reply.streaming;
+  if (doneTurn && (confirmedCount > 0 || (!needsSolidWorks && sawRunning) || (st.reply.text && st.reply.text.length > 80 && sawRunning))) {
+    console.log('\n[GUI 演示] ===== 全部流程完成！最终构形回复摘要 =====');
+    console.log((st.reply.text || '').slice(0, 1800));
+    break;
+  }
+}
+
+console.log('\n[GUI 演示] 构形窗口与 SOLIDWORKS 2026 均已为你保留打开，可以直接交互检查！');
+if (appProc) {
+  appProc.stdout.destroy();
+  appProc.stderr.destroy();
+  appProc.unref();
+}

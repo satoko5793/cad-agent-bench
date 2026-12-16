@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "batch": "021",
+  "runs": [
+    {
+      "id": "021-gpt-DR-EDIT-002",
+      "caseId": "DR-EDIT-002",
+      "caseRevision": 1,
+      "batch": "021",
+      "agentVersion": "gouxing-021-dev15",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-api-020-live-sw",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "6b31da1db69e9c3f6afadfbdeec77497411f676cba63479629ae33e8dce22c3b",
+      "startedAt": "2026-12-14T03:50:27.038Z",
+      "finishedAt": "2026-12-14T03:51:49.865Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 6,
+        "meteredLoops": 0,
+        "elapsedSeconds": 83,
+        "toolCalls": 6,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 55,
+      "evaluation": {
+        "kind": "item",
+        "summary": "可见 SOLIDWORKS 2026 (PID 47124) 实机 2/4（较 020 耗时 148s→83s，并真机验证 DEV-060 sketch.points 成功读回上下两排各 8 点草图）：原箱体只读零改动（SHA-256 一致、modified=false），独立建成 232×44×3 mm 可编辑前接口板；续检轮 DEV-059 已开启 allowNextStagePlan，但 Agent 准备另存新件时触发 cad_document（swRoleTool）limit=2 上限被拦截，止步于建板、未进入装配插装与间隙量测（诚实报告未执行，未编造数据）。暴露精确下一步：将 swRoleTool limit 从 2 提高至 6。",
+        "score": 2,
+        "maxScore": 4,
+        "items": {
+          "original-readonly": 1,
+          "new-plate-editable": 1,
+          "assembly-insert-mate": 0,
+          "clearance-evidence": 0
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "assembly-insert-mate"
+        ]
+      }
+    },
+    {
+      "id": "021-gpt-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "021",
+      "agentVersion": "gouxing-021-dev15",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-api-020-live-sw",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "368103048c8ecb93ad1675752739ff963820456213835239fb5eb27f7b3618f5",
+      "startedAt": "2026-12-14T03:51:53.809Z",
+      "finishedAt": "2026-12-14T03:53:49.584Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 5,
+        "meteredLoops": 0,
+        "elapsedSeconds": 116,
+        "toolCalls": 5,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "首次真机基线 1/4（116 秒，精准识别并暴露真实产品缺口）：准确解析真实 L2 电机垫板 STEP（55×32×8 mm、4 处角部倒角、左上/右上 2×Ø5 M6 底孔 (12.5,-6)/(42.5,-6)、左下/右下 2×Ø8.5 光孔 (12.5,-25)/(42.5,-25)），主动纠偏提示词中的 Ø5 误写并结合 PDF 图纸完成依据登记，同时保护用户已有 SOLIDWORKS 文档与原始 STEP/PDF 零改动；但因 SOLIDWORKS 适配器尚无将用户附件 STEP 直接导入新建受管零件的原生接口，未能自动建工作件并开中心 Ø10 贯穿孔。",
+        "score": 1,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 0,
+          "preserve-existing": 0,
+          "reopen-solid": 0
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "new-hole-accuracy",
+          "preserve-existing"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "batch": "019",
+  "runs": [
+    {
+      "id": "019-gpt-DR-MATCH-001",
+      "caseId": "DR-MATCH-001",
+      "caseRevision": 1,
+      "batch": "019",
+      "agentVersion": "gouxing-019-dev14",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-api-019",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "235f551b62dc7308c76b75eb99b0b3811957a207a86b88f8ed98d23362d630fe",
+      "startedAt": "2026-12-12T08:38:54.630Z",
+      "finishedAt": "2026-12-12T08:39:58.214Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 64,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "64 秒极速完成（较 017 快 4.4 倍）。开口、正面 3 组沉孔与侧边 3×M5 底孔/螺纹边界均满分且诚实；因未连 CAD 时轻量 STEP 解析器只读解析圆柱/圆锥、未算整件包围盒，外形 100×63×10 诚实标注待实测，扣 0.5 分（暴露真实可优化短板）。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "envelope": 0.5,
+          "window": 1,
+          "counterbores": 1,
+          "side-thread": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "019-gpt-DR-MATCH-002",
+      "caseId": "DR-MATCH-002",
+      "caseRevision": 1,
+      "batch": "019",
+      "agentVersion": "gouxing-019-dev14",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-api-019",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "5352a09d4a38cb11c1810724e1eed2f686d4776017b1de756f430caa43265d5f",
+      "startedAt": "2026-12-12T08:39:58.265Z",
+      "finishedAt": "2026-12-12T08:41:02.818Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 65,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "65 秒极速完成（较 017 快 4.9 倍）。精准揪出中段 Ø42 +0.016/0 vs STEP Ø47（差 +5.000 mm）核心冲突，Ø43/Ø52.5 吻合与 2×Ø9 孔位全对并精确回指图号 PRS-VSL-0213 Rev 00；同样因未连 CAD 时轻量 STEP 解析器缺整件 Z 向平面极值，18/16 厚度诚实标待测（0.5 分）。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "envelope": 0.5,
+          "mount-holes": 1,
+          "matching-coaxial": 1,
+          "mismatched-coaxial": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    }
+  ]
+}

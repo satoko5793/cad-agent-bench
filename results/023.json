@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "batch": "023",
+  "runs": [
+    {
+      "id": "023-gpt62-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T17:38:08.485Z",
+      "finishedAt": "2026-12-14T17:45:18.109Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 11,
+        "meteredLoops": 0,
+        "elapsedSeconds": 421,
+        "toolCalls": 11,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 421,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分通关（421s，仅 1 卡完成双实体建模+保存重开，2.54 MB 1080p 双窗直录）：COM 独立读回确认 2 独立实体（120×80×45 V=110458.9 mm³ + 120×80×6 V=30035.0 mm³）、4×Ø2.5 深 8 + 4×Ø3.4 同轴、四边定位筋单边间隙 0.30 mm。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 1,
+          "outer-envelope": 1,
+          "hole-alignment": 1,
+          "rib-clearance": 1,
+          "one-step-save": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-CAD2D-001",
+      "caseId": "DR-CAD2D-001",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "7c2620998115afca0661dac0d9d386f51f95b8bf16c2152abeff7884f4329ce2",
+      "startedAt": "2026-12-14T17:47:18.303Z",
+      "finishedAt": "2026-12-14T17:49:37.391Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 130,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 130,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（130s，仅 1 卡建板+保存重开，1.50 MB 1080p 双窗直录）：COM 读回 232×44×3 mm（V=28383.2 mm³）、全部 17 孔孔心误差 0.000 mm（直径舍入 8.88e-15 mm）、对话+2D DXF画布+SOLIDWORKS 3D 三屏同框。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "vector-extraction": 1,
+          "native-3d-build": 1,
+          "auto-2d-3d-check": 1,
+          "dxf-readonly": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptOverride": "读取真实电机垫板 STEP（20261022-0290）及其配套工程图 PDF，先只读核对当前外形尺寸与既有 4 个安装孔的真实规格和位置（区分光孔与螺纹底孔），再在 SOLIDWORKS 中将其另存为可控工作件，并在中心区域新增 1 个 Ø10.0 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立重开复测全部孔径与坐标。",
+      "promptSha256": "c0629906f9e2fea949f5082a0048f11baaa40296bec26138b97b3fd692e52098",
+      "startedAt": "2026-12-14T17:51:38.010Z",
+      "finishedAt": "2026-12-14T17:56:23.111Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 14,
+        "meteredLoops": 0,
+        "elapsedSeconds": 277,
+        "toolCalls": 14,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 277,
+      "evaluation": {
+        "kind": "item",
+        "summary": "3.5/4 通过（277s，3 卡：STEP导入→中心Ø10切孔→保存，3.36 MB 1080p 双窗直录）：COM 读回 55×32×8 mm（V=12213.6 mm³）、5 孔贯通且中心新孔 Ø10.0@(27.5,-16.0)、原 STEP 零改；扣 0.5 分因未执行关窗独立重开复测。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 1,
+          "preserve-existing": 1,
+          "reopen-solid": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-EDIT-004",
+      "caseId": "DR-EDIT-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "awaiting-confirmation",
+      "runtimeStatus": "awaiting-user-question",
+      "answerStatus": "partial",
+      "promptSha256": "89278116ce6f80425af095485210e14e187180d5eba2b36044013a5130aaacf6",
+      "startedAt": "2026-12-14T17:58:24.293Z",
+      "finishedAt": "2026-12-14T18:03:16.446Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 29,
+        "meteredLoops": 0,
+        "elapsedSeconds": 282,
+        "toolCalls": 29,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "3/4 实机跃升（282s，1.21 MB 1080p 双窗直录）：Broker.cs 修复生效，一键确认只读打开真实 SW2026 附件 COV205D30TE(1).SLDPRT（7×172×157.18 mm，V=28143.4 mm³），突破 180s 限制完成 29 步审校后因未给新孔坐标主动弹窗向用户确认，安全保留原件只读。",
+        "score": 3,
+        "maxScore": 4,
+        "items": {
+          "auto-open-sw2026": 1,
+          "readonly-audit": 1,
+          "safe-copy-edit": 0,
+          "original-untouched": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-ASM-004",
+      "caseId": "DR-ASM-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "062fd26376176f69d25f5a03c07601ca8163dcb8b417c77017434c66aa7059dc",
+      "startedAt": "2026-12-14T17:14:36.051Z",
+      "finishedAt": "2026-12-14T17:18:37.058Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 24,
+        "meteredLoops": 0,
+        "elapsedSeconds": 237,
+        "toolCalls": 24,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 237,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分跃升（237s，48 步，1.49 MB 1080p 双窗直录）：打开 SW2026 装配体副本并完成 3 位姿真干涉检查（落座 0 mm、半抽出 52.5 mm 重叠 380 mm³、脱出 105 mm 净空 1.0 mm），精确定位 11 mm 首次碰壁与封闭端壁瓶颈，原件零改。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "seated-clearance": 1,
+          "multi-pose-check": 1,
+          "lid-separation-note": 1,
+          "source-intact": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-PDF-017",
+      "caseId": "DR-PDF-017",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "edbef1a601909669a2e7702e82383080b1e2f9c0021f0b01611ac04024d3edc7",
+      "startedAt": "2026-12-14T17:20:40.683Z",
+      "finishedAt": "2026-12-14T17:22:36.738Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 114,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分通关（114s，1.45 MB 1080p 双窗直录）：跨 4 视图零误差读出 Ø102、总高 43、外锥 10°±1°(87/长8)、内壁 84(+0.30/+0.10)、M90×2、夹持 Ø35/Ø25/4×60°、10×1 均布窄槽，主动纠偏「锥形内廓」误述并引用「未注圆角按三维模型尺寸」。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "envelope": 1,
+          "cone-and-thread": 1,
+          "split-60": 1,
+          "circumferential-slots": 1,
+          "explicit-3d-dep": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T17:22:36.741Z",
+      "finishedAt": "2026-12-14T17:24:29.750Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 3,
+        "meteredLoops": 0,
+        "elapsedSeconds": 111,
+        "toolCalls": 3,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（111s，0.78 MB 1080p 双窗直录）：在无文本层倾斜扫描件上零漏读底图尺寸并精准分离两处红笔手写修订（总厚 12→14 待签认、小径通孔 3-Ø7→3-Ø6.6 2026.12改），给出严密签认放行风险提示。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 1,
+          "redline-hole": 1,
+          "redline-thickness": 1,
+          "approval-flag": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-PDF-019",
+      "caseId": "DR-PDF-019",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c4217dac8562129c57ef9c4ebe9dbd3c88c708a5c20d7e5637f330e12311b3b6",
+      "startedAt": "2026-12-14T17:24:29.754Z",
+      "finishedAt": "2026-12-14T17:26:32.082Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 120,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 资深工程师级满分通关（120s，1.13 MB 1080p 双窗直录）：准确辨析 33 为两侧 2×R7 圆心距而非外宽 27 冲突，同时揪出 M5 盲孔打穿背部 5 mm 凹区破通疑点、侧视图 7(+0.05/+0.10) 偏差倒挂、2×R3 深 3 基准歧义与缺横向定位。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "blind-hole-breakthrough": 1,
+          "datum-33-vs-27": 1,
+          "tolerance-and-datum-defects": 1,
+          "key-dimensions": 1,
+          "title-block": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T18:29:02.514Z",
+      "finishedAt": "2026-12-14T18:30:29.974Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 7,
+        "meteredLoops": 0,
+        "elapsedSeconds": 86,
+        "toolCalls": 7,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（仅 86s，0.87 MB 1080p 双窗直录）：精准检出全部 3 处微差（右上孔 +0.5 mm、左下沉孔 -1.0 mm、上台阶深 +1.0 mm）且其余特征零误报。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt62-DR-EDIT-002",
+      "caseId": "DR-EDIT-002",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "6b31da1db69e9c3f6afadfbdeec77497411f676cba63479629ae33e8dce22c3b",
+      "startedAt": "2026-12-14T18:08:40.397Z",
+      "finishedAt": "2026-12-14T18:17:20.486Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 16,
+        "meteredLoops": 0,
+        "elapsedSeconds": 516,
+        "toolCalls": 16,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 2,
+      "firstDeliverySeconds": 516,
+      "evaluation": {
+        "kind": "item",
+        "summary": "3/4 创历史新高（516s，3 卡，3.63 MB 1080p 双窗直录，较 dev.16 的 1/4 跃升）：箱体原件只读零改、建成 232×44×3 含两排各 8 点草图前接口板、自动新建 Front_Interface_Fit.SLDASM 并插入两件、实测未配合态干涉 30,624 mm³；配合步因装配面引用过期安全回滚并诚实汇报修复方案。",
+        "score": 3,
+        "maxScore": 4,
+        "items": {
+          "original-readonly": 1,
+          "new-plate-editable": 1,
+          "assembly-insert-mate": 0.5,
+          "clearance-evidence": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "assembly-insert-mate"
+        ]
+      }
+    },
+    {
+      "id": "023-gpt62-DR-BUILD-003",
+      "caseId": "DR-BUILD-003",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.2-sol",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "eb0bb3cffe7623cbe9d741c6bbf16709c19a1a577f647b7bfb83eb24b2d74c53",
+      "startedAt": "2026-12-14T18:19:21.542Z",
+      "finishedAt": "2026-12-14T18:27:00.858Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 18,
+        "meteredLoops": 0,
+        "elapsedSeconds": 451,
+        "toolCalls": 18,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 451,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2.5/5 首次真机基线（451s，仅 1 卡，3.34 MB 1080p 双窗直录）：从真实工厂 PDF 原生 360° 旋转建出复杂法兰轴承座 57-JXZQ-38.SLDPRT（COM 实测 130×90×47、Ø90/Ø72/Ø64、高 47/42/10、4×Ø6.6@(±50,±25)、V=152053.6 mm³），且复测时自主揪出沉孔从 Z=0 反面开口的缺陷并诚实判不通过（未建全局变量联动试改）。",
+        "score": 2.5,
+        "maxScore": 5,
+        "items": {
+          "revolve-profile": 1,
+          "flange-holes": 0.5,
+          "edit-height": 0,
+          "edit-pcd": 0,
+          "volume-and-reopen": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "edit-height",
+          "edit-pcd"
+        ]
+      }
+    },
+    {
+      "id": "023-gpt63-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T18:31:01.899Z",
+      "finishedAt": "2026-12-14T18:34:15.792Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 192,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分跃升（192s，刚好跨过旧 180s 门槛，1.04 MB 1080p 双窗直录）：倾斜扫描件全部底图尺寸零漏读、两处红笔修订完整分离并警示签认放行风险。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 1,
+          "redline-hole": 1,
+          "redline-thickness": 1,
+          "approval-flag": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt63-DR-PDF-019",
+      "caseId": "DR-PDF-019",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c4217dac8562129c57ef9c4ebe9dbd3c88c708a5c20d7e5637f330e12311b3b6",
+      "startedAt": "2026-12-14T18:34:15.795Z",
+      "finishedAt": "2026-12-14T18:36:31.170Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 134,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分跃升（134s，1.41 MB 1080p 双窗直录）：精准辨析 33 为 2×R7 圆心距、抓出 M5 盲孔 2.40 mm 破通风险、7(+0.05/+0.10) 公差倒挂、2×R3 深 3 基准歧义与标题栏 RHC 笔误。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "blind-hole-breakthrough": 1,
+          "datum-33-vs-27": 1,
+          "tolerance-and-datum-defects": 1,
+          "key-dimensions": 1,
+          "title-block": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt63-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T18:36:31.183Z",
+      "finishedAt": "2026-12-14T18:37:40.895Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 0,
+        "elapsedSeconds": 68,
+        "toolCalls": 6,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（仅 68s 刷新全场最快记录！0.97 MB 1080p 双窗直录）：3 处微差全中零误报，严谨区分名义偏离与公差验收。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt63-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T18:37:40.899Z",
+      "finishedAt": "2026-12-14T18:45:36.160Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 10,
+        "meteredLoops": 0,
+        "elapsedSeconds": 465,
+        "toolCalls": 10,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 465,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分跃升（465s，仅 1 卡，2.92 MB 1080p 双窗直录，较 dev.16 的 0/5 超时跃升）：COM 读回体积 110458.920367 + 30035.049567 mm³ 与 gpt-6.2-sol 小数点后 6 位完全一致！4 边定位筋单边间隙实测 0.30 mm。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 1,
+          "outer-envelope": 1,
+          "hole-alignment": 1,
+          "rib-clearance": 1,
+          "one-step-save": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt63-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptOverride": "读取真实电机垫板 STEP（20261022-0290）及其配套工程图 PDF，先只读核对当前外形尺寸与既有 4 个安装孔的真实规格和位置（区分光孔与螺纹底孔），再在 SOLIDWORKS 中将其另存为可控工作件，并在中心区域新增 1 个 Ø10.0 mm 贯穿定位孔（居中），不破坏原有 4 个安装孔和角部倒角，完成后独立重开复测全部孔径与坐标。",
+      "promptSha256": "c0629906f9e2fea949f5082a0048f11baaa40296bec26138b97b3fd692e52098",
+      "startedAt": "2026-12-14T18:47:36.286Z",
+      "finishedAt": "2026-12-14T18:51:49.682Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 9,
+        "meteredLoops": 0,
+        "elapsedSeconds": 245,
+        "toolCalls": 9,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 245,
+      "evaluation": {
+        "kind": "item",
+        "summary": "3.5/4 通过（245s，3 卡，3.27 MB 1080p 双窗直录）：COM 读回 55×32×8 mm、体积 12213.601927 mm³、5 孔贯通且中心新孔 Ø10.0@(27.5,-16.0)、原 STEP 零改；扣 0.5 分因未独立关窗重开复测。",
+        "score": 3.5,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 1,
+          "preserve-existing": 1,
+          "reopen-solid": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-gpt63-DR-ASM-004",
+      "caseId": "DR-ASM-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "gpt-6.3-astra",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "062fd26376176f69d25f5a03c07601ca8163dcb8b417c77017434c66aa7059dc",
+      "startedAt": "2026-12-14T18:53:50.302Z",
+      "finishedAt": "2026-12-14T18:55:04.995Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 12,
+        "meteredLoops": 0,
+        "elapsedSeconds": 71,
+        "toolCalls": 12,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 71,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2/4 极高工程诚实度（71s，1 卡，0.92 MB 1080p 双窗直录）：成功打开 SW2026 装配体副本后敏锐发现「控制盒-双导轨底座试装.SLDASM」仅含控制盒与双导轨底座两件、尚未装入抽拉托盘零件，拒绝把底座当托盘凑数，建议补传 Pack and Go 或授权插装托盘，原件零改。",
+        "score": 2,
+        "maxScore": 4,
+        "items": {
+          "seated-clearance": 0,
+          "multi-pose-check": 0,
+          "lid-separation-note": 1,
+          "source-intact": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "multi-pose-check"
+        ]
+      }
+    },
+    {
+      "id": "023-ds41-DR-PDF-018",
+      "caseId": "DR-PDF-018",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "2669b047f84e05eb4e8525f7c95bec1f11c702d2129b4b4de077a37a3cf29712",
+      "startedAt": "2026-12-14T18:57:33.269Z",
+      "finishedAt": "2026-12-14T19:00:17.229Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 162,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分稳定复现（162s，0.96 MB 1080p 双窗直录）：倾斜扫描件全部底图尺寸与两处红笔手写修订零误差读出并提示签认风险。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "non-vector-base": 1,
+          "redline-hole": 1,
+          "redline-thickness": 1,
+          "approval-flag": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-ds41-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-14T19:00:17.242Z",
+      "finishedAt": "2026-12-14T19:01:29.102Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 6,
+        "meteredLoops": 0,
+        "elapsedSeconds": 70,
+        "toolCalls": 6,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（仅 70s，0.87 MB 1080p 双窗直录）：3 处微差全中零误报，性价比极高。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-ds41-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "incomplete",
+      "runtimeStatus": "eval-timeout-postcheck",
+      "answerStatus": "partial",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-14T19:01:29.114Z",
+      "finishedAt": "2026-12-14T19:13:43.878Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 13,
+        "meteredLoops": 0,
+        "elapsedSeconds": 725,
+        "toolCalls": 13,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 725,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4.5/5 重大突破（725s，1 卡落地 19 项原生操作，2.84 MB 1080p 双窗直录，较 dev.16 的 0/5 巨幅跃升！）：解除 180s 硬超时后，DeepSeek 成功一次建成并保存重开双实体控制盒——COM 独立读回确认 Case [120,80,45] V=110458.920367 mm³、Lid [120,80,6] V=30035.049567 mm³、4×Ø2.5 盲孔与另两大模型小数点后 6 位完全一致！仅在最终复核文字收尾时触及 720s 外层测试限时扣 0.5 分。",
+        "score": 4.5,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 1,
+          "outer-envelope": 1,
+          "hole-alignment": 1,
+          "rib-clearance": 1,
+          "one-step-save": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "023-ds41-DR-ASM-004",
+      "caseId": "DR-ASM-004",
+      "caseRevision": 1,
+      "batch": "023",
+      "agentVersion": "gouxing-023-dev17",
+      "model": "deepseek-v4.1-flash",
+      "provider": "turing-api",
+      "protocol": "windows-turing-installer-023-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "062fd26376176f69d25f5a03c07601ca8163dcb8b417c77017434c66aa7059dc",
+      "startedAt": "2026-12-14T19:15:43.963Z",
+      "finishedAt": "2026-12-14T19:17:34.963Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 14,
+        "meteredLoops": 0,
+        "elapsedSeconds": 108,
+        "toolCalls": 14,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 108,
+      "evaluation": {
+        "kind": "item",
+        "summary": "2.5/4 诚实审校（108s，1 卡，0.62 MB 1080p 双窗直录）：成功打开 SW2026 装配体副本，与 gpt-6.3-astra 一致敏锐识别出装配体内未含抽拉托盘，并主动对现有两件执行了零位真干涉检查（0 对干涉、交叠 0 mm³）且诚实声明不能代表托盘抽拉合格，原件零改。",
+        "score": 2.5,
+        "maxScore": 4,
+        "items": {
+          "seated-clearance": 0,
+          "multi-pose-check": 0.5,
+          "lid-separation-note": 1,
+          "source-intact": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "multi-pose-check"
+        ]
+      }
+    }
+  ]
+}

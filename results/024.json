@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "batch": "024",
+  "runs": [
+    {
+      "id": "024-v141-DR-CAD2D-003",
+      "caseId": "DR-CAD2D-003",
+      "caseRevision": 1,
+      "batch": "024",
+      "agentVersion": "gouxing-024-v141",
+      "model": "multi-agent-v3 (sol+flash+astra)",
+      "provider": "turing-api",
+      "protocol": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "acd0cd84ee27b04d6d694e6d7ace9d0fa8332cf7102b72c5f670c3981ad4203c",
+      "startedAt": "2026-12-15T18:12:09.693Z",
+      "finishedAt": "2026-12-15T18:17:46.509Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 15,
+        "meteredLoops": 0,
+        "elapsedSeconds": 326,
+        "toolCalls": 15,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 326,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（326s，3 卡全过，0 报错，3.73 MB 1080p 双窗直录）：离线读取真实 AC1015 二进制 CUTOUT.dwg，全参数化草图拉伸生成 235.40×20.02×3.00 mm 原生 3D 板件（4 张独立可编辑草图 Outer_Profile / End_Cutouts / Hole_Row / End_Cutouts_DWG_Corrected），10×Ø12.50 排孔复测最大偏差 2.77×10⁻¹² mm，原 DWG 只读未改。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "dwg-native-read": 1,
+          "native-3d-extrude": 1,
+          "hole-array-accuracy": 1,
+          "dwg-readonly": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "024-v141-DR-PDF-017",
+      "caseId": "DR-PDF-017",
+      "caseRevision": 1,
+      "batch": "024",
+      "agentVersion": "gouxing-024-v141",
+      "model": "multi-agent-v3 (sol+flash+astra)",
+      "provider": "turing-api",
+      "protocol": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "edbef1a601909669a2e7702e82383080b1e2f9c0021f0b01611ac04024d3edc7",
+      "startedAt": "2026-12-15T18:50:29.349Z",
+      "finishedAt": "2026-12-15T18:53:23.782Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 4,
+        "meteredLoops": 0,
+        "elapsedSeconds": 172,
+        "toolCalls": 4,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "5/5 满分通关（172s，0 确认卡，0 报错，1.89 MB 1080p 直录）：DeepSeek Flash 读图专家与主控协同完成高密多视图 500 锁紧螺套审校，准确提取全包络尺寸、锥面与螺纹参数、60° 剖切与周向槽分布，并明确指出欠约束/需 3D 依赖项，速度较 Round 1 提升 26%。",
+        "score": 5,
+        "maxScore": 5,
+        "items": {
+          "envelope": 1,
+          "cone-and-thread": 1,
+          "split-60": 1,
+          "circumferential-slots": 1,
+          "explicit-3d-dep": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "024-v141-DR-MATCH-004",
+      "caseId": "DR-MATCH-004",
+      "caseRevision": 1,
+      "batch": "024",
+      "agentVersion": "gouxing-024-v141",
+      "model": "multi-agent-v3 (sol+flash+astra)",
+      "provider": "turing-api",
+      "protocol": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "1118bc644702213f60bed5c8949f6052377817f1e8cd5a06d6093bdb6ae416f7",
+      "startedAt": "2026-12-15T18:36:50.916Z",
+      "finishedAt": "2026-12-15T18:39:01.556Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 8,
+        "meteredLoops": 0,
+        "elapsedSeconds": 128,
+        "toolCalls": 8,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（128s，输出 136 字符/秒，1.20 MB 1080p 直录）：修复子专家配额污染缺陷后，精准命中全部 3 处亚毫米/毫米级微差（右上孔偏 0.5 mm + 左下沉孔浅做 1.0 mm + 顶面台阶深切 1.0 mm）并准确核对一致特征。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "tr-hole-shift-05": 1,
+          "bl-cbore-shallow-10": 1,
+          "top-step-deep-10": 1,
+          "consistent-features": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "024-v141-DR-EDIT-003",
+      "caseId": "DR-EDIT-003",
+      "caseRevision": 1,
+      "batch": "024",
+      "agentVersion": "gouxing-024-v141",
+      "model": "multi-agent-v3 (sol+flash+astra)",
+      "provider": "turing-api",
+      "protocol": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "368103048c8ecb93ad1675752739ff963820456213835239fb5eb27f7b3618f5",
+      "startedAt": "2026-12-15T18:55:58.534Z",
+      "finishedAt": "2026-12-15T19:01:05.205Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 4,
+        "loops": 10,
+        "meteredLoops": 0,
+        "elapsedSeconds": 298,
+        "toolCalls": 10,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 298,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4/4 满分通关（298s，3/3 确认卡全过，0 报错，3.15 MB 1080p 双窗直录）：导入真实 STEP 电机垫板（55×32×8 mm, V=12213.6 mm³），新增具名草图 LocatingHoleSketch 与原生拉伸切除 LocatingHole_D10[ICE]（5 个内孔完整保留原 4 孔），独立保存重开实体有效，界面 v3 协作轨道完成原生几何复读后自动绿勾收拢为 42px 单行摘要。",
+        "score": 4,
+        "maxScore": 4,
+        "items": {
+          "baseline-readout": 1,
+          "new-hole-accuracy": 1,
+          "preserve-existing": 1,
+          "reopen-solid": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "024-v141-DR-BUILD-004",
+      "caseId": "DR-BUILD-004",
+      "caseRevision": 1,
+      "batch": "024",
+      "agentVersion": "gouxing-024-v141",
+      "model": "multi-agent-v3 (sol+flash+astra)",
+      "provider": "turing-api",
+      "protocol": "windows-turing-v1.4.1-multiagent-dual1080p",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c206849e896a266991329dcea5f9220745c3513dfb22cefbd4159a0b6aec495c",
+      "startedAt": "2026-12-15T19:03:07.652Z",
+      "finishedAt": "2026-12-15T19:10:00.352Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 36,
+        "meteredLoops": 0,
+        "elapsedSeconds": 399,
+        "toolCalls": 36,
+        "usage": {
+          "input": null,
+          "cacheRead": null,
+          "cacheWrite": null,
+          "output": null,
+          "total": null
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": 399,
+      "evaluation": {
+        "kind": "item",
+        "summary": "4.5/5 诚实评分（399s，1 张确认卡完成双实体建模，2.87 MB 1080p 双窗直录）：SOLIDWORKS COM 独立读回确认 2 个有效实体（Case 120×80×45 V=110458.9 mm³ + Lid 120×80×6 V=30035.0 mm³）、4×Ø2.5/Ø3.4 同轴、四边定位筋单边间隙 0.30 mm；质检子专家（gpt-6.3-astra）实机检出 Lid 定位筋使用了 CombineBodies 破坏性布尔合并并点亮琥珀退回态（-0.5），已立卡 DEV-109（feature.extrude 定向合并 + 原生全局变量方程式）与 DEV-110（空闲退回态静默）闭环攻关。",
+        "score": 4.5,
+        "maxScore": 5,
+        "items": {
+          "two-bodies": 1,
+          "outer-envelope": 1,
+          "hole-alignment": 1,
+          "rib-clearance": 1,
+          "one-step-save": 0.5
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "lid-ribs-used-combine-bodies-qa-caught"
+        ]
+      }
+    }
+  ]
+}

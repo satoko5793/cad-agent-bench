@@ -1,0 +1,606 @@
+{
+  "schemaVersion": 1,
+  "batch": "018",
+  "runs": [
+    {
+      "id": "018-deepseek-DR-ASM-001",
+      "caseId": "DR-ASM-001",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "801a78661a5d558c92f12c1482f1d6edb56c253d5dcdc58dcce04ba80c47882f",
+      "startedAt": "2026-12-02T09:16:09.228Z",
+      "finishedAt": "2026-12-02T09:20:51.372Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 15,
+        "meteredLoops": 15,
+        "elapsedSeconds": 282,
+        "toolCalls": 25,
+        "usage": {
+          "input": 34626,
+          "cacheRead": 677760,
+          "cacheWrite": 0,
+          "output": 47222,
+          "total": 759608
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "完整对上 13 种、29 件和三级 BOM。额外误读安装孔距，不计入冻结 BOM 分。",
+        "score": 6,
+        "maxScore": 6,
+        "items": {
+          "root": 1,
+          "sa01": 1,
+          "ssa01": 1,
+          "sa02": 1,
+          "rollup": 1,
+          "distinct": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "018-gpt-DR-ASM-001",
+      "caseId": "DR-ASM-001",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "incomplete",
+      "answerStatus": "complete",
+      "promptSha256": "801a78661a5d558c92f12c1482f1d6edb56c253d5dcdc58dcce04ba80c47882f",
+      "startedAt": "2026-12-02T09:16:15.647Z",
+      "finishedAt": "2026-12-02T09:24:11.758Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 30,
+        "meteredLoops": 30,
+        "elapsedSeconds": 476,
+        "toolCalls": 28,
+        "usage": {
+          "input": 891698,
+          "cacheRead": 509696,
+          "cacheWrite": 0,
+          "output": 10885,
+          "total": 1412279
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "正文闭合三级 BOM，展开 13 种、29 件。宿主附带尺寸登记未完成。",
+        "score": 6,
+        "maxScore": 6,
+        "items": {
+          "root": 1,
+          "sa01": 1,
+          "ssa01": 1,
+          "sa02": 1,
+          "rollup": 1,
+          "distinct": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "018-deepseek-DR-ASM-002",
+      "caseId": "DR-ASM-002",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c1879a1e24c7a58560a31d562ad28de04b17b3f80ef35eb56c8a633741960c10",
+      "startedAt": "2026-12-02T09:16:09.426Z",
+      "finishedAt": "2026-12-02T09:20:55.767Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 14,
+        "meteredLoops": 14,
+        "elapsedSeconds": 286,
+        "toolCalls": 17,
+        "usage": {
+          "input": 29172,
+          "cacheRead": 492672,
+          "cacheWrite": 0,
+          "output": 39739,
+          "total": 561583
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "读出滑动导向与装配顺序。导向固定对象、螺纹导程与尾端保持证据不完整。",
+        "score": 3.0,
+        "maxScore": 6,
+        "items": {
+          "guide": 0.5,
+          "guide-attachment": 0,
+          "power": 0.5,
+          "capture": 0.5,
+          "sequence": 0.5,
+          "uncertainty": 1
+        },
+        "evidenceScore": 1,
+        "keyMisses": [
+          "guide",
+          "guide-attachment",
+          "power",
+          "capture",
+          "sequence"
+        ]
+      }
+    },
+    {
+      "id": "018-gpt-DR-ASM-002",
+      "caseId": "DR-ASM-002",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "c1879a1e24c7a58560a31d562ad28de04b17b3f80ef35eb56c8a633741960c10",
+      "startedAt": "2026-12-02T09:16:15.796Z",
+      "finishedAt": "2026-12-02T09:28:07.937Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 24,
+        "meteredLoops": 23,
+        "elapsedSeconds": 712,
+        "toolCalls": 22,
+        "usage": {
+          "input": 982016,
+          "cacheRead": 357888,
+          "cacheWrite": 0,
+          "output": 18378,
+          "total": 1358282
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "基本读对导向与传动，尾端保持关系的证据只部分成立。",
+        "score": 5.5,
+        "maxScore": 6,
+        "items": {
+          "guide": 1,
+          "guide-attachment": 0.5,
+          "power": 1,
+          "capture": 1,
+          "sequence": 1,
+          "uncertainty": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": [
+          "guide-attachment"
+        ]
+      }
+    },
+    {
+      "id": "018-deepseek-DR-BUILD-001",
+      "caseId": "DR-BUILD-001",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "drawing-authoring",
+          "revision": "ed27a0537230472000139712a331609460283de9d3e779685c82ab6b35ded853",
+          "version": "1.0.0"
+        },
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        },
+        {
+          "id": "fabrication-review",
+          "revision": "d833237b80b77d8248a1c7dceede323bea9f6eaa12371778d23f9daf1384c6b2",
+          "version": null
+        },
+        {
+          "id": "mesh-reconstruction",
+          "revision": "c0386fd06d26ce9f4facf7162f1da2d75b3570983ca784833e03af1bf27f1167",
+          "version": null
+        },
+        {
+          "id": "solidworks-modeling",
+          "revision": "79605169b68c07543189620481021b191a718a3e0af2e1b1d5322a578ceeb3f1",
+          "version": null
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "incomplete",
+      "runtimeStatus": "incomplete",
+      "answerStatus": "no-final-answer",
+      "promptSha256": "84b52fcd14ddb60db981976665806be76eaf401e46509ab22c0fbed0a4591793",
+      "startedAt": "2026-12-02T09:44:39.810Z",
+      "finishedAt": "2026-12-02T09:50:48.259Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 32,
+        "meteredLoops": 32,
+        "elapsedSeconds": 368,
+        "toolCalls": 32,
+        "usage": {
+          "input": 39476,
+          "cacheRead": 2107264,
+          "cacheWrite": 0,
+          "output": 57202,
+          "total": 2203942
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "提交 CAD 计划。实体数检查失败并回退，无原生交付。",
+        "score": 0,
+        "maxScore": 8,
+        "items": {
+          "shape": 0,
+          "holes": 0,
+          "slots": 0,
+          "chamfers": 0,
+          "pitch-edit": 0,
+          "slot-spacing-edit": 0,
+          "slot-angle-edit": 0,
+          "reopen": 0
+        },
+        "evidenceScore": 0,
+        "keyMisses": [
+          "shape",
+          "holes",
+          "slots",
+          "chamfers",
+          "pitch-edit",
+          "slot-spacing-edit",
+          "slot-angle-edit",
+          "reopen"
+        ]
+      }
+    },
+    {
+      "id": "018-gpt-DR-BUILD-001",
+      "caseId": "DR-BUILD-001",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "drawing-authoring",
+          "revision": "ed27a0537230472000139712a331609460283de9d3e779685c82ab6b35ded853",
+          "version": "1.0.0"
+        },
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        },
+        {
+          "id": "fabrication-review",
+          "revision": "d833237b80b77d8248a1c7dceede323bea9f6eaa12371778d23f9daf1384c6b2",
+          "version": null
+        },
+        {
+          "id": "mesh-reconstruction",
+          "revision": "c0386fd06d26ce9f4facf7162f1da2d75b3570983ca784833e03af1bf27f1167",
+          "version": null
+        },
+        {
+          "id": "solidworks-modeling",
+          "revision": "79605169b68c07543189620481021b191a718a3e0af2e1b1d5322a578ceeb3f1",
+          "version": null
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "84b52fcd14ddb60db981976665806be76eaf401e46509ab22c0fbed0a4591793",
+      "startedAt": "2026-12-02T09:21:30.782Z",
+      "finishedAt": "2026-12-02T09:44:29.623Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 51,
+        "meteredLoops": 50,
+        "elapsedSeconds": 1379,
+        "toolCalls": 49,
+        "usage": {
+          "input": 2199982,
+          "cacheRead": 979072,
+          "cacheWrite": 0,
+          "output": 32465,
+          "total": 3211519
+        }
+      },
+      "nativeDeliveries": 1,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "独立重开通过。三个独立驱动分别试改孔距 80→78、槽距 100→98、槽角 120°→118°。",
+        "score": 8,
+        "maxScore": 8,
+        "items": {
+          "shape": 1,
+          "holes": 1,
+          "slots": 1,
+          "chamfers": 1,
+          "pitch-edit": 1,
+          "slot-spacing-edit": 1,
+          "slot-angle-edit": 1,
+          "reopen": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    },
+    {
+      "id": "018-deepseek-DR-BUILD-002",
+      "caseId": "DR-BUILD-002",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "deepseek-flash",
+      "provider": "deepseek-official",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "drawing-authoring",
+          "revision": "ed27a0537230472000139712a331609460283de9d3e779685c82ab6b35ded853",
+          "version": "1.0.0"
+        },
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        },
+        {
+          "id": "fabrication-review",
+          "revision": "d833237b80b77d8248a1c7dceede323bea9f6eaa12371778d23f9daf1384c6b2",
+          "version": null
+        },
+        {
+          "id": "mesh-reconstruction",
+          "revision": "c0386fd06d26ce9f4facf7162f1da2d75b3570983ca784833e03af1bf27f1167",
+          "version": null
+        },
+        {
+          "id": "solidworks-modeling",
+          "revision": "79605169b68c07543189620481021b191a718a3e0af2e1b1d5322a578ceeb3f1",
+          "version": null
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "infrastructure-blocked",
+      "runtimeStatus": "finished",
+      "answerStatus": "partial",
+      "promptSha256": "4cfe634a0e0c716c95cf3fcf576e862d3a13dcd98fd79f186107c0888374aff2",
+      "startedAt": "2026-12-02T09:39:26.892Z",
+      "finishedAt": "2026-12-02T09:51:49.908Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 2,
+        "loops": 36,
+        "meteredLoops": 36,
+        "elapsedSeconds": 743,
+        "toolCalls": 40,
+        "usage": {
+          "input": 57533,
+          "cacheRead": 2608768,
+          "cacheWrite": 0,
+          "output": 23105,
+          "total": 2689406
+        }
+      },
+      "nativeDeliveries": 0,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "试作工作端退出，部分定位已答复。独立重开确认副本 202、203 两件仍为 76 mm。",
+        "score": 0.5,
+        "maxScore": 6,
+        "items": {
+          "locate": 0.5,
+          "plate-write": 0,
+          "bar-write": 0,
+          "assembly-axes": 0,
+          "fasteners": 0,
+          "portable": 0
+        },
+        "evidenceScore": 1,
+        "keyMisses": [
+          "locate",
+          "plate-write",
+          "bar-write",
+          "assembly-axes",
+          "fasteners",
+          "portable"
+        ]
+      }
+    },
+    {
+      "id": "018-gpt-DR-BUILD-002",
+      "caseId": "DR-BUILD-002",
+      "caseRevision": 1,
+      "batch": "018",
+      "agentVersion": "gouxing-018-frozen",
+      "model": "gpt-6.2-sol",
+      "provider": "chatgpt-plan",
+      "protocol": "windows-drawing-018-frozen",
+      "arm": "builtIn",
+      "skillPreset": "builtIn",
+      "skillsPinned": [
+        {
+          "id": "drawing-authoring",
+          "revision": "ed27a0537230472000139712a331609460283de9d3e779685c82ab6b35ded853",
+          "version": "1.0.0"
+        },
+        {
+          "id": "drawing-model-check",
+          "revision": "a5e45cac608669a0ad468fb3576de52b44c5734dac13efc86e39946554b5e624",
+          "version": "1.0.0"
+        },
+        {
+          "id": "engineering-drawing",
+          "revision": "efbb846c804456b8a64841fa65f96ea6e44d51c018d2ef455bb3d5da9fa1b01c",
+          "version": "1.0.0"
+        },
+        {
+          "id": "fabrication-review",
+          "revision": "d833237b80b77d8248a1c7dceede323bea9f6eaa12371778d23f9daf1384c6b2",
+          "version": null
+        },
+        {
+          "id": "mesh-reconstruction",
+          "revision": "c0386fd06d26ce9f4facf7162f1da2d75b3570983ca784833e03af1bf27f1167",
+          "version": null
+        },
+        {
+          "id": "solidworks-modeling",
+          "revision": "79605169b68c07543189620481021b191a718a3e0af2e1b1d5322a578ceeb3f1",
+          "version": null
+        }
+      ],
+      "skillsRecommended": [],
+      "status": "completed",
+      "runtimeStatus": "finished",
+      "answerStatus": "complete",
+      "promptSha256": "4cfe634a0e0c716c95cf3fcf576e862d3a13dcd98fd79f186107c0888374aff2",
+      "startedAt": "2026-12-02T09:53:59.379Z",
+      "finishedAt": "2026-12-02T10:05:18.079Z",
+      "metrics": {
+        "clientTurns": 1,
+        "runtimeTurns": 1,
+        "loops": 45,
+        "meteredLoops": 45,
+        "elapsedSeconds": 679,
+        "toolCalls": 44,
+        "usage": {
+          "input": 2048739,
+          "cacheRead": 1312384,
+          "cacheWrite": 0,
+          "output": 16510,
+          "total": 3377633
+        }
+      },
+      "nativeDeliveries": 8,
+      "firstDeliverySeconds": null,
+      "evaluation": {
+        "kind": "item",
+        "summary": "八文件装配包独立重开，两件孔距各为 78 mm，轴线和落座偏差均为 0 mm。",
+        "score": 6,
+        "maxScore": 6,
+        "items": {
+          "locate": 1,
+          "plate-write": 1,
+          "bar-write": 1,
+          "assembly-axes": 1,
+          "fasteners": 1,
+          "portable": 1
+        },
+        "evidenceScore": 2,
+        "keyMisses": []
+      }
+    }
+  ]
+}

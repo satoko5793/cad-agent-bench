@@ -7,13 +7,15 @@ import re
 
 ROOT = Path(__file__).resolve().parent.parent
 SHA256 = re.compile(r'[0-9a-f]{64}')
-CASE_ID = re.compile(r'DR-(?:PDF|MATCH|SW|ASM|BUILD)-\d{3,}')
+CASE_ID = re.compile(r'DR-(?:PDF|MATCH|SW|ASM|BUILD|EDIT|CAD2D)-\d{3,}')
 TASKS = {
     'drawing-reading': '单页图纸理解',
     'drawing-model-check': '二维图纸与三维核对',
     'native-drawing-delivery': 'SOLIDWORKS 工程图交付',
     'assembly-drawing-reading': '跨图与装配理解',
     'drawing-driven-modeling': '按图建模与联动改型',
+    'existing-model-edit': '已有模型原位改型与装配',
+    'cad2d-3d-bridge': '2D CAD 图纸与三维联动',
 }
 STATUS = {'completed': '已结束', 'incomplete': '部分完成', 'deadline': '到达实验截止',
           'awaiting-confirmation': '等待确认', 'infrastructure-blocked': '服务或环境阻断'}
