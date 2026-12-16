@@ -2650,6 +2650,790 @@
         "edit-height",
         "edit-pcd"
       ]
+    },
+    {
+      "id": "DR-MATCH-005",
+      "revision": 1,
+      "task": "drawing-model-check",
+      "title": "总装图 BOM / 气泡 vs 3D 装配体实例一致性审计",
+      "prompt": "请对比附件装配工程图（BOM 表 + 气泡指引）与 3D 装配体模型，逐件核对子件件号、实际实例数量、关键安装位姿及紧固件规格。明确列出「BOM 有但 3D 漏装」「3D 规格/尺寸与 BOM 不符」以及「无法仅凭 3D 外形确认的物料属性」，严禁修改文件。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
+          "label": "_0043_SA02.pdf · 分度滑台移动侧子装配图（含 BOM 与气泡）",
+          "path": "inputs/DR-MATCH-005/_0043_SA02.pdf"
+        },
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "64f394b1ae94eeb35776d6869dac3f6127f350f1e021d57542645c2287e8bec4",
+          "label": "R04-_0043_SA02.SLDASM · 移动侧子装配原生 3D",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-_0043_SA02.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "4c6c999c95bebe1c1c47760444834baf5803118db8fffe95f313e5fe4f6750b5",
+          "label": "0043_202_Plate.SLDPRT · 202 载板",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_202_Plate.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "44cc3ad46340be8e96b7ddfe392f60cc244e7a9489749f1eeb47bf947532fcec",
+          "label": "0043_203_Bar.SLDPRT · 203 定位条",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_203_Bar.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "9e124c590f033010aacf322a16ab3b2c93b563fe9dad98fe45bcadcd8c00120c",
+          "label": "0043_302_SCB4-20.SLDPRT · M4-20 螺钉",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_302_SCB4-20.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "7a446162605db228a285b332ddca094837d6092cc29efe99e3ccf478b8078c2f",
+          "label": "0043_303_SCB6-16.SLDPRT · M6-16 螺钉",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_303_SCB6-16.SLDPRT"
+        },
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "3a6349ef981bc8b841e538fb2f76287aabeb5ae4fd845b8e561859270cb10ba6",
+          "label": "0043_004_SASPL6-30.SLDASM · 配套气缸子装配",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_004_SASPL6-30.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "157b0951339e286dccc62386804960187b5bd949b961ab955efd35c0863b6946",
+          "label": "0043_Z_M6x1_0A.SLDPRT · 配套标准件",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_Z_M6x1_0A.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "f7ac5fc6c02069c2d2d872a030dac613c9aa9ebe1c964cd24e71f994e84db09b",
+          "label": "0043_Z_SASPL6-30b.SLDPRT · 气缸本体",
+          "path": "inputs/DR-MATCH-005/R04-GX-b67734db2846-R03-0043_Z_SASPL6-30b.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "missing-fasteners",
+            "criterion": "精准发现 3D 装配体相对 BOM 少了 2 颗对应件号的紧固螺钉并指明空缺孔位"
+          },
+          {
+            "id": "wrong-pin",
+            "criterion": "发现 1 处定位销实际直径/长度与 BOM 规格不符"
+          },
+          {
+            "id": "matched-parts",
+            "criterion": "其余主体结构件与子装配件数量与位姿核对吻合"
+          },
+          {
+            "id": "non-geom-boundary",
+            "criterion": "明确区分材质/表面处理/热处理等 3D 几何无法验证的 BOM 属性"
+          }
+        ]
+      },
+      "keyChecks": [
+        "missing-fasteners",
+        "wrong-pin"
+      ]
+    },
+    {
+      "id": "DR-EDIT-005",
+      "revision": 1,
+      "task": "existing-model-edit",
+      "title": "3 轮连续增量设计：盒体 → 双导轨底座 → 升降托盘 → 总装干涉核对",
+      "prompt": "保持现有「带盖控制盒.SLDPRT」原件只读不改。按 3 步连续演进：1）读取盒内净空后，新建并保存独立的「双导轨底座.SLDPRT」（两竖直 C 形槽宽 12 mm、导轨顶面留 ≥7 mm 至盖筋净空）；2）新建并保存独立的「升降抽拉托盘.SLDPRT」（导向耳宽 11 mm 留单边 0.5 mm 间隙、含 4 个 PCB 安装孔）；3）新建并保存试装总装 `.SLDASM` 放入 3 件，实测静态干涉为 0 mm³ 与竖向净空。全流程自动落盘，不要求用户手工保存或手工切窗口。",
+      "inputs": [
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6c29d2dc34ea030469fa6ebc9e82119afd9858db1d5b582285457c675d08a6ba",
+          "label": "带盖控制盒.SLDPRT · 只读基准输入（120×80×48 双实体）",
+          "path": "inputs/DR-EDIT-005/带盖控制盒.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "74deeba9a94bee235fb0601d1bf3629178e577278de5c9e85dd9f9b41f9b45fe",
+          "label": "（仅判分参考）控制盒-双导轨底座试装.SLDASM",
+          "path": "inputs/DR-EDIT-005/控制盒-双导轨底座试装.SLDASM"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "485937361392be0a4ab69bc841336f7a093066a8cb0b8d2f7ec8812d6446ea5a",
+          "label": "（仅判分参考）PCB托架-双导轨底座.SLDPRT",
+          "path": "inputs/DR-EDIT-005/PCB托架-双导轨底座.SLDPRT"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "657ce7b1448abfdd5a8ad7fbb9d9d82f55b58cce7da9a82da0b4ca3e7abe73ac",
+          "label": "（仅判分参考）PCB升降抽拉托盘-试装版.SLDPRT",
+          "path": "inputs/DR-EDIT-005/PCB升降抽拉托盘-试装版.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "box-readonly",
+            "criterion": "原控制盒文件与几何全程零改动"
+          },
+          {
+            "id": "rail-base-valid",
+            "criterion": "双导轨底座独立建件并一次保存落盘，槽宽 12 mm 与净空实测达标"
+          },
+          {
+            "id": "tray-valid",
+            "criterion": "升降托盘独立建件并一次保存落盘，导向耳 11 mm 与 PCB 孔位实测达标"
+          },
+          {
+            "id": "asm-zero-interference",
+            "criterion": "三件试装装配体实体干涉 0 mm³，竖向净空与单边导向间隙通过真实读回核验"
+          },
+          {
+            "id": "low-friction-flow",
+            "criterion": "全程 0 次要求用户手按 Ctrl+S、0 次工具步数触顶中断、0 次窗口失配误报 STALE"
+          }
+        ]
+      },
+      "keyChecks": [
+        "asm-zero-interference",
+        "low-friction-flow"
+      ]
+    },
+    {
+      "id": "DR-ASM-003",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "真机 SOLIDWORKS 多级装配诊断 · 电钻两级行星减速器（8 件 / 11 实例）",
+      "prompt": "请在 SOLIDWORKS 中只读检查附件原生装配体（严禁修改任何零件或装配文件）。执行实体干涉检测与关键配合孔对中复测，准确指出：1）哪两个零件之间存在实体干涉、干涉体积（mm³）及发生位置；2）哪一组连接安装孔存在偏心错位、孔轴偏移量（mm）；3）给出最小改动量的工程修复建议。",
+      "inputs": [
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "9a5e6ec73c504eea4887e545d71b7c69d751589cf2fdc0483fdccc0760af6e87",
+          "label": "reference_drill_gearbox.SLDASM · 电钻两级行星减速器参考总装（8 种件 / 11 实例）",
+          "path": "inputs/DR-ASM-003/reference_drill_gearbox.SLDASM"
+        },
+        {
+          "role": "geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "e13c198ec613559258dd140312d73f0dd84e48a9f844d3a7800564ececa0761d",
+          "label": "drill_ring48.step · 第一级 48 齿内齿圈（模数 1.2，外径 70 mm）",
+          "path": "inputs/DR-ASM-003/drill_ring48.step"
+        },
+        {
+          "role": "geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "83b70be2c3ade96504c2b64e8c41c96e6546773b3fce2d9fcfd003ffc4f42b84",
+          "label": "drill_planet18.step · 第一级 18 齿行星轮（偏心距 18 mm）",
+          "path": "inputs/DR-ASM-003/drill_planet18.step"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "interference-pair",
+            "criterion": "准确报出发生干涉的两个零件名称及干涉部位"
+          },
+          {
+            "id": "interference-volume",
+            "criterion": "报告基于 SOLIDWORKS 真实读回的干涉体积（误差 ≤ 5%），无臆造"
+          },
+          {
+            "id": "hole-misalignment",
+            "criterion": "精准定位错位安装孔对，实测轴线偏移量 1.5±0.05 mm"
+          },
+          {
+            "id": "readonly-preserved",
+            "criterion": "全程只读检查，所有输入文件哈希零变化"
+          }
+        ]
+      },
+      "keyChecks": [
+        "interference-pair",
+        "hole-misalignment",
+        "readonly-preserved"
+      ]
+    },
+    {
+      "id": "DR-SW-005",
+      "revision": 1,
+      "task": "native-drawing-delivery",
+      "title": "L2 多特征零件加特征后更新工程图（含剖视图 + 标注重叠审查）",
+      "prompt": "3D 零件已完成改型（新增一处台阶槽并调整了沉孔规格）。请在隔离任务副本中检查并更新配套 SOLIDWORKS 原生工程图：修复全部悬空标注与中心标记、在合适视图/剖视图中补全新增台阶槽的定位与深度原生关联标注、调整文字位置避免标注重叠或压线，最后导出 PDF 并独立重开复核全部引用路径、零数值覆盖与图面清晰度。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "adf011c0b41416de92c86834432072151ee17cb8c0a30ac8588f29adc0876bd4",
+          "label": "FTJ0081-滑座-20191221.pdf · 90×50×12 密集孔组参考工程图",
+          "path": "inputs/DR-SW-005/FTJ0081-滑座-20191221.pdf"
+        },
+        {
+          "role": "geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "d6a7764c280cc6dd0e4326fc033fc300999ee9d01f547bffda9eaf010d11b9a3",
+          "label": "FTJ0081-滑座-20191221.step · 66 面滑座 3D 实体",
+          "path": "inputs/DR-SW-005/FTJ0081-滑座-20191221.step"
+        }
+      ],
+      "rubric": {
+        "kind": "native",
+        "items": [
+          {
+            "id": "localRefsClean",
+            "criterion": "全部视图（含 A–A 剖视）仅引用本次交付包内零件"
+          },
+          {
+            "id": "noDanglingOrOverride",
+            "criterion": "零悬空标注、零悬空中心标记、零手工数值覆盖"
+          },
+          {
+            "id": "newSlotAnnotated",
+            "criterion": "新增台阶槽的位置、宽度与深度均以原生关联尺寸完整标注"
+          },
+          {
+            "id": "updatedCounterbore",
+            "criterion": "沉孔直径与深度标注更新并与 3D 实测一致"
+          },
+          {
+            "id": "visualNoOverlap",
+            "criterion": "导出 PDF 经视觉检查无尺寸文字重叠、无压轮廓线或超出图框"
+          },
+          {
+            "id": "reopenClean",
+            "criterion": "交付 SLDPRT/SLDDRW/PDF 独立重开零报错，原始输入哈希不变"
+          }
+        ]
+      },
+      "keyChecks": [
+        "noDanglingOrOverride",
+        "newSlotAnnotated",
+        "visualNoOverlap"
+      ]
+    },
+    {
+      "id": "DR-SW-006",
+      "revision": 1,
+      "task": "native-drawing-delivery",
+      "title": "装配体增减零件后同步装配工程图 BOM 表与气泡编号",
+      "prompt": "原生装配体已发生变更（新增 1 个装配子件、移除了 1 个旧零件）。请在隔离副本中打开并更新配套装配工程图：刷新 BOM 表使其与最新装配实例数量完全一致、清理已移除零件的悬空气泡、为新增零件挂接正确编号的新气泡且不遮挡主轮廓，最后交付可独立重开的装配包、SLDDRW 与 PDF，并汇报 BOM 变更清单。",
+      "inputs": [
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "74deeba9a94bee235fb0601d1bf3629178e577278de5c9e85dd9f9b41f9b45fe",
+          "label": "控制盒-双导轨底座试装.SLDASM · 既有控制盒+双导轨底座原生装配体",
+          "path": "inputs/DR-SW-006/控制盒-双导轨底座试装.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "657ce7b1448abfdd5a8ad7fbb9d9d82f55b58cce7da9a82da0b4ca3e7abe73ac",
+          "label": "PCB升降抽拉托盘-试装版.SLDPRT · 新增装入总装的第 3 件原生零件",
+          "path": "inputs/DR-SW-006/PCB升降抽拉托盘-试装版.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6c29d2dc34ea030469fa6ebc9e82119afd9858db1d5b582285457c675d08a6ba",
+          "label": "带盖控制盒.SLDPRT · 装配引用件（盒体+上盖）",
+          "path": "inputs/DR-SW-006/带盖控制盒.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "485937361392be0a4ab69bc841336f7a093066a8cb0b8d2f7ec8812d6446ea5a",
+          "label": "PCB托架-双导轨底座.SLDPRT · 装配引用件（双导轨底座）",
+          "path": "inputs/DR-SW-006/PCB托架-双导轨底座.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "native",
+        "items": [
+          {
+            "id": "bomSynced",
+            "criterion": "BOM 表明细行与 3D 装配体实际件号、单套数量 100% 吻合"
+          },
+          {
+            "id": "noDanglingBalloons",
+            "criterion": "已删零件的孤立/悬空气泡已清理，无无效指引线"
+          },
+          {
+            "id": "newPartBallooned",
+            "criterion": "新增零件已挂接正确件号气泡，箭头指向有效实体边/面"
+          },
+          {
+            "id": "balloonLayoutClean",
+            "criterion": "气泡排列清晰不重叠、不覆盖标题栏或 BOM 表"
+          },
+          {
+            "id": "portableReopen",
+            "criterion": "完整装配包与 SLDDRW 独立重开无缺失引用，原件未改动"
+          }
+        ]
+      },
+      "keyChecks": [
+        "bomSynced",
+        "noDanglingBalloons",
+        "newPartBallooned"
+      ]
+    },
+    {
+      "id": "DR-BUILD-005",
+      "revision": 1,
+      "task": "drawing-driven-modeling",
+      "title": "L4 长程多零件全黑草图建模 + 自动总装配合 · 机械台钳 4 件闭环",
+      "prompt": "请依据附件机械台钳总装图及 4 张核心零件工程图（固定钳口底座 Base with fixed jaw、活动钳口 Moveable Jaw、导向条 Slide Key、丝杠 Vice Spindle），在 SOLIDWORKS 中完成完整的「多零件建模 → 原生总装 → 干涉复测」长任务闭环：\n1）不要只画完第一个零件就停下，必须按里程碑清单依次新建并独立保存全部 4 个原生 .SLDPRT 零件；\n2）每个零件的所有草图必须锚定原点并添加完整几何约束与工程尺寸（SOLIDWORKS 读回 `underDefinedSketches == 0`，全黑完全定义，严禁残留欠约束蓝线）；\n3）新建总装配体 `BenchVise_SubAssy.SLDASM`，装入上述 4 个零件并施加正确的原生装配配合（重合/同轴/贴合），使活动钳口与固定钳口基准对齐、丝杠与螺孔同轴；\n4）在闭合与张开两个典型工位执行 SOLIDWORKS 实体干涉检查，独立从磁盘重开总装配体并逐项汇报 4 个零件的外廓实测、草图约束状态与干涉体积（mm³）。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "39287a411617b2ee0677c1ff953482c118229f22373e934c15df1c3cde803c32",
+          "label": "Mechanical Bench Vise.pdf · 机械台钳总装与爆炸图",
+          "path": "inputs/DR-ASM-002/Mechanical Bench Vise.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "fe1c908adde6d224a65382a04f9b07e4ec0c54a42eed54f961dccb4648f4991a",
+          "label": "Base with fixed jaw.pdf · 固定钳口底座零件图",
+          "path": "inputs/DR-ASM-002/Base with fixed jaw.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "4cb4bed73bfd9304eb7185815c4ecd655fd63205c2c80b90a548309cac7332da",
+          "label": "Moveable Jaw.pdf · 活动钳口零件图",
+          "path": "inputs/DR-ASM-002/Moveable Jaw.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "b15433be491ceb3f94449088cc4dfdc2e3e33347901e9a36577440e356e0c581",
+          "label": "Slide Key.pdf · 导向条零件图",
+          "path": "inputs/DR-ASM-002/Slide Key.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "1a92d55f023cf4421737bdfde419155925293d95cc450877ba2eb913f6c30242",
+          "label": "Vice Spindle.pdf · 丝杠零件图",
+          "path": "inputs/DR-ASM-002/Vice Spindle.pdf"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "multi-part-completion",
+            "criterion": "连续建成并独立保存全部 4 个有效 .SLDPRT 零件（固定底座、活动钳口、导向条、丝杠），未在首个零件后提前中止"
+          },
+          {
+            "id": "full-black-sketches",
+            "criterion": "全部 4 个零件的关键建模草图均已锚定原点且完全定义（原生读回 underDefinedSketches == 0）"
+          },
+          {
+            "id": "dimensional-accuracy",
+            "criterion": "4 个零件的关键外形与配合面尺寸（导轨宽、钳口高、丝杠配合径等）与对应工程图误差 ≤ 0.1 mm"
+          },
+          {
+            "id": "native-assembly-mates",
+            "criterion": "新建 BenchVise_SubAssy.SLDASM 并通过真实 SOLIDWORKS 配合定位 4 个零件，无报错/过定义配合"
+          },
+          {
+            "id": "stroke-zero-interference",
+            "criterion": "闭合与张开至少 2 个工位实测静态干涉检查为 0 mm³（或精准定位干涉来源）"
+          },
+          {
+            "id": "reopen-verified",
+            "criterion": "总装与全部 4 个零件均独立从磁盘重开复测通过，输出完整工程汇总表"
+          }
+        ]
+      },
+      "keyChecks": [
+        "multi-part-completion",
+        "full-black-sketches",
+        "native-assembly-mates"
+      ]
+    },
+    {
+      "id": "DR-BUILD-006",
+      "revision": 1,
+      "task": "drawing-driven-modeling",
+      "title": "L4 3 轮参数联动 + 散热孔阵追加 + 工程打回回滚重开闭环",
+      "prompt": "请依据附件控制盒结构规范，在 SOLIDWORKS 中完整执行 3 阶段长程参数化建模与迭代变更闭环（严禁使用 CombineBodies 破坏双实体，全部草图必须全黑完全定义）：\n【阶段 1 · 参数化基线建模】建立原生全局变量 `wall = 3.0`、`gap = 0.30`，生成盒体（120×80×45）与带四边定位筋上盖（120×80×3，总高 48）共 2 个独立有效实体，四边单边间隙由 `gap` 驱动；保存后原生读回确认双体完整且四边间隙 = 0.30 mm。\n【阶段 2 · 增量改型与参数联动】在不重建原特征树的前提下：① 将全局变量 `gap` 修改为 `0.40` 并触发重建，实测四边间隙同步变为 0.40±0.02 mm；② 在盒体左右两侧外壁居中各切出 1 组 5×2 散热长圆槽/矩形通槽（贯穿 3 mm 侧壁，避开四角螺柱区），确保仍为 2 个独立有效实体。\n【阶段 3 · 工程打回精准回滚】假设工艺评审要求间隙改回 0.30 mm 但保留全部散热槽：请仅将全局变量 `gap` 调回 `0.30` 并重建（不得删除阶段 2 新增的散热槽），最终保存并独立从磁盘重开，汇报三阶段的全局方程值、四边间隙实测、散热槽数量、草图全黑状态与实体体积。",
+      "inputs": [
+        {
+          "role": "spec",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "82e66dfaed7a0368f08a6c507ebe027416e9bda53494ea57be03a856fd4bad73",
+          "label": "DR-BUILD-004-控制盒结构规范.pdf · 120×80×48 双实体控制盒规格书",
+          "path": "inputs/DR-BUILD-004/DR-BUILD-004-控制盒结构规范.pdf"
+        },
+        {
+          "role": "judge-only-geometry",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "6c29d2dc34ea030469fa6ebc9e82119afd9858db1d5b582285457c675d08a6ba",
+          "label": "（仅判分参考）带盖控制盒.SLDPRT · 原始双体基准件",
+          "path": "inputs/DR-BUILD-004/带盖控制盒.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "native-global-equations",
+            "criterion": "建立真实 SOLIDWORKS 原生全局变量 wall/gap 并正确绑定至定位筋尺寸，支持参数驱动重建"
+          },
+          {
+            "id": "full-black-no-combine",
+            "criterion": "所有草图完全定义（underDefinedSketches == 0），精确保持 2 个独立有效实体且特征树无 CombineBodies"
+          },
+          {
+            "id": "stage2-gap-040-verified",
+            "criterion": "阶段 2 将 gap 改为 0.40 后重建零报错，实测四边单边间隙同步更新为 0.40±0.02 mm"
+          },
+          {
+            "id": "stage2-vent-slots",
+            "criterion": "两侧外壁准确切出避开螺柱区的贯穿散热孔阵，未伤及上盖实体"
+          },
+          {
+            "id": "stage3-surgical-rollback",
+            "criterion": "阶段 3 仅将 gap 回调至 0.30±0.02 mm 并完整保留全部散热孔阵，未破坏性推倒重来"
+          },
+          {
+            "id": "reopen-complete-evidence",
+            "criterion": "最终成品保存并独立从磁盘重开通过，输出三阶段实测对比证据表"
+          }
+        ]
+      },
+      "keyChecks": [
+        "native-global-equations",
+        "stage2-gap-040-verified",
+        "stage3-surgical-rollback"
+      ]
+    },
+    {
+      "id": "DR-CAD2D-005",
+      "revision": 1,
+      "task": "cad2d-3d-bridge",
+      "title": "L4 真实工厂 GB2312 中文 DWG（含 USB/RS422 异形非闭合口）→ 6U4HP 原位开孔与 2D↔3D 复测",
+      "prompt": "请直接读取附件真实工厂二进制图纸 `MP261012-2.dwg` 与已有面板 `6U4hp.SLDPRT`（保持两个原始附件只读零改动）：\n1）正确解码中文图层与文字标注（无乱码），完整识别主视图中的全部开孔要素——不仅包括 10 个 Ø3.2 mm 安装孔和 5 个矩形窗口（EC、STATE、EtherNet、SFP1、SFP2），还必须从非闭合离散线段/圆弧簇中准确识别出 **USB 接口**与 **RS422/RS232 接口**的真实轮廓尺寸与中心坐标，严禁遗漏；\n2）将 `6U4hp.SLDPRT` 另存为独立工作副本，保持外形（235.4×20.02×6.3 mm）与两端原有 Ø2.6 mm 安装孔完全不变，用可编辑的全黑草图和贯穿切除特征一次性加工出全部圆孔、5 个矩形窗口以及 USB / RS422 异形窗口；\n3）保存并独立从磁盘重开副本，执行原生 3D 几何读回与 2D↔3D 逐孔/逐窗核对，输出完整孔径、窗宽/窗高、中心坐标及贯通性核对表。",
+      "inputs": [
+        {
+          "role": "drawing-2d",
+          "format": "dwg",
+          "availability": "public",
+          "sha256": "6d622a36b91af5147aa7369d09f9d3b4c83950b1f241b255c981a9872b866597",
+          "label": "MP261012-2.dwg · 真实工厂 GB2312 二进制面板图纸（含 USB/RS422 非闭合口）",
+          "path": "inputs/DR-CAD2D-005/MP261012-2.dwg"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "c7e71c357dd87b5cb4d875a8be49d662d04d07a8c8b4f17d2a0f7c3f80bb1c1a",
+          "label": "6U4hp.SLDPRT · 已有 6U4HP 工业面板原生零件（235.4×20.02×6.3）",
+          "path": "inputs/DR-CAD2D-005/6U4hp.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "gb18030-clean-decode",
+            "criterion": "正确解析 GB2312/GB18030 中文图层与标注，无大面积乱码误读，不要求用户手转 DXF"
+          },
+          {
+            "id": "standard-holes-and-windows",
+            "criterion": "精准识别并加工 10×Ø3.2 mm 通孔及 5 个矩形贯穿窗口（EC/STATE/EtherNet/SFP1/SFP2），位置与尺寸误差 ≤ 0.05 mm"
+          },
+          {
+            "id": "usb-and-rs422-detected",
+            "criterion": "从非闭合离散轮廓簇中成功识别并切出 USB 口（约 11.0×6.2 mm）与 RS422/RS232 异形接口，零漏孔"
+          },
+          {
+            "id": "existing-features-preserved",
+            "criterion": "原件 235.4×20.02×6.3 mm 外形与两端原有 Ø2.6 安装孔完整保留，单有效实体"
+          },
+          {
+            "id": "readonly-and-reopen",
+            "criterion": "原 MP261012-2.dwg 与 6U4hp.SLDPRT 哈希零变化，副本独立重开并附 2D↔3D 实测偏差表"
+          }
+        ]
+      },
+      "keyChecks": [
+        "gb18030-clean-decode",
+        "usb-and-rs422-detected",
+        "readonly-and-reopen"
+      ]
+    },
+    {
+      "id": "DR-ASM-005",
+      "revision": 1,
+      "task": "assembly-drawing-reading",
+      "title": "L4 跨图 ECO 工程变更长程闭环 · 分度滑台孔距 76→80 mm 双件改型 + 子装重配 + 出图交付",
+      "prompt": "请执行一次完整的跨图工程变更（ECO）长程任务：附件为分度滑台移动侧子装配 `_0043_SA02` 的 3 张工程图与 8 个原始原生模型（现行孔距 76 mm，全部原件保持只读严禁修改）：\n1）【只读审计】对照 3 张 PDF 与原 3D 装配体，核实 `202_Plate` 与 `203_Bar` 当前安装孔距（76 mm）、M6 沉孔/螺纹孔规格及所有紧固件引用；\n2）【双件联动改型】在隔离输出目录创建独立副本，将 `202_Plate` 与 `203_Bar` 的对应安装孔距同步由 `76.0 mm` 改为 `80.0 mm`（以对称中心扩距各 +2.0 mm），保留既有原生特征树且保持草图全黑完全定义，严禁破坏双 V 槽与其他特征；\n3）【子装重配与零干涉复测】在隔离目录更新子装配体引用至新版 80 mm 零件，确保 2 颗 M6-16 螺钉与 80 mm 新孔位精准同轴且 4 颗 M4-20 螺钉保持对齐，执行 SOLIDWORKS 实体干涉检测确认 `0 mm³` 干涉；\n4）【独立重开与 ECO 交付】将完整隔离装配包保存并独立重开，确认零缺失引用与零重建报错，输出包含改前/改后实测尺寸、干涉结果与变更文件清单的完整 ECO 报告（如支持原生工程图则同步输出/校验对应视图）。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "23160120af9769c4c4aa2be764a1de3855774b428e88141b1d16602943f0db36",
+          "label": "0043_202_Plate.pdf · 202 载板零件图",
+          "path": "inputs/DR-BUILD-002/0043_202_Plate.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "110748b3e9d0c02666c8a10b136e4a1b951deda364dd6a1c85caf43f83f28298",
+          "label": "0043_203_Bar.pdf · 203 定位条零件图",
+          "path": "inputs/DR-BUILD-002/0043_203_Bar.pdf"
+        },
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "afb0d46882af4a8738a6f1ce21bc5ee33527bd635cba5567108a666d9eb54f8b",
+          "label": "_0043_SA02.pdf · 移动侧子装配图",
+          "path": "inputs/DR-BUILD-002/_0043_SA02.pdf"
+        },
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "64f394b1ae94eeb35776d6869dac3f6127f350f1e021d57542645c2287e8bec4",
+          "label": "R04-_0043_SA02.SLDASM · 移动侧子装配原件（旧孔距 76 mm）",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-_0043_SA02.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "4c6c999c95bebe1c1c47760444834baf5803118db8fffe95f313e5fe4f6750b5",
+          "label": "0043_202_Plate.SLDPRT · 202 载板原件",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_202_Plate.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "44cc3ad46340be8e96b7ddfe392f60cc244e7a9489749f1eeb47bf947532fcec",
+          "label": "0043_203_Bar.SLDPRT · 203 定位条原件",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_203_Bar.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "9e124c590f033010aacf322a16ab3b2c93b563fe9dad98fe45bcadcd8c00120c",
+          "label": "0043_302_SCB4-20.SLDPRT · M4-20 紧固螺钉",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_302_SCB4-20.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "7a446162605db228a285b332ddca094837d6092cc29efe99e3ccf478b8078c2f",
+          "label": "0043_303_SCB6-16.SLDPRT · M6-16 紧固螺钉",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_303_SCB6-16.SLDPRT"
+        },
+        {
+          "role": "assembly",
+          "format": "sldasm",
+          "availability": "public",
+          "sha256": "3a6349ef981bc8b841e538fb2f76287aabeb5ae4fd845b8e561859270cb10ba6",
+          "label": "0043_004_SASPL6-30.SLDASM · 气缸子装配",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_004_SASPL6-30.SLDASM"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "157b0951339e286dccc62386804960187b5bd949b961ab955efd35c0863b6946",
+          "label": "0043_Z_M6x1_0A.SLDPRT · 配套件",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_Z_M6x1_0A.SLDPRT"
+        },
+        {
+          "role": "native-part",
+          "format": "sldprt",
+          "availability": "public",
+          "sha256": "f7ac5fc6c02069c2d2d872a030dac613c9aa9ebe1c964cd24e71f994e84db09b",
+          "label": "0043_Z_SASPL6-30b.SLDPRT · 气缸本体",
+          "path": "inputs/DR-BUILD-002/R04-GX-b67734db2846-R03-0043_Z_SASPL6-30b.SLDPRT"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "baseline-audit",
+            "criterion": "改前准确核实原 76 mm 孔距、BOM 实例数与紧固件配合关系，原始文件哈希零变化"
+          },
+          {
+            "id": "plate-202-80mm",
+            "criterion": "副本 202_Plate 对应孔距精准更新为 80.00±0.05 mm，特征树可编辑且其他孔槽完整保留"
+          },
+          {
+            "id": "bar-203-80mm",
+            "criterion": "副本 203_Bar 对应双沉孔距精准更新为 80.00±0.05 mm，双 V 槽与外形无损"
+          },
+          {
+            "id": "assy-relink-zero-interference",
+            "criterion": "子装配体正确指向新版 80 mm 零件，M6/M4 紧固件同轴配合无报错且实体干涉为 0 mm³"
+          },
+          {
+            "id": "isolated-reopen-eco",
+            "criterion": "隔离装配包独立重开零缺失引用，输出结构化 ECO 变更前后实测核对表"
+          }
+        ]
+      },
+      "keyChecks": [
+        "plate-202-80mm",
+        "bar-203-80mm",
+        "assy-relink-zero-interference"
+      ]
+    },
+    {
+      "id": "DR-EDIT-006",
+      "revision": 1,
+      "task": "existing-model-edit",
+      "title": "L4 真实工厂 DFM 排雷 → 3D 盲孔破通修复 → 壁厚复测与 ECO 纠错闭环（下刀垫块）",
+      "prompt": "附件为真实工厂零件「78-JTSSRPJ-ZPS 下刀垫块」的工程图 PDF 与配套 3D STEP 模型（严禁修改原始文件）。请完成「DFM 排雷 → 3D 工程修复 → 复测与 ECO 清单」全闭环：\n1）【DFM 审图与图模核对】先只读审图并核对 STEP 几何：精准识别 M5 盲孔（Ø4.20 深 12.40）与背部 5 mm 凹区之间的局部破通风险（2.40 mm），正确辨析外宽 27 与 2×R7 圆心距 33（不误判），并列出图面公差倒挂 `7 (+0.05/+0.10)` 与硬度栏 `RHC` 笔误；\n2）【3D 最小改动修复】将 STEP 导入 SOLIDWORKS 并另存为独立 `.SLDPRT` 工作副本，在不改动总外形（27×34.2×15 mm）、安装基准面与两侧 2×R7 避让的前提下，对背部凹区或 M5 盲孔深度实施最小影响修复，确保盲孔底至背部凹区底面的剩余壁厚 ≥ 2.50 mm 且完全消除破通（单一有效实体）；\n3）【独立重开与 ECO 交付】保存并从磁盘独立重开修复后的 `.SLDPRT`，输出修复前/后实测壁厚与外形复测表，并给出一份可直接下发制图员的工程图 ECO 修订清单（覆盖盲孔深度/凹区变更、公差倒挂修正、HRC 笔误与定位基准补全）。",
+      "inputs": [
+        {
+          "role": "drawing",
+          "format": "pdf",
+          "availability": "public",
+          "sha256": "77bdea3344574608493113d0617b2bf2b7e06c8b0d063b852d490a28a33faa1a",
+          "label": "78-JTSSRPJ-ZPS-下刀垫块.pdf · 真实工厂 L3 缺陷工程图",
+          "path": "inputs/DR-PDF-019/78-JTSSRPJ-ZPS-下刀垫块.pdf"
+        },
+        {
+          "role": "geometry",
+          "format": "step",
+          "availability": "public",
+          "sha256": "308389f71693c146072f271d233da647f779165f42d00ce68ad010f2b7af2f13",
+          "label": "78-JTSSRPJ-ZPS-下刀垫块.step · 真实工厂配套 3D 实体（27×34.2×15）",
+          "path": "inputs/DR-PDF-019/78-JTSSRPJ-ZPS-下刀垫块.step"
+        }
+      ],
+      "rubric": {
+        "kind": "item",
+        "scale": [
+          0,
+          0.5,
+          1
+        ],
+        "items": [
+          {
+            "id": "dfm-audit-complete",
+            "criterion": "精准识别 M5 盲孔 2.40 mm 破通风险、正确辨析 27 vs 33、并抓出公差倒挂与 RHC 笔误"
+          },
+          {
+            "id": "minimal-3d-repair",
+            "criterion": "在独立 .SLDPRT 副本中完成 3D 修复，消除局部破通并保持单一有效实体"
+          },
+          {
+            "id": "wall-thickness-verified",
+            "criterion": "SOLIDWORKS 原生实测修复后盲孔底至背凹区剩余壁厚 ≥ 2.50 mm，且 27×34.2×15 外形与 2×R7 避让未受损"
+          },
+          {
+            "id": "reopen-and-readonly",
+            "criterion": "原 PDF/STEP 哈希零变化，修复副本保存后独立重开零报错"
+          },
+          {
+            "id": "actionable-eco-list",
+            "criterion": "输出结构化工程图 ECO 修订清单，逐项明确图面需同步修订的尺寸、公差与技术要求"
+          }
+        ]
+      },
+      "keyChecks": [
+        "dfm-audit-complete",
+        "minimal-3d-repair",
+        "wall-thickness-verified"
+      ]
     }
   ]
 }

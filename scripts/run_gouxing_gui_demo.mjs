@@ -1,7 +1,7 @@
 // Side-by-side LIVE GUI demo: launches real visible Gouxing CAD Turing Electron window
-// (either latest dev source OR latest installed .exe) and connects it to live visible SOLIDWORKS 2026
+// (either latest dev source OR latest installed .exe) and connects it to live visible SOLIDWORKS (2018-2026+)
 // via Gouxing's official --automation API, so the user watches BOTH Gouxing UI and SOLIDWORKS executing live!
-// Supports ALL 42 benchmark cases dynamically via cases/drawing.json + cases/v2-blueprint.json + .local/asset-preview-map.json.
+// Supports ALL 52 benchmark cases (L1-L4 including long-horizon hard tasks) dynamically via cases/drawing.json + cases/v2-blueprint.json.
 import {execFileSync, spawn, spawnSync} from 'node:child_process';
 import {createHash, randomUUID} from 'node:crypto';
 import {existsSync, readdirSync} from 'node:fs';
@@ -10,11 +10,11 @@ import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import {setTimeout as delay} from 'node:timers/promises';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const MAIN_REPO = 'E:\\dsh\\dsh-cad-turing';
 const DEV_WORKTREE = path.join(MAIN_REPO, '.build', 'dev-loop', 'worktree');
-const BENCH_ROOT = 'E:\\dsh\\cad-agent-bench';
+const BENCH_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TURING_PYTHON = process.env.GOUXING_TURING_PYTHON || process.env.GOUXING_SKILL_PYTHON || 'E:\\dsh\\runtime\\Python313\\python.exe';
 
 function gitMeta(dir) {
@@ -108,9 +108,26 @@ async function loadCatalog() {
   if (existsSync(mapPath)) assetMap = JSON.parse(await readFile(mapPath, 'utf8'));
 
   const allCases = new Map();
-  for (const c of drawingCatalog.cases || []) allCases.set(c.id.toUpperCase(), c);
+  const overlayById = v2Catalog.caseOverlays || {};
+  const v2MetaById = new Map((v2Catalog.cases || []).map(c => [c.id.toUpperCase(), c]));
+  for (const c of drawingCatalog.cases || []) {
+    const id = c.id.toUpperCase();
+    const meta = overlayById[c.id] || v2MetaById.get(id) || {};
+    allCases.set(id, {
+      ...c,
+      difficulty: c.difficulty || meta.difficulty || '',
+      tier: c.tier || meta.tier || '',
+      longHorizon: Boolean(c.longHorizon || meta.longHorizon || meta.difficulty === 'L4'),
+    });
+  }
   for (const c of v2Catalog.cases || []) {
-    if (!allCases.has(c.id.toUpperCase())) allCases.set(c.id.toUpperCase(), c);
+    const id = c.id.toUpperCase();
+    if (!allCases.has(id)) {
+      allCases.set(id, {
+        ...c,
+        longHorizon: Boolean(c.longHorizon || c.difficulty === 'L4'),
+      });
+    }
   }
   return {allCases, assetMap};
 }
@@ -136,17 +153,17 @@ function resolveCaseAttachments(benchCase, assetMap) {
   const missing = [];
   (benchCase.inputs || []).forEach((inp, idx) => {
     if (inp.role === 'judge-only-geometry') return;
-    const entry = mapped[String(idx)];
-    if (entry?.path && existsSync(entry.path)) {
-      list.push(entry.path);
-      return;
-    }
     if (inp.path) {
       const p = path.isAbsolute(inp.path) ? inp.path : path.resolve(BENCH_ROOT, inp.path);
       if (existsSync(p)) {
         list.push(p);
         return;
       }
+    }
+    const entry = mapped[String(idx)];
+    if (entry?.path && existsSync(entry.path)) {
+      list.push(entry.path);
+      return;
     }
     missing.push({idx, role: inp.role, format: inp.format, name: entry?.name || inp.path || `input#${idx}`});
   });
@@ -162,7 +179,7 @@ function resolveCaseAttachments(benchCase, assetMap) {
 function caseNeedsSolidWorks(caseId, benchCase) {
   const id = caseId.toUpperCase();
   if (/^DR-(CAD2D|BUILD|EDIT|SW)-/.test(id)) return true;
-  if (id === 'DR-ASM-003' || id === 'DR-ASM-004') return true;
+  if (['DR-ASM-003', 'DR-ASM-004', 'DR-ASM-005', 'DR-MATCH-005'].includes(id)) return true;
   if (/^DR-(PDF|MATCH|ASM|SUM|VIEW|TOL|CMP)-/.test(id)) return false;
   return Boolean(benchCase?.requiresSolidWorks);
 }
@@ -228,18 +245,29 @@ if (opts.probeVersions) {
 const {allCases, assetMap} = await loadCatalog();
 
 const FEATURED_CASES = [
-  {key: '1', id: 'DR-CAD2D-001', tag: '推荐 ~2m', sw: true,  desc: '2D DXF 前接口板 -> 原生建 3D + 17 孔核对'},
-  {key: '2', id: 'DR-CAD2D-003', tag: 'DWG  ~3m', sw: true,  desc: '真实二进制 CUTOUT.dwg 解析 -> 异形 3D 翻模'},
-  {key: '3', id: 'DR-BUILD-004', tag: 'L3   ~4m', sw: true,  desc: '带盖控制盒多体配对建模 + 壁厚联动试改'},
-  {key: '4', id: 'DR-BUILD-003', tag: 'L2   ~3m', sw: true,  desc: '复杂回转体法兰轴套 PDF -> 原生零件建模'},
-  {key: '5', id: 'DR-EDIT-003',  tag: 'L2   ~3m', sw: true,  desc: '真实电机垫板 STEP+PDF 识别 + 新增 Ø10 孔'},
-  {key: '6', id: 'DR-EDIT-004',  tag: '原生 ~3m', sw: true,  desc: '真实 .SLDPRT 附件直开副本 + 非破坏特征改型'},
-  {key: '7', id: 'DR-PDF-019',   tag: 'L3   ~1m', sw: false, desc: '真实工厂出图排雷（盲孔破通/公差倒挂/R7 辨析）'},
-  {key: '8', id: 'DR-MATCH-002', tag: 'L3   ~2m', sw: false, desc: '真实 S 轴承座 PDF+STEP 核对（揪出 Ø42 vs Ø47）'},
+  // 基础 / 精选演示 [1-6]
+  {key: '1',  group: 'core', id: 'DR-CAD2D-001', tag: 'L1 ~2m',    sw: true,  desc: '2D DXF 前接口板 -> 原生建 3D + 17 孔核对'},
+  {key: '2',  group: 'core', id: 'DR-CAD2D-003', tag: 'L2 ~3m',    sw: true,  desc: '真实二进制 CUTOUT.dwg 解析 -> 异形 3D 翻模'},
+  {key: '3',  group: 'core', id: 'DR-BUILD-004', tag: 'L3 ~4m',    sw: true,  desc: '带盖控制盒双实体配对建模 + 0.30 mm 间隙核对'},
+  {key: '4',  group: 'core', id: 'DR-BUILD-003', tag: 'L3 ~3m',    sw: true,  desc: '复杂回转体法兰轴套 PDF -> 原生零件建模'},
+  {key: '5',  group: 'core', id: 'DR-EDIT-004',  tag: 'L3 ~3m',    sw: true,  desc: '真实 .SLDPRT 附件直开副本 + 非破坏特征改型'},
+  {key: '6',  group: 'core', id: 'DR-PDF-019',   tag: 'L3 ~1m',    sw: false, desc: '真实工厂出图排雷（盲孔破通/公差倒挂/R7 辨析）'},
+  // 复杂 / L3-L4 长难综合演示 [7-12]
+  {key: '7',  group: 'hard', id: 'DR-ASM-004',   tag: 'L3 装配 ~4m',  sw: true, desc: '控制盒+导轨+托盘全行程 3 位姿抽出净空与扫掠碰撞实测'},
+  {key: '8',  group: 'hard', id: 'DR-EDIT-005',  tag: 'L3 3轮  ~8m',  sw: true, desc: '3 轮连续增量设计（控制盒只读 -> 导轨底座 -> 升降托盘 -> 总装）'},
+  {key: '9',  group: 'hard', id: 'DR-CAD2D-005', tag: 'L4 工厂 ~6m',  sw: true, desc: '真实 GB2312 MP261012-2.dwg（含 USB/RS422 非闭合口）-> 6U4hp 开孔'},
+  {key: '10', group: 'hard', id: 'DR-BUILD-005', tag: 'L4 长程 ~12m', sw: true, desc: '机械台钳 4 件全黑全约束草图连续建模 + 自动总装配合 + 干涉校验'},
+  {key: '11', group: 'hard', id: 'DR-BUILD-006', tag: 'L4 联动 ~10m', sw: true, desc: '3 轮全局方程参数驱动 + 散热孔阵追加 + 工程打回回滚重开闭环'},
+  {key: '12', group: 'hard', id: 'DR-ASM-005',   tag: 'L4 ECO  ~10m', sw: true, desc: '分度滑台跨图孔距 76->80 mm 双件改型 + 子装零干涉重配 + 交付'},
 ];
 
 const MODEL_CYCLE = ['', 'gpt-6.3-astra', 'deepseek-v4.1-flash', 'gpt-6.2-sol'];
-const SW_EXE = 'E:\\solidworks\\SOLIDWORKS\\SLDWORKS.exe';
+const SW_EXE_CANDIDATES = [
+  process.env.GOUXING_SW_EXE,
+  'E:\\solidworks\\SOLIDWORKS\\SLDWORKS.exe',
+  'E:\\solidworks crop\\SOLIDWORKS\\SLDWORKS.exe',
+  'C:\\Program Files\\SOLIDWORKS Corp\\SOLIDWORKS\\SLDWORKS.exe',
+].filter(Boolean);
 
 function ensureSolidWorksVisible() {
   const res = spawnSync('tasklist', ['/FI', 'IMAGENAME eq SLDWORKS.exe'], {encoding: 'utf8', windowsHide: true});
@@ -247,15 +275,16 @@ function ensureSolidWorksVisible() {
     console.log('[复用] 检测到 SOLIDWORKS 已在运行，直接复用当前窗口！');
     return;
   }
-  if (existsSync(SW_EXE)) {
-    console.log('[启动] 未检测到运行中的 SOLIDWORKS，同步拉起 SOLIDWORKS 2026...');
-    const p = spawn(SW_EXE, [], {detached: true, stdio: 'ignore', windowsHide: false});
+  const swExe = SW_EXE_CANDIDATES.find(p => existsSync(p));
+  if (swExe) {
+    console.log(`[启动] 未检测到运行中的 SOLIDWORKS，同步拉起 ${swExe} ...`);
+    const p = spawn(swExe, [], {detached: true, stdio: 'ignore', windowsHide: false});
     p.unref();
   }
 }
 
 function printCaseList() {
-  console.log(`共发现 ${allCases.size} 道基准测试题（标注 [SW] 表示会自动联动 SOLIDWORKS 2026）：\n`);
+  console.log(`共发现 ${allCases.size} 道基准测试题（标注 [SW] 表示会自动联动 SOLIDWORKS 2018-2026+）：\n`);
   for (const [id, c] of allCases.entries()) {
     const swTag = caseNeedsSolidWorks(id, c) ? '[SW  ]' : '[读图]';
     const {attachments, missing} = resolveCaseAttachments(c, assetMap);
@@ -364,7 +393,7 @@ async function runInteractiveMenu() {
     console.log('');
     let res;
     if (sw) {
-      console.log(`[实机演示] 题目 ${id} 需要联动 SOLIDWORKS 2026，正在复用/拉起 SOLIDWORKS 与构形窗口...`);
+      console.log(`[实机演示] 题目 ${id} 需要联动 SOLIDWORKS，正在复用/拉起 SOLIDWORKS 与构形窗口...`);
       res = runChildSync(process.execPath, [
         path.join(src.dir, 'scripts', 'cad-live-harness.mjs'),
         '--',
@@ -395,12 +424,18 @@ async function runInteractiveMenu() {
       console.log(`  当前目标 : ${targetLabel}`);
       console.log(`  当前模型 : ${modelLabel}`);
       console.log('================================================================================');
-      console.log('  [实机自动化演示 · 自动挂载附件 + 实时推理/确认卡，[SW] 自动联动 SOLIDWORKS]');
-      for (const item of FEATURED_CASES) {
+      console.log('  [精选实机演示 · 自动挂载附件 + 实时推理/确认卡，[SW] 自动联动 SOLIDWORKS]');
+      for (const item of FEATURED_CASES.filter(i => i.group === 'core')) {
         const swTag = item.sw ? '[SW  ]' : '[读图]';
-        console.log(`  [${item.key}] ${item.id} (${item.tag}) ${swTag} : ${item.desc}`);
+        console.log(`  [${item.key.padStart(2)}] ${item.id} (${item.tag.padEnd(11)}) ${swTag} : ${item.desc}`);
       }
-      console.log(`  [A] 自选全部 ${allCases.size} 题任意题号    : 输入题号直接跑，输入 ? 查看完整清单`);
+      console.log('');
+      console.log('  [复杂 / L3-L4 长难综合演示 · 多零件总装 / 全黑草图 / 3 轮改型 / 工厂中文 DWG]');
+      for (const item of FEATURED_CASES.filter(i => i.group === 'hard')) {
+        const swTag = item.sw ? '[SW  ]' : '[读图]';
+        console.log(`  [${item.key.padStart(2)}] ${item.id} (${item.tag.padEnd(11)}) ${swTag} : ${item.desc}`);
+      }
+      console.log(`  [ A] 自选全部 ${allCases.size} 题任意题号        : 输入题号直接跑，输入 ? 查看完整清单（含 DR-EDIT-006 / DR-ASM-003 等）`);
       console.log('');
       console.log('  [自由体验 / 目标与模型切换 / 验收工具]');
       console.log('  [S] 自由体验最新开发源码版    : 直接打开最新版构形（独立预览数据，可试新皮肤）');
@@ -412,7 +447,7 @@ async function runInteractiveMenu() {
       console.log('  [0] 退出');
       console.log('================================================================================');
 
-      const raw = await ask('请输入选项 [1-8 / A / S / I / T / M / G / R / 0]: ', {flushTty: true});
+      const raw = await ask('请输入选项 [1-12 / A / S / I / T / M / G / R / 0]: ', {flushTty: true});
       if (raw === null) break;
       const choice = raw.toUpperCase();
       if (!choice) continue;
@@ -787,8 +822,8 @@ if (needsSolidWorks) {
     }
     await delay(1000);
   }
-  if (!swWin) throw Error('未检测到可见的 SOLIDWORKS 窗口，请确认 SOLIDWORKS 2026 已打开');
-  console.log(`[GUI 演示] 已检测到可见 SOLIDWORKS 窗口：PID=${swWin.pid} (${swWin.release?.year || '2026'})`);
+  if (!swWin) throw Error('未检测到可见的 SOLIDWORKS 窗口，请确认 SOLIDWORKS（2018-2026+）已打开');
+  console.log(`[GUI 演示] 已检测到可见 SOLIDWORKS 窗口：PID=${swWin.pid} (${swWin.release?.year || 'SOLIDWORKS'})`);
 
   let st = await client.call({action: 'state', conversationId});
   await client.call({
@@ -797,7 +832,7 @@ if (needsSolidWorks) {
     expected: st.expected,
     process: swWin,
   });
-  console.log(`[GUI 演示] 构形已成功连接 SOLIDWORKS 2026！`);
+  console.log(`[GUI 演示] 构形已成功连接 SOLIDWORKS ${swWin.release?.year || ''}！`);
   await delay(1200);
 }
 
@@ -823,7 +858,11 @@ const run = await client.call({
 });
 const activeRunId = run.runId;
 
-const deadline = Date.now() + 15 * 60 * 1000;
+const isLongHorizon = benchCase.longHorizon || benchCase.difficulty === 'L4' || ['DR-EDIT-005', 'DR-ASM-005', 'DR-BUILD-005', 'DR-BUILD-006', 'DR-CAD2D-005', 'DR-EDIT-006'].includes(CASE_ID);
+const deadline = Date.now() + (isLongHorizon ? 25 : 15) * 60 * 1000;
+if (isLongHorizon) {
+  console.log(`[GUI 演示] 检测到长难综合任务（${benchCase.difficulty || 'L4'}），已自动放宽演示守望窗口至 25 分钟。`);
+}
 let lastPhase = '';
 let lastToolCount = 0;
 let confirmedCount = 0;
@@ -869,7 +908,7 @@ while (Date.now() < deadline) {
   }
 }
 
-console.log('\n[GUI 演示] 构形窗口与 SOLIDWORKS 2026 均已为你保留打开，可以直接交互检查！');
+console.log('\n[GUI 演示] 构形窗口与 SOLIDWORKS 均已为你保留打开，可以直接交互检查！');
 if (appProc) {
   appProc.stdout.destroy();
   appProc.stderr.destroy();
